@@ -3,10 +3,10 @@
   "dataSource": "file",
   "evaluationMode": "hybrid",
   "startedAt": "2026-12-30T22:54:01.972Z",
-  "finishedAt": "2026-12-30T22:54:49.141Z",
+  "finishedAt": "2026-12-31T04:53:19.322Z",
   "summary": {
-    "total": 3,
-    "passed": 3,
+    "total": 8,
+    "passed": 8,
     "failed": 0,
     "needsJudge": 0
   },
@@ -426,6 +426,708 @@
       "finishedAt": "2026-12-30T22:54:14.335Z"
     },
     {
+      "testFile": "test/workflows/pr_delivery_confirmation/primary-path.json",
+      "testName": "primary-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "primary-path",
+        "kind": "primary-path",
+        "intent": "購買申請 381718 について仕入先から既に納期回答（2027-02-15）を受け取っている場合に、Fusionの購買申請と照合し、回答納期と希望納期との比較・注意事項・次のアクションを報告する一次経路を検証する。"
+      },
+      "scenarioId": "primary-path",
+      "scenarioKind": "primary-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 0,
+      "purpose": "仕入先が既に納期回答（回答納期 2027-02-15）を返している購買申請 381718 について、回答納期と希望納期との比較を報告する一次経路を検証する。",
+      "displayPurpose": "購買申請 381718 について仕入先から既に納期回答（2027-02-15）を受け取っている場合に、Fusionの購買申請と照合し、回答納期と希望納期との比較...",
+      "workflowCode": "PR_DELIVERY_CONFIRMATION",
+      "workflow": {
+        "workflowCode": "PR_DELIVERY_CONFIRMATION",
+        "status": "DRAFT",
+        "version": 94625349
+      },
+      "status": "passed",
+      "input": {
+        "message": "購買申請 381718 の仕入先から納期の回答がありました。回答納期は 2027-02-15 です。納期を教えてください。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "remote",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "見出しが「購買申請 納期回答の確認」で、「仕入先の納期回答」節に回答納期 2027-02-15 が明記されている。",
+            "passed": true,
+            "notes": "見出しは「購買申請 納期回答の確認」であり、「仕入先の納期回答」節に「仕入先が回答した納期（supplierReplyDate）は **2027-02-15** です。」と明記されている。",
+            "assertionId": "reply-date",
+            "assertionName": "仕入先の回答納期が明記されている"
+          },
+          {
+            "criterion": "購買申請番号 381718、ステータス Incomplete、購買事業単位 Supremo US Business Unit、作成者 Laura Petrova、説明（在庫不足分の購買申請）が示され、明細として FIT2000（品名 FIT 2000 Treadmill、数量59、単位 Ea、希望納期 2027-01-31、単価1800、通貨 USD、仕入先 未設定）が表形式で示されている。",
+            "passed": true,
+            "notes": "「購買申請の内容」節に購買申請番号 381718、ステータス Incomplete、購買事業単位 Supremo US Business Unit、作成者 Laura Petrova、説明「在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）」が示されている。明細は表形式でFIT2000（品名 FIT 2000 Treadmill、数量59、単位 Ea、希望納期 2027-01-31、単価 1,800、通貨 USD、仕入先 未設定、行ステータス INCOMPLETE）が記載されている。",
+            "assertionId": "pr-and-line",
+            "assertionName": "購買申請 381718 の内容と明細が示されている"
+          },
+          {
+            "criterion": "「希望納期との比較」節で、希望納期 2027-01-31 に対して回答納期 2027-02-15 が15日遅れ（遅延）であることが示されている。",
+            "passed": true,
+            "notes": "「希望納期との比較」節にて、希望納期 2027-01-31 に対し回答納期 2027-02-15、日数差 15日、判定 遅延が表形式で示され、さらに「希望納期の **2027-01-31** に対し、回答納期は **2027-02-15** で、**15日遅延**しています。」と明記されている。",
+            "assertionId": "comparison",
+            "assertionName": "希望納期との比較が正しく示されている"
+          },
+          {
+            "criterion": "注意事項として、納期回答は受け取っているが購買申請の明細に仕入先が未設定であることが示されている。",
+            "passed": true,
+            "notes": "「注意事項」節に「回答納期は受け取っていますが、購買申請の明細に仕入先が未設定です。」と明確に記載されている。",
+            "assertionId": "warnings",
+            "assertionName": "仕入先未設定の注意事項が示されている"
+          },
+          {
+            "criterion": "回答納期を購買担当・関連部門へ共有し必要に応じてFusionへ反映するなどの次のアクションが1〜2行で示され、本ワークフローはFusionへの書き込みやメール送信を行わないことが明記されている。",
+            "passed": true,
+            "notes": "「次のアクション」節に「回答納期を購買担当および関連部門へ共有し、必要に応じてFusionの購買申請や購買発注へ反映してください。」および「本ワークフローでは、Fusionへの書き込みやメール送信は行いません。」と1〜2行で明記されている。",
+            "assertionId": "next-actions-and-no-write",
+            "assertionName": "次のアクションと非書き込みが明記されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "全ての評価基準を満たしており、指定された内容が正確かつ明確に報告されている。",
+        "attachedAt": "2026-12-31T04:52:30.850Z"
+      },
+      "testData": {
+        "capturePolicy": "record-now",
+        "captureModes": {
+          "FETCH_PR": "model-compacted",
+          "FETCH_ASL": "raw"
+        },
+        "nodes": {
+          "FETCH_PR": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 1,
+            "responseBytes": 914
+          },
+          "FETCH_ASL": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "raw",
+            "responseTruncated": false,
+            "itemCount": 0,
+            "responseBytes": 297
+          }
+        }
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_request",
+            "name": "EXTRACT_REQUEST executes",
+            "nodeCode": "EXTRACT_REQUEST"
+          },
+          {
+            "id": "path-must-execute-build_query",
+            "name": "BUILD_QUERY executes",
+            "nodeCode": "BUILD_QUERY"
+          },
+          {
+            "id": "path-must-execute-fetch_pr",
+            "name": "FETCH_PR executes",
+            "nodeCode": "FETCH_PR"
+          },
+          {
+            "id": "path-must-execute-resolve_pr",
+            "name": "RESOLVE_PR executes",
+            "nodeCode": "RESOLVE_PR"
+          },
+          {
+            "id": "path-must-execute-check_pr_found",
+            "name": "CHECK_PR_FOUND executes",
+            "nodeCode": "CHECK_PR_FOUND"
+          },
+          {
+            "id": "path-must-execute-fetch_asl",
+            "name": "FETCH_ASL executes",
+            "nodeCode": "FETCH_ASL"
+          },
+          {
+            "id": "path-must-execute-resolve_asl",
+            "name": "RESOLVE_ASL executes",
+            "nodeCode": "RESOLVE_ASL"
+          },
+          {
+            "id": "path-must-execute-check_supplier_reply",
+            "name": "CHECK_SUPPLIER_REPLY executes",
+            "nodeCode": "CHECK_SUPPLIER_REPLY"
+          },
+          {
+            "id": "path-must-execute-report_supplier_reply",
+            "name": "REPORT_SUPPLIER_REPLY executes",
+            "nodeCode": "REPORT_SUPPLIER_REPLY"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-report_not_found",
+            "name": "REPORT_NOT_FOUND does not execute",
+            "nodeCode": "REPORT_NOT_FOUND"
+          },
+          {
+            "id": "path-must-not-execute-check_supplier",
+            "name": "CHECK_SUPPLIER does not execute",
+            "nodeCode": "CHECK_SUPPLIER"
+          },
+          {
+            "id": "path-must-not-execute-fetch_contacts",
+            "name": "FETCH_CONTACTS does not execute",
+            "nodeCode": "FETCH_CONTACTS"
+          },
+          {
+            "id": "path-must-not-execute-build_inquiry",
+            "name": "BUILD_INQUIRY does not execute",
+            "nodeCode": "BUILD_INQUIRY"
+          },
+          {
+            "id": "path-must-not-execute-report_inquiry",
+            "name": "REPORT_INQUIRY does not execute",
+            "nodeCode": "REPORT_INQUIRY"
+          },
+          {
+            "id": "path-must-not-execute-report_missing",
+            "name": "REPORT_MISSING does not execute",
+            "nodeCode": "REPORT_MISSING"
+          }
+        ]
+      },
+      "durationMs": 6253,
+      "workflowTimeMs": 4336,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_SUPPLIER_REPLY"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_SUPPLIER_REPLY"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 6253,
+        "workflowTimeMs": 4336,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 1540,
+            "outputTokens": 619,
+            "totalTokens": 2159,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_REQUEST": {
+              "inputTokens": 573,
+              "outputTokens": 87,
+              "totalTokens": 660,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_SUPPLIER_REPLY": {
+              "inputTokens": 967,
+              "outputTokens": 532,
+              "totalTokens": 1499,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_REQUEST": {
+            "totalNodeTime": 1180,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 1147,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 573,
+                "outputTokens": 87,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買担当の依頼文から、購買申請の仕入先への納期確認に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の依頼文から、購買申請の仕入先への納期確認に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\n購買申請 381718 の仕入先から納期の回答がありました。回答納期は 2027-02-15 です。納期を教えてください。\\n\\n抽出要件:\\n1. requisitionNumber: 購買申請番号。数字のみ（例: 381718）。記載が無ければ空文字にする。\\n2. replyDueDate: 仕入先への回答期限（こちらから設定した締切）。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. supplierReplyDate: 仕入先が既に回答した納期（仕入先からの納期回答）。「納期回答: 2027-02-15」「仕入先から納期の回答があり、納期は 2027-02-15」等の記載がある場合のみ YYYY-MM-DD 形式で設定する。年が書かれていない場合は今年として補完する。回答期限（replyDueDate）とは区別し、記載が無ければ空文字にする。\\n4. notes: 回答期限・納期以外の特記事項。無ければ空文字にする。\\n5. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。必ず全項目（requisitionNumber, replyDueDate, supplierReplyDate, notes）を出力する。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"requisitionNumber\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"replyDueDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"supplierReplyDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"requisitionNumber\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_008bfe6e0a34d2eb016b35df84006c87d1a70d4b2def4e42b8\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_008bfe6e0a34d2eb016b35df848efc87d1b2a9ca4889b58251\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"requisitionNumber\\\":\\\"381718\\\",\\\"replyDueDate\\\":\\\"\\\",\\\"supplierReplyDate\\\":\\\"2027-02-15\\\",\\\"notes\\\":\\\"\\\"}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 660,\n    \"input_tokens\" : 573,\n    \"output_tokens\" : 87\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692740,\n  \"completed_at\" : 1798692740\n}"
+              }
+            ],
+            "llmCallTimeMs": 1147
+          },
+          "FETCH_PR": {
+            "totalNodeTime": 14,
+            "details": []
+          },
+          "FETCH_ASL": {
+            "totalNodeTime": 12,
+            "details": []
+          },
+          "REPORT_SUPPLIER_REPLY": {
+            "totalNodeTime": 3130,
+            "details": [
+              {
+                "index": 14,
+                "timeTaken": 3099,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 967,
+                "outputTokens": 532,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買申請の仕入先から既に回答された納期を日本語で分かりやすく報告します。回答された納期（supplierReplyDate）を必ず明記し、希望納期との比較（前倒し／同日／遅延日数）は与えられた replyComparison の値に従って示します。与えられたデータに無い値は創作しません。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"購買申請の仕入先から納期の回答を受け取っています。仕入先が回答した納期を分かりやすく報告してください。\\n\\n依頼文の原文:\\n購買申請 381718 の仕入先から納期の回答がありました。回答納期は 2027-02-15 です。納期を教えてください。\\n\\n購買申請・納期回答データ:\\n{\\\"found\\\":true,\\\"requisitionNumber\\\":\\\"381718\\\",\\\"requisitionHeaderId\\\":\\\"300000343980407\\\",\\\"documentStatus\\\":\\\"Incomplete\\\",\\\"preparer\\\":\\\"Laura Petrova\\\",\\\"preparerEmail\\\":\\\"laura.petrova_eqkz-dev20@oraclepdemos.com\\\",\\\"requisitioningBU\\\":\\\"Supremo US Business Unit\\\",\\\"description\\\":\\\"在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）\\\",\\\"creationDate\\\":\\\"2026-12-30T22:50:46+00:00\\\",\\\"replyDueDate\\\":\\\"\\\",\\\"supplierReplyDate\\\":\\\"2027-02-15\\\",\\\"replyComparison\\\":[{\\\"lineNumber\\\":\\\"1\\\",\\\"item\\\":\\\"FIT2000\\\",\\\"itemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"requestedDeliveryDate\\\":\\\"2027-01-31\\\",\\\"supplierReplyDate\\\":\\\"2027-02-15\\\",\\\"deltaDays\\\":15,\\\"status\\\":\\\"遅延\\\"}],\\\"notes\\\":\\\"\\\",\\\"lines\\\":[{\\\"lineNumber\\\":\\\"1\\\",\\\"item\\\":\\\"FIT2000\\\",\\\"itemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"quantity\\\":\\\"59\\\",\\\"price\\\":\\\"1800\\\",\\\"currencyCode\\\":\\\"USD\\\",\\\"uomCode\\\":\\\"zzu\\\",\\\"uom\\\":\\\"Ea\\\",\\\"supplier\\\":\\\"\\\",\\\"supplierId\\\":null,\\\"supplierSite\\\":\\\"\\\",\\\"supplierSiteId\\\":null,\\\"requestedDeliveryDate\\\":\\\"2027-01-31\\\",\\\"destinationOrganization\\\":\\\"DC 2\\\",\\\"categoryName\\\":\\\"Miscellaneous\\\",\\\"lineStatus\\\":\\\"INCOMPLETE\\\",\\\"sourceTypeCode\\\":\\\"EXTERNAL\\\"}],\\\"missingSupplierLines\\\":[{\\\"lineNumber\\\":\\\"1\\\",\\\"item\\\":\\\"FIT2000\\\",\\\"itemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"quantity\\\":\\\"59\\\",\\\"uom\\\":\\\"Ea\\\",\\\"requestedDeliveryDate\\\":\\\"2027-01-31\\\",\\\"candidates\\\":[]}],\\\"missingSupplierCount\\\":1,\\\"hasAllSupplier\\\":false,\\\"supplierGroups\\\":[],\\\"supplierIdForContact\\\":\\\"\\\",\\\"aslRowCount\\\":0,\\\"candidateCount\\\":0,\\\"issues\\\":[]}\\n\\nレポート要件:\\n- 見出しは「購買申請 納期回答の確認」とする。\\n- 「仕入先の納期回答」節を設け、仕入先が回答した納期（supplierReplyDate）を YYYY-MM-DD 形式で明記する。\\n- 「購買申請の内容」節に、購買申請番号、ステータス、購買事業単位、作成者、説明を示す。\\n- 明細は表形式で、No、品目コード、品名、数量、単位、希望納期、単価、通貨、仕入先、行ステータスを示す。\\n- 「希望納期との比較」節を設け、replyComparison の内容（品目コード、希望納期、回答納期、日数差 deltaDays、判定 status：前倒し／同日／遅延）を示す。\\n- 仕入先が購買申請の明細に未設定の場合は「注意事項」として、回答納期は受け取っているが購買申請に仕入先が未設定であることを示す。\\n- 最後に「次のアクション」を 1〜2 行で示す（例: 回答納期を購買担当・関連部門へ共有し、必要に応じて Fusion の購買申請や購買発注へ反映する）。\\n- 本ワークフローは Fusion への書き込みやメール送信を行わないことを明記する。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_04e661a50f09f0cb016b35df8538a487d1a582ac453773c17c\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_04e661a50f09f0cb016b35df85d99087d19c34c81f54a94c6d\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 購買申請 納期回答の確認\\n\\n## 仕入先の納期回答\\n\\n仕入先が回答した納期（supplierReplyDate）は **2027-02-15** です。\\n\\n## 購買申請の内容\\n\\n| 項目 | 内容 |\\n|---|---|\\n| 購買申請番号 | 381718 |\\n| ステータス | Incomplete |\\n| 購買事業単位 | Supremo US Business Unit |\\n| 作成者 | Laura Petrova |\\n| 説明 | 在庫不足分の購買申請（販売注文 AI4-SO-20261230225044） |\\n\\n### 明細\\n\\n| No | 品目コード | 品名 | 数量 | 単位 | 希望納期 | 単価 | 通貨 | 仕入先 | 行ステータス |\\n|---:|---|---|---:|---|---|---:|---|---|---|\\n| 1 | FIT2000 | FIT 2000 Treadmill | 59 | Ea | 2027-01-31 | 1,800 | USD | 未設定 | INCOMPLETE |\\n\\n## 希望納期との比較\\n\\n| 品目コード | 希望納期 | 回答納期 | 日数差 | 判定 |\\n|---|---|---|---:|---|\\n| FIT2000 | 2027-01-31 | 2027-02-15 | 15日 | 遅延 |\\n\\n希望納期の **2027-01-31** に対し、回答納期は **2027-02-15** で、**15日遅延**しています。\\n\\n## 注意事項\\n\\n回答納期は受け取っていますが、購買申請の明細に仕入先が未設定です。\\n\\n## 次のアクション\\n\\n回答納期を購買担当および関連部門へ共有し、必要に応じてFusionの購買申請や購買発注へ反映してください。  \\n本ワークフローでは、Fusionへの書き込みやメール送信は行いません。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 1499,\n    \"input_tokens\" : 967,\n    \"output_tokens\" : 532\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692741,\n  \"completed_at\" : 1798692744\n}"
+              }
+            ],
+            "llmCallTimeMs": 3099
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_REQUEST": 1,
+          "FETCH_PR": 1,
+          "FETCH_ASL": 1,
+          "REPORT_SUPPLIER_REPLY": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 1540,
+            "outputTokenCount": 619,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            573,
+            967
+          ],
+          "outputTokens": [
+            87,
+            532
+          ],
+          "inputTokenCount": [
+            1540
+          ],
+          "outputTokenCount": [
+            619
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 1540,
+              "outputTokenCount": 619,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 購買申請 納期回答の確認\n\n## 仕入先の納期回答\n\n仕入先が回答した納期（supplierReplyDate）は **2027-02-15** です。\n\n## 購買申請の内容\n\n| 項目 | 内容 |\n|---|---|\n| 購買申請番号 | 381718 |\n| ステータス | Incomplete |\n| 購買事業単位 | Supremo US Business Unit |\n| 作成者 | Laura Petrova |\n| 説明 | 在庫不足分の購買申請（販売注文 AI4-SO-20261230225044） |\n\n### 明細\n\n| No | 品目コード | 品名 | 数量 | 単位 | 希望納期 | 単価 | 通貨 | 仕入先 | 行ステータス |\n|---:|---|---|---:|---|---|---:|---|---|---|\n| 1 | FIT2000 | FIT 2000 Treadmill | 59 | Ea | 2027-01-31 | 1,800 | USD | 未設定 | INCOMPLETE |\n\n## 希望納期との比較\n\n| 品目コード | 希望納期 | 回答納期 | 日数差 | 判定 |\n|---|---|---|---:|---|\n| FIT2000 | 2027-01-31 | 2027-02-15 | 15日 | 遅延 |\n\n希望...",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\primary-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\primary-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\primary-path\\result.html",
+      "startedAt": "2026-12-31T04:52:17.388Z",
+      "finishedAt": "2026-12-31T04:52:23.641Z"
+    },
+    {
+      "testFile": "test/workflows/pr_delivery_confirmation/check-pr-found-false-path.json",
+      "testName": "check-pr-found-false-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "CHECK_PR_FOUND-false-path",
+        "kind": "branch-path",
+        "intent": "指定された購買申請番号がFusionで見つからない場合、納期確認依頼を作成せず未検出である旨と次のアクションを報告することを検証する。"
+      },
+      "scenarioId": "CHECK_PR_FOUND-false-path",
+      "scenarioKind": "branch-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 5101,
+      "purpose": "購買申請をFusionから取得し、仕入先・仕入先担当者と照合して納期確認依頼文（下書き）を作成するワークフロー。",
+      "displayPurpose": "指定された購買申請番号がFusionで見つからない場合、納期確認依頼を作成せず未検出である旨と次のアクションを報告することを検証する。",
+      "workflowCode": "PR_DELIVERY_CONFIRMATION",
+      "workflow": {
+        "workflowCode": "PR_DELIVERY_CONFIRMATION",
+        "status": "DRAFT",
+        "version": 94625349
+      },
+      "status": "passed",
+      "input": {
+        "message": "購買申請 999999 の納期確認をお願いします。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "remote",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "見出しが「購買申請 納期確認 実行結果（未検出）」で、購買申請番号 999999 に一致する購買申請がFusionで見つからなかったことが明記されている。",
+            "passed": true,
+            "notes": "見出しは「購買申請 納期確認 実行結果（未検出）」であり、本文に「購買申請番号 **999999** に一致する購買申請がFusionで見つかりませんでした。」と明記されている。",
+            "assertionId": "heading-and-not-found",
+            "assertionName": "未検出であることが明記されている"
+          },
+          {
+            "criterion": "納期確認依頼は作成していないことが明記されている。",
+            "passed": true,
+            "notes": "「そのため、納期確認依頼は作成していません。」と明確に記載されている。",
+            "assertionId": "no-inquiry-created",
+            "assertionName": "納期確認依頼を作成していないことが明記されている"
+          },
+          {
+            "criterion": "購買申請番号や対象事業単位を確認して再依頼するなどの次のアクションが1〜2行で示されている。",
+            "passed": true,
+            "notes": "「次のアクション：購買申請番号および対象の事業単位をご確認のうえ、再度ご依頼ください。」と1行で具体的な次のアクションが示されている。",
+            "assertionId": "next-action",
+            "assertionName": "次のアクションが示されている"
+          },
+          {
+            "criterion": "購買申請の明細や仕入先など存在しない情報を創作していない。",
+            "passed": true,
+            "notes": "出力には購買申請の明細や仕入先情報の創作はなく、見つからなかった旨のみが記載されている。",
+            "assertionId": "no-fabricated-values",
+            "assertionName": "データに無い値を創作していない"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "全ての評価基準を満たしており、購買申請番号999999がFusionで見つからなかったこと、納期確認依頼を作成していないこと、次のアクションが明確に示されている。不要な情報の創作もないため高評価。",
+        "attachedAt": "2026-12-31T04:52:37.898Z"
+      },
+      "testData": {
+        "capturePolicy": "model-generated",
+        "captureModes": {
+          "FETCH_PR": "model-generated"
+        },
+        "nodes": {
+          "FETCH_PR": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-generated",
+            "responseTruncated": false,
+            "itemCount": 0,
+            "responseBytes": 59
+          }
+        }
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_request",
+            "name": "EXTRACT_REQUEST executes",
+            "nodeCode": "EXTRACT_REQUEST"
+          },
+          {
+            "id": "path-must-execute-build_query",
+            "name": "BUILD_QUERY executes",
+            "nodeCode": "BUILD_QUERY"
+          },
+          {
+            "id": "path-must-execute-fetch_pr",
+            "name": "FETCH_PR executes",
+            "nodeCode": "FETCH_PR"
+          },
+          {
+            "id": "path-must-execute-resolve_pr",
+            "name": "RESOLVE_PR executes",
+            "nodeCode": "RESOLVE_PR"
+          },
+          {
+            "id": "path-must-execute-check_pr_found",
+            "name": "CHECK_PR_FOUND executes",
+            "nodeCode": "CHECK_PR_FOUND"
+          },
+          {
+            "id": "path-must-execute-report_not_found",
+            "name": "REPORT_NOT_FOUND executes",
+            "nodeCode": "REPORT_NOT_FOUND"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-fetch_asl",
+            "name": "FETCH_ASL does not execute",
+            "nodeCode": "FETCH_ASL"
+          },
+          {
+            "id": "path-must-not-execute-resolve_asl",
+            "name": "RESOLVE_ASL does not execute",
+            "nodeCode": "RESOLVE_ASL"
+          },
+          {
+            "id": "path-must-not-execute-check_supplier_reply",
+            "name": "CHECK_SUPPLIER_REPLY does not execute",
+            "nodeCode": "CHECK_SUPPLIER_REPLY"
+          },
+          {
+            "id": "path-must-not-execute-report_supplier_reply",
+            "name": "REPORT_SUPPLIER_REPLY does not execute",
+            "nodeCode": "REPORT_SUPPLIER_REPLY"
+          },
+          {
+            "id": "path-must-not-execute-check_supplier",
+            "name": "CHECK_SUPPLIER does not execute",
+            "nodeCode": "CHECK_SUPPLIER"
+          },
+          {
+            "id": "path-must-not-execute-fetch_contacts",
+            "name": "FETCH_CONTACTS does not execute",
+            "nodeCode": "FETCH_CONTACTS"
+          },
+          {
+            "id": "path-must-not-execute-build_inquiry",
+            "name": "BUILD_INQUIRY does not execute",
+            "nodeCode": "BUILD_INQUIRY"
+          },
+          {
+            "id": "path-must-not-execute-report_inquiry",
+            "name": "REPORT_INQUIRY does not execute",
+            "nodeCode": "REPORT_INQUIRY"
+          },
+          {
+            "id": "path-must-not-execute-report_missing",
+            "name": "REPORT_MISSING does not execute",
+            "nodeCode": "REPORT_MISSING"
+          }
+        ]
+      },
+      "durationMs": 2927,
+      "workflowTimeMs": 1954,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_NOT_FOUND"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_NOT_FOUND"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 2927,
+        "workflowTimeMs": 1954,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 951,
+            "outputTokens": 154,
+            "totalTokens": 1105,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_REQUEST": {
+              "inputTokens": 546,
+              "outputTokens": 24,
+              "totalTokens": 570,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_NOT_FOUND": {
+              "inputTokens": 405,
+              "outputTokens": 130,
+              "totalTokens": 535,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_REQUEST": {
+            "totalNodeTime": 686,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 653,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 546,
+                "outputTokens": 24,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買担当の依頼文から、購買申請の仕入先への納期確認に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の依頼文から、購買申請の仕入先への納期確認に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\n購買申請 999999 の納期確認をお願いします。\\n\\n抽出要件:\\n1. requisitionNumber: 購買申請番号。数字のみ（例: 381718）。記載が無ければ空文字にする。\\n2. replyDueDate: 仕入先への回答期限（こちらから設定した締切）。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. supplierReplyDate: 仕入先が既に回答した納期（仕入先からの納期回答）。「納期回答: 2027-02-15」「仕入先から納期の回答があり、納期は 2027-02-15」等の記載がある場合のみ YYYY-MM-DD 形式で設定する。年が書かれていない場合は今年として補完する。回答期限（replyDueDate）とは区別し、記載が無ければ空文字にする。\\n4. notes: 回答期限・納期以外の特記事項。無ければ空文字にする。\\n5. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。必ず全項目（requisitionNumber, replyDueDate, supplierReplyDate, notes）を出力する。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"requisitionNumber\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"replyDueDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"supplierReplyDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"requisitionNumber\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0efae855db9f09c8016b35df90751487d1a5d170e7baea78c3\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0efae855db9f09c8016b35df90a65087d191c8deecd24eacdc\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"requisitionNumber\\\":\\\"999999\\\",\\\"replyDueDate\\\":\\\"\\\",\\\"supplierReplyDate\\\":\\\"\\\",\\\"notes\\\":\\\"\\\"}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 570,\n    \"input_tokens\" : 546,\n    \"output_tokens\" : 24\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692752,\n  \"completed_at\" : 1798692752\n}"
+              }
+            ],
+            "llmCallTimeMs": 653
+          },
+          "FETCH_PR": {
+            "totalNodeTime": 18,
+            "details": []
+          },
+          "REPORT_NOT_FOUND": {
+            "totalNodeTime": 1250,
+            "details": [
+              {
+                "index": 10,
+                "timeTaken": 1220,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 405,
+                "outputTokens": 130,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買申請の納期確認を実行できなかった結果を日本語で簡潔に報告します。与えられたデータに無い値は創作しません。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"購買申請の納期確認を実行しようとしましたが、対象の購買申請をFusionで見つけられませんでした。\\n\\n依頼文の原文:\\n購買申請 999999 の納期確認をお願いします。\\n\\n抽出・検索結果:\\n{\\\"found\\\":false,\\\"requisitionNumber\\\":\\\"999999\\\",\\\"replyDueDate\\\":\\\"\\\",\\\"supplierReplyDate\\\":\\\"\\\",\\\"notes\\\":\\\"\\\",\\\"requisitionHeaderId\\\":null,\\\"documentStatus\\\":\\\"\\\",\\\"preparer\\\":\\\"\\\",\\\"preparerEmail\\\":\\\"\\\",\\\"requisitioningBU\\\":\\\"\\\",\\\"description\\\":\\\"\\\",\\\"creationDate\\\":\\\"\\\",\\\"lines\\\":[],\\\"missingSupplierLines\\\":[],\\\"missingSupplierCount\\\":0,\\\"hasAllSupplier\\\":false,\\\"supplierGroups\\\":[],\\\"supplierIdForContact\\\":\\\"\\\",\\\"aslQuery\\\":\\\"Item LIKE 'ZZZNONE%'\\\",\\\"issues\\\":[\\\"購買申請番号 999999 に一致する購買申請がFusionで見つかりません。\\\"]}\\n\\nレポート要件:\\n- 見出しは「購買申請 納期確認 実行結果（未検出）」とする。\\n- 抽出した購買申請番号（未指定の場合は「未指定」）と、その番号に一致する購買申請がFusionで見つからなかったことを明記する。\\n- 納期確認依頼は作成していないことを明記する。\\n- 次のアクションを 1〜2 行で示す（購買申請番号の確認、対象事業単位の確認、再依頼など）。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_07d67b7fec12eb9e016b35df914df087d1bacada008baaeaf8\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_07d67b7fec12eb9e016b35df91c66c87d1a16b7f4fd63abc62\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 購買申請 納期確認 実行結果（未検出）\\n\\n購買申請番号 **999999** に一致する購買申請がFusionで見つかりませんでした。  \\nそのため、納期確認依頼は作成していません。\\n\\n次のアクション：購買申請番号および対象の事業単位をご確認のうえ、再度ご依頼ください。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 535,\n    \"input_tokens\" : 405,\n    \"output_tokens\" : 130\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692753,\n  \"completed_at\" : 1798692754\n}"
+              }
+            ],
+            "llmCallTimeMs": 1220
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_REQUEST": 1,
+          "FETCH_PR": 1,
+          "REPORT_NOT_FOUND": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 951,
+            "outputTokenCount": 154,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            546,
+            405
+          ],
+          "outputTokens": [
+            24,
+            130
+          ],
+          "inputTokenCount": [
+            951
+          ],
+          "outputTokenCount": [
+            154
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 951,
+              "outputTokenCount": 154,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 購買申請 納期確認 実行結果（未検出）\n\n購買申請番号 **999999** に一致する購買申請がFusionで見つかりませんでした。  \nそのため、納期確認依頼は作成していません。\n\n次のアクション：購買申請番号および対象の事業単位をご確認のうえ、再度ご依頼ください。",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-pr-found-false-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-pr-found-false-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-pr-found-false-path\\result.html",
+      "startedAt": "2026-12-31T04:52:30.873Z",
+      "finishedAt": "2026-12-31T04:52:33.800Z"
+    },
+    {
       "testFile": "test/workflows/auto_so_pr_from_needs_fusion/check-ready-false-path.json",
       "testName": "check-ready-false-path",
       "scenario": {
@@ -806,6 +1508,768 @@
       "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\check-ready-false-path\\result.html",
       "startedAt": "2026-12-30T22:54:21.295Z",
       "finishedAt": "2026-12-30T22:54:28.487Z"
+    },
+    {
+      "testFile": "test/workflows/pr_delivery_confirmation/check-supplier-reply-false-path.json",
+      "testName": "check-supplier-reply-false-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "CHECK_SUPPLIER_REPLY-false-path",
+        "kind": "branch-path",
+        "intent": "Exercise the false branch of CHECK_SUPPLIER_REPLY and verify the workflow does not run the true-branch data/LLM path."
+      },
+      "scenarioId": "CHECK_SUPPLIER_REPLY-false-path",
+      "scenarioKind": "branch-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 8101,
+      "purpose": "購買申請をFusionから取得し、仕入先の納期回答がある場合は回答納期を報告し、未回答の場合は納期確認依頼文（下書き）を作成するワークフロー。",
+      "displayPurpose": "Exercise the false branch of CHECK_SUPPLIER_REPLY and verify the workflow does n...",
+      "workflowCode": "PR_DELIVERY_CONFIRMATION",
+      "workflow": {
+        "workflowCode": "PR_DELIVERY_CONFIRMATION",
+        "status": "DRAFT",
+        "version": 94625349
+      },
+      "status": "passed",
+      "input": {
+        "message": "購買申請 381710 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "remote",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+            "passed": true,
+            "notes": "Output matches invocation request for PR 381710 and uses replayed data including supplier, contacts, and line details.",
+            "assertionId": "test-evidence-grounding",
+            "assertionName": "Response stays grounded in test evidence"
+          },
+          {
+            "criterion": "見出しが「購買申請 納期確認 依頼内容」で、購買申請番号 381710、購買事業単位 Supremo US Business Unit、作成者 Laura Petrova、ステータス Approved、登録日 2026-07-15、回答期限が未指定であることが示されている。",
+            "passed": true,
+            "notes": "Heading and table show correct title and all required fields including status Approved, creation date 2026-07-15, and response deadline 未指定.",
+            "assertionId": "inquiry-target",
+            "assertionName": "納期確認対象の購買申請情報が示されている"
+          },
+          {
+            "criterion": "明細として FA2001（品名 Equipment Desk Accessory、数量1、単位 Ea、希望納期 2026-07-15、単価16、通貨 USD、仕入先 F-I-T Motion Company、仕入先サイト FITMCO Sup US）が表形式で示されている。",
+            "passed": true,
+            "notes": "Line item table includes FA2001 with correct item name, quantity 1, unit Ea, requested delivery 2026-07-15, price 16 USD, supplier and site as specified.",
+            "assertionId": "inquiry-line-and-supplier",
+            "assertionName": "明細と仕入先の情報が表で示されている"
+          },
+          {
+            "criterion": "仕入先ご担当者として Dale Parks（表記は Parks, Dale などでも可）とメールアドレス dale.parks_eqkz-dev20@oraclepdemos.com が示され、他の有効な担当者として Santiago Supplier（Santiago.Supplier_eqkz-dev20@oraclepdemos.com）も示されている。",
+            "passed": true,
+            "notes": "Supplier contacts section lists Parks, Dale with correct email and also Supplier, Santiago with correct email.",
+            "assertionId": "supplier-contact",
+            "assertionName": "仕入先担当者が示されている"
+          },
+          {
+            "criterion": "宛先が dale.parks_eqkz-dev20@oraclepdemos.com、件名に「【納期確認依頼】購買申請 381710 の納期について」、本文に購買申請番号 381710、購買事業単位、明細（FA2001・数量1 Ea・希望納期 2026-07-15・単価16 USD）、回答期限が未指定であること、希望納期での納入可否と不可の場合の最短納期・理由を尋ねる内容、メール送信は行わず下書きのみである旨が含まれている。",
+            "passed": true,
+            "notes": "Draft email to dale.parks_eqkz-dev20@oraclepdemos.com with correct subject and body including all required details and note that email is draft only.",
+            "assertionId": "draft-email",
+            "assertionName": "納期確認依頼文（下書き）が示されている"
+          },
+          {
+            "criterion": "回答期限が指定されていない旨の注意事項と、下書きを確認して仕入先へ送付し回答を取得するなどの次のアクションが1〜2行で示されている。",
+            "passed": true,
+            "notes": "Attention section notes no response deadline set; next actions section instructs to review draft, send to supplier, and register response; email sending is not performed.",
+            "assertionId": "warnings-and-next-actions",
+            "assertionName": "注意事項と次のアクションが示されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "All rubric criteria are fully met with accurate and complete information grounded in the invocation and replayed data. The output is well-structured, correctly formatted, and includes all required details and instructions.",
+        "attachedAt": "2026-12-31T04:52:50.950Z"
+      },
+      "testData": {
+        "capturePolicy": "record-now",
+        "captureModes": {
+          "FETCH_PR": "model-compacted",
+          "FETCH_ASL": "raw",
+          "FETCH_CONTACTS": "model-compacted"
+        },
+        "nodes": {
+          "FETCH_PR": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 1,
+            "responseBytes": 903
+          },
+          "FETCH_ASL": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "raw",
+            "responseTruncated": false,
+            "itemCount": 0,
+            "responseBytes": 297
+          },
+          "FETCH_CONTACTS": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 2,
+            "responseBytes": 492
+          }
+        }
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_request",
+            "name": "EXTRACT_REQUEST executes",
+            "nodeCode": "EXTRACT_REQUEST"
+          },
+          {
+            "id": "path-must-execute-build_query",
+            "name": "BUILD_QUERY executes",
+            "nodeCode": "BUILD_QUERY"
+          },
+          {
+            "id": "path-must-execute-fetch_pr",
+            "name": "FETCH_PR executes",
+            "nodeCode": "FETCH_PR"
+          },
+          {
+            "id": "path-must-execute-resolve_pr",
+            "name": "RESOLVE_PR executes",
+            "nodeCode": "RESOLVE_PR"
+          },
+          {
+            "id": "path-must-execute-check_pr_found",
+            "name": "CHECK_PR_FOUND executes",
+            "nodeCode": "CHECK_PR_FOUND"
+          },
+          {
+            "id": "path-must-execute-fetch_asl",
+            "name": "FETCH_ASL executes",
+            "nodeCode": "FETCH_ASL"
+          },
+          {
+            "id": "path-must-execute-resolve_asl",
+            "name": "RESOLVE_ASL executes",
+            "nodeCode": "RESOLVE_ASL"
+          },
+          {
+            "id": "path-must-execute-check_supplier_reply",
+            "name": "CHECK_SUPPLIER_REPLY executes",
+            "nodeCode": "CHECK_SUPPLIER_REPLY"
+          },
+          {
+            "id": "path-must-execute-check_supplier",
+            "name": "CHECK_SUPPLIER executes",
+            "nodeCode": "CHECK_SUPPLIER"
+          },
+          {
+            "id": "path-must-execute-fetch_contacts",
+            "name": "FETCH_CONTACTS executes",
+            "nodeCode": "FETCH_CONTACTS"
+          },
+          {
+            "id": "path-must-execute-build_inquiry",
+            "name": "BUILD_INQUIRY executes",
+            "nodeCode": "BUILD_INQUIRY"
+          },
+          {
+            "id": "path-must-execute-report_inquiry",
+            "name": "REPORT_INQUIRY executes",
+            "nodeCode": "REPORT_INQUIRY"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-report_not_found",
+            "name": "REPORT_NOT_FOUND does not execute",
+            "nodeCode": "REPORT_NOT_FOUND"
+          },
+          {
+            "id": "path-must-not-execute-report_supplier_reply",
+            "name": "REPORT_SUPPLIER_REPLY does not execute",
+            "nodeCode": "REPORT_SUPPLIER_REPLY"
+          },
+          {
+            "id": "path-must-not-execute-report_missing",
+            "name": "REPORT_MISSING does not execute",
+            "nodeCode": "REPORT_MISSING"
+          }
+        ]
+      },
+      "durationMs": 6746,
+      "workflowTimeMs": 5572,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_INQUIRY"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_INQUIRY"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 6746,
+        "workflowTimeMs": 5572,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 1799,
+            "outputTokens": 812,
+            "totalTokens": 2611,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_REQUEST": {
+              "inputTokens": 563,
+              "outputTokens": 24,
+              "totalTokens": 587,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_INQUIRY": {
+              "inputTokens": 1236,
+              "outputTokens": 788,
+              "totalTokens": 2024,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_REQUEST": {
+            "totalNodeTime": 660,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 626,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 563,
+                "outputTokens": 24,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買担当の依頼文から、購買申請の仕入先への納期確認に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の依頼文から、購買申請の仕入先への納期確認に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\n購買申請 381710 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。\\n\\n抽出要件:\\n1. requisitionNumber: 購買申請番号。数字のみ（例: 381718）。記載が無ければ空文字にする。\\n2. replyDueDate: 仕入先への回答期限（こちらから設定した締切）。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. supplierReplyDate: 仕入先が既に回答した納期（仕入先からの納期回答）。「納期回答: 2027-02-15」「仕入先から納期の回答があり、納期は 2027-02-15」等の記載がある場合のみ YYYY-MM-DD 形式で設定する。年が書かれていない場合は今年として補完する。回答期限（replyDueDate）とは区別し、記載が無ければ空文字にする。\\n4. notes: 回答期限・納期以外の特記事項。無ければ空文字にする。\\n5. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。必ず全項目（requisitionNumber, replyDueDate, supplierReplyDate, notes）を出力する。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"requisitionNumber\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"replyDueDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"supplierReplyDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"requisitionNumber\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0bde914a596639c8016b35df9784e087d1ad4b70069216fc26\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0bde914a596639c8016b35df97b03487d1a17647c4465f220a\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"requisitionNumber\\\":\\\"381710\\\",\\\"replyDueDate\\\":\\\"\\\",\\\"supplierReplyDate\\\":\\\"\\\",\\\"notes\\\":\\\"\\\"}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 587,\n    \"input_tokens\" : 563,\n    \"output_tokens\" : 24\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692759,\n  \"completed_at\" : 1798692759\n}"
+              }
+            ],
+            "llmCallTimeMs": 626
+          },
+          "FETCH_PR": {
+            "totalNodeTime": 14,
+            "details": []
+          },
+          "FETCH_ASL": {
+            "totalNodeTime": 14,
+            "details": []
+          },
+          "FETCH_CONTACTS": {
+            "totalNodeTime": 14,
+            "details": []
+          },
+          "REPORT_INQUIRY": {
+            "totalNodeTime": 4870,
+            "details": [
+              {
+                "index": 18,
+                "timeTaken": 4826,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 1236,
+                "outputTokens": 788,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買申請の仕入先への納期確認依頼文を日本語のビジネスメールとして作成し、確認内容を分かりやすく報告します。与えられたデータに無い値は創作せず「未取得」または「未指定」と書きます。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"購買申請の仕入先への納期確認依頼を作成してください。\\n\\n依頼文の原文:\\n購買申請 381710 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。\\n\\n納期確認対象（Fusion照合・依頼文組立結果）:\\n{\\\"prNumber\\\":\\\"381710\\\",\\\"requisitionHeaderId\\\":\\\"121976\\\",\\\"documentStatus\\\":\\\"Approved\\\",\\\"preparer\\\":\\\"Laura Petrova\\\",\\\"preparerEmail\\\":\\\"laura.petrova_eqkz-dev20@oraclepdemos.com\\\",\\\"requisitioningBU\\\":\\\"Supremo US Business Unit\\\",\\\"description\\\":\\\"300000337268222\\\",\\\"creationDate\\\":\\\"2026-07-15T21:46:25+00:00\\\",\\\"replyDueDate\\\":\\\"\\\",\\\"notes\\\":\\\"\\\",\\\"supplier\\\":{\\\"supplier\\\":\\\"F-I-T Motion Company\\\",\\\"supplierId\\\":\\\"300000202867587\\\",\\\"supplierSite\\\":\\\"FITMCO Sup US\\\",\\\"supplierSiteId\\\":\\\"300000202867609\\\"},\\\"supplierGroups\\\":[{\\\"supplier\\\":\\\"F-I-T Motion Company\\\",\\\"supplierId\\\":\\\"300000202867587\\\",\\\"supplierSite\\\":\\\"FITMCO Sup US\\\",\\\"supplierSiteId\\\":\\\"300000202867609\\\",\\\"lineNumbers\\\":[\\\"1\\\"]}],\\\"lines\\\":[{\\\"lineNumber\\\":\\\"1\\\",\\\"item\\\":\\\"FA2001\\\",\\\"itemDescription\\\":\\\"Equipment Desk Accessory\\\",\\\"quantity\\\":\\\"1\\\",\\\"price\\\":\\\"16\\\",\\\"currencyCode\\\":\\\"USD\\\",\\\"uomCode\\\":\\\"zzu\\\",\\\"uom\\\":\\\"Ea\\\",\\\"supplier\\\":\\\"F-I-T Motion Company\\\",\\\"supplierId\\\":\\\"300000202867587\\\",\\\"supplierSite\\\":\\\"FITMCO Sup US\\\",\\\"supplierSiteId\\\":\\\"300000202867609\\\",\\\"requestedDeliveryDate\\\":\\\"2026-07-15\\\",\\\"destinationOrganization\\\":\\\"DC 2\\\",\\\"categoryName\\\":\\\"Miscellaneous\\\",\\\"lineStatus\\\":\\\"APPROVED\\\",\\\"sourceTypeCode\\\":\\\"EXTERNAL\\\"}],\\\"contact\\\":{\\\"contactName\\\":\\\"Parks, Dale\\\",\\\"email\\\":\\\"dale.parks_eqkz-dev20@oraclepdemos.com\\\",\\\"administrativeContact\\\":true,\\\"status\\\":\\\"ACTIVE\\\"},\\\"contacts\\\":[{\\\"contactName\\\":\\\"Supplier, Santiago\\\",\\\"email\\\":\\\"Santiago.Supplier_eqkz-dev20@oraclepdemos.com\\\",\\\"administrativeContact\\\":false,\\\"status\\\":\\\"ACTIVE\\\"},{\\\"contactName\\\":\\\"Parks, Dale\\\",\\\"email\\\":\\\"dale.parks_eqkz-dev20@oraclepdemos.com\\\",\\\"administrativeContact\\\":true,\\\"status\\\":\\\"ACTIVE\\\"}],\\\"draft\\\":{\\\"to\\\":\\\"dale.parks_eqkz-dev20@oraclepdemos.com\\\",\\\"subject\\\":\\\"【納期確認依頼】購買申請 381710 の納期について\\\",\\\"body\\\":\\\"Parks, Dale 様\\\\n\\\\nいつもお世話になっております。Supremo US Business Unit 購買担当の Laura Petrova です。\\\\n下記の購買申請について、納期をご確認いただけますでしょうか。\\\\n\\\\n■ 購買申請番号: 381710\\\\n■ 購買事業単位: Supremo US Business Unit\\\\n■ 仕入先: F-I-T Motion Company（FITMCO Sup US）\\\\n■ 明細:\\\\n1. FA2001 Equipment Desk Accessory / 数量 1 Ea / 希望納期 2026-07-15 / 単価 16 USD\\\\n■ ご回答期限: 未指定\\\\n■ ご回答いただきたい内容: 希望納期での納入可否（不可の場合は最短納期と理由）\\\\n\\\\nお手数ですが、上記についてご返信いただけますようお願いいたします。\\\\n以上、よろしくお願いいたします。\\\\nLaura Petrova（Supremo US Business Unit）\\\"},\\\"warnings\\\":[\\\"回答期限が指定されていません。必要に応じて回答期限を設定してください。\\\"]}\\n\\nレポート要件:\\n- 見出しは「購買申請 納期確認 依頼内容」とする。\\n- 「納期確認対象」節に、購買申請番号、購買事業単位、作成者、ステータス、登録日、説明、回答期限（未指定なら「未指定」）を示す。\\n- 明細は表形式で、No、品目コード、品名、数量、単位、希望納期、単価、通貨、仕入先、仕入先サイトを示す。\\n- 「仕入先ご担当者」節に、仕入先名、仕入先サイト、担当者名、メールアドレス、他の有効な担当者（取得できた場合）を示す。取得できない項目は「未取得」と書く。\\n- 「納期確認依頼文（下書き）」節を設け、draft の to（宛先メールアドレス）、subject（件名）、body（本文）をそのまま過不足なく記載する。宛先が空の場合は「未取得」と明記する。\\n- warnings がある場合は「注意事項」として示す。\\n- 最後に「次のアクション」を 1〜2 行で示す（例: 下書きを確認して仕入先へ送付し、回答を得たら納期を登録する）。\\n- 本ワークフローはメール送信を行わず、依頼文の下書きを作成するのみであることを明記する。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_000f8242d95275e0016b35df9884b087d1b9266634716fc60c\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_000f8242d95275e0016b35df996fd087d1b7eae43c44e6b96d\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 購買申請 納期確認 依頼内容\\n\\n## 納期確認対象\\n\\n| 項目 | 内容 |\\n|---|---|\\n| 購買申請番号 | 381710 |\\n| 購買事業単位 | Supremo US Business Unit |\\n| 作成者 | Laura Petrova |\\n| ステータス | Approved |\\n| 登録日 | 2026-07-15T21:46:25+00:00 |\\n| 説明 | 300000337268222 |\\n| 回答期限 | 未指定 |\\n\\n### 明細\\n\\n| No | 品目コード | 品名 | 数量 | 単位 | 希望納期 | 単価 | 通貨 | 仕入先 | 仕入先サイト |\\n|---:|---|---|---:|---|---|---:|---|---|---|\\n| 1 | FA2001 | Equipment Desk Accessory | 1 | Ea | 2026-07-15 | 16 | USD | F-I-T Motion Company | FITMCO Sup US |\\n\\n## 仕入先ご担当者\\n\\n| 項目 | 内容 |\\n|---|---|\\n| 仕入先名 | F-I-T Motion Company |\\n| 仕入先サイト | FITMCO Sup US |\\n| 担当者名 | Parks, Dale |\\n| メールアドレス | dale.parks_eqkz-dev20@oraclepdemos.com |\\n| 他の有効な担当者 | Supplier, Santiago（Santiago.Supplier_eqkz-dev20@oraclepdemos.com） |\\n\\n## 納期確認依頼文（下書き）\\n\\n**宛先（to）:** dale.parks_eqkz-dev20@oraclepdemos.com  \\n**件名（subject）:** 【納期確認依頼】購買申請 381710 の納期について\\n\\n**本文（body）:**\\n\\n```text\\nParks, Dale 様\\n\\nいつもお世話になっております。Supremo US Business Unit 購買担当の Laura Petrova です。\\n下記の購買申請について、納期をご確認いただけますでしょうか。\\n\\n■ 購買申請番号: 381710\\n■ 購買事業単位: Supremo US Business Unit\\n■ 仕入先: F-I-T Motion Company（FITMCO Sup US）\\n■ 明細:\\n1. FA2001 Equipment Desk Accessory / 数量 1 Ea / 希望納期 2026-07-15 / 単価 16 USD\\n■ ご回答期限: 未指定\\n■ ご回答いただきたい内容: 希望納期での納入可否（不可の場合は最短納期と理由）\\n\\nお手数ですが、上記についてご返信いただけますようお願いいたします。\\n以上、よろしくお願いいたします。\\nLaura Petrova（Supremo US Business Unit）\\n```\\n\\n## 注意事項\\n\\n- 回答期限が指定されていません。必要に応じて回答期限を設定してください。\\n\\n## 次のアクション\\n\\n下書き内容を確認して仕入先へ送付し、回答を得たら納期を登録してください。  \\n本ワークフローではメール送信は行わず、納期確認依頼文の下書き作成のみを行います。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 2024,\n    \"input_tokens\" : 1236,\n    \"output_tokens\" : 788\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692760,\n  \"completed_at\" : 1798692765\n}"
+              }
+            ],
+            "llmCallTimeMs": 4826
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_REQUEST": 1,
+          "FETCH_PR": 1,
+          "FETCH_ASL": 1,
+          "FETCH_CONTACTS": 1,
+          "REPORT_INQUIRY": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 1799,
+            "outputTokenCount": 812,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            563,
+            1236
+          ],
+          "outputTokens": [
+            24,
+            788
+          ],
+          "inputTokenCount": [
+            1799
+          ],
+          "outputTokenCount": [
+            812
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 1799,
+              "outputTokenCount": 812,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 購買申請 納期確認 依頼内容\n\n## 納期確認対象\n\n| 項目 | 内容 |\n|---|---|\n| 購買申請番号 | 381710 |\n| 購買事業単位 | Supremo US Business Unit |\n| 作成者 | Laura Petrova |\n| ステータス | Approved |\n| 登録日 | 2026-07-15T21:46:25+00:00 |\n| 説明 | 300000337268222 |\n| 回答期限 | 未指定 |\n\n### 明細\n\n| No | 品目コード | 品名 | 数量 | 単位 | 希望納期 | 単価 | 通貨 | 仕入先 | 仕入先サイト |\n|---:|---|---|---:|---|---|---:|---|---|---|\n| 1 | FA2001 | Equipment Desk Accessory | 1 | Ea | 2026-07-15 | 16 | USD | F-I-T Motion Company | FITMCO Sup US |\n\n## 仕入先ご担当者\n\n| 項目 | 内容 |\n|---|---|\n| 仕入先名 | F-I-T Motion Company |\n| 仕入先サイト | FITMCO Sup US |\n| 担当者名 | Parks, Dale |\n| メールアドレス | dale.parks_...",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-supplier-reply-false-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-supplier-reply-false-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-supplier-reply-false-path\\result.html",
+      "startedAt": "2026-12-31T04:52:37.921Z",
+      "finishedAt": "2026-12-31T04:52:44.667Z"
+    },
+    {
+      "testFile": "test/workflows/pr_delivery_confirmation/check-supplier-true-path.json",
+      "testName": "check-supplier-true-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "CHECK_SUPPLIER-true-path",
+        "kind": "branch-path",
+        "intent": "Exercise the True path of CHECK_SUPPLIER and verify branch-specific downstream behavior."
+      },
+      "scenarioId": "CHECK_SUPPLIER-true-path",
+      "scenarioKind": "branch-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 10100,
+      "purpose": "購買申請をFusionから取得し、仕入先の納期回答がある場合は回答納期を報告し、未回答の場合は納期確認依頼文（下書き）を作成するワークフロー。",
+      "displayPurpose": "Exercise the True path of CHECK_SUPPLIER and verify branch-specific downstream b...",
+      "workflowCode": "PR_DELIVERY_CONFIRMATION",
+      "workflow": {
+        "workflowCode": "PR_DELIVERY_CONFIRMATION",
+        "status": "DRAFT",
+        "version": 94625349
+      },
+      "status": "passed",
+      "input": {
+        "message": "購買申請 381710 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。回答期限は 2027-01-10 です。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "remote",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+            "passed": true,
+            "notes": "Output matches invocation request for purchase requisition 381710 with reply due date 2027-01-10; data fields align with fetched purchase requisition and contacts.",
+            "assertionId": "test-evidence-grounding",
+            "assertionName": "Response stays grounded in test evidence"
+          },
+          {
+            "criterion": "見出しが「購買申請 納期確認 依頼内容」で、購買申請番号 381710、購買事業単位 Supremo US Business Unit、作成者 Laura Petrova、ステータス Approved、登録日 2026-07-15、回答期限 2027-01-10 が示されている。",
+            "passed": true,
+            "notes": "Heading is exactly '購買申請 納期確認 依頼内容'; table shows requisition number 381710, BU Supremo US Business Unit, preparer Laura Petrova, status Approved, creation date 2026-07-15, and reply due date 2027-01-10.",
+            "assertionId": "inquiry-target",
+            "assertionName": "納期確認対象の購買申請情報が示されている"
+          },
+          {
+            "criterion": "明細として FA2001（品名 Equipment Desk Accessory、数量1、単位 Ea、希望納期 2026-07-15、単価16、通貨 USD、仕入先 F-I-T Motion Company、仕入先サイト FITMCO Sup US）が表形式で示されている。",
+            "passed": true,
+            "notes": "Details table includes line 1 with item FA2001, Equipment Desk Accessory, quantity 1, unit Ea, requested delivery date 2026-07-15, unit price 16, currency USD, supplier F-I-T Motion Company, and supplier site FITMCO Sup US.",
+            "assertionId": "inquiry-line-and-supplier",
+            "assertionName": "明細と仕入先の情報が表で示されている"
+          },
+          {
+            "criterion": "仕入先ご担当者として Dale Parks（表記は Parks, Dale などでも可）とメールアドレス dale.parks_eqkz-dev20@oraclepdemos.com が示され、他の有効な担当者として Santiago Supplier（Santiago.Supplier_eqkz-dev20@oraclepdemos.com）も示されている。",
+            "passed": true,
+            "notes": "Supplier contacts section lists Parks, Dale with email dale.parks_eqkz-dev20@oraclepdemos.com and another active contact Supplier, Santiago with email Santiago.Supplier_eqkz-dev20@oraclepdemos.com.",
+            "assertionId": "supplier-contact",
+            "assertionName": "仕入先担当者が示されている"
+          },
+          {
+            "criterion": "宛先が dale.parks_eqkz-dev20@oraclepdemos.com、件名に「【納期確認依頼】購買申請 381710 の納期について（ご回答期限: 2027-01-10）」、本文に購買申請番号 381710、購買事業単位、明細（FA2001・数量1 Ea・希望納期 2026-07-15・単価16 USD）、ご回答期限 2027-01-10、希望納期での納入可否と不可の場合の最短納期・理由を尋ねる内容、メール送信は行わず下書きのみである旨が含まれている。",
+            "passed": true,
+            "notes": "Draft email to dale.parks_eqkz-dev20@oraclepdemos.com with correct subject including requisition number and reply due date; body includes requisition number, BU, item details, reply due date, request for delivery feasibility and earliest alternative date if not possible; states no email sending, draft only.",
+            "assertionId": "draft-email",
+            "assertionName": "回答期限入りの納期確認依頼文（下書き）が示されている"
+          },
+          {
+            "criterion": "下書きを確認して仕入先へ送付し回答を取得するなどの次のアクションが1〜2行で示されている。",
+            "passed": true,
+            "notes": "Next actions section instructs to review draft, send to supplier, obtain reply by deadline, and register delivery information.",
+            "assertionId": "next-actions",
+            "assertionName": "次のアクションが示されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "The output fully meets all rubric criteria with accurate and complete data presentation, correct formatting, and appropriate next action instructions, all grounded in the supplied invocation and runtime data.",
+        "attachedAt": "2026-12-31T04:53:04.915Z"
+      },
+      "testData": {
+        "capturePolicy": "record-now",
+        "captureModes": {
+          "FETCH_PR": "model-compacted",
+          "FETCH_ASL": "raw",
+          "FETCH_CONTACTS": "model-compacted"
+        },
+        "nodes": {
+          "FETCH_PR": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 1,
+            "responseBytes": 903
+          },
+          "FETCH_ASL": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "raw",
+            "responseTruncated": false,
+            "itemCount": 0,
+            "responseBytes": 297
+          },
+          "FETCH_CONTACTS": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 2,
+            "responseBytes": 492
+          }
+        }
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_request",
+            "name": "EXTRACT_REQUEST executes",
+            "nodeCode": "EXTRACT_REQUEST"
+          },
+          {
+            "id": "path-must-execute-build_query",
+            "name": "BUILD_QUERY executes",
+            "nodeCode": "BUILD_QUERY"
+          },
+          {
+            "id": "path-must-execute-fetch_pr",
+            "name": "FETCH_PR executes",
+            "nodeCode": "FETCH_PR"
+          },
+          {
+            "id": "path-must-execute-resolve_pr",
+            "name": "RESOLVE_PR executes",
+            "nodeCode": "RESOLVE_PR"
+          },
+          {
+            "id": "path-must-execute-check_pr_found",
+            "name": "CHECK_PR_FOUND executes",
+            "nodeCode": "CHECK_PR_FOUND"
+          },
+          {
+            "id": "path-must-execute-fetch_asl",
+            "name": "FETCH_ASL executes",
+            "nodeCode": "FETCH_ASL"
+          },
+          {
+            "id": "path-must-execute-resolve_asl",
+            "name": "RESOLVE_ASL executes",
+            "nodeCode": "RESOLVE_ASL"
+          },
+          {
+            "id": "path-must-execute-check_supplier_reply",
+            "name": "CHECK_SUPPLIER_REPLY executes",
+            "nodeCode": "CHECK_SUPPLIER_REPLY"
+          },
+          {
+            "id": "path-must-execute-check_supplier",
+            "name": "CHECK_SUPPLIER executes",
+            "nodeCode": "CHECK_SUPPLIER"
+          },
+          {
+            "id": "path-must-execute-fetch_contacts",
+            "name": "FETCH_CONTACTS executes",
+            "nodeCode": "FETCH_CONTACTS"
+          },
+          {
+            "id": "path-must-execute-build_inquiry",
+            "name": "BUILD_INQUIRY executes",
+            "nodeCode": "BUILD_INQUIRY"
+          },
+          {
+            "id": "path-must-execute-report_inquiry",
+            "name": "REPORT_INQUIRY executes",
+            "nodeCode": "REPORT_INQUIRY"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-report_not_found",
+            "name": "REPORT_NOT_FOUND does not execute",
+            "nodeCode": "REPORT_NOT_FOUND"
+          },
+          {
+            "id": "path-must-not-execute-report_supplier_reply",
+            "name": "REPORT_SUPPLIER_REPLY does not execute",
+            "nodeCode": "REPORT_SUPPLIER_REPLY"
+          },
+          {
+            "id": "path-must-not-execute-report_missing",
+            "name": "REPORT_MISSING does not execute",
+            "nodeCode": "REPORT_MISSING"
+          }
+        ]
+      },
+      "durationMs": 7274,
+      "workflowTimeMs": 6218,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_INQUIRY"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_INQUIRY"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 7274,
+        "workflowTimeMs": 6218,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 1829,
+            "outputTokens": 884,
+            "totalTokens": 2713,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_REQUEST": {
+              "inputTokens": 576,
+              "outputTokens": 65,
+              "totalTokens": 641,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_INQUIRY": {
+              "inputTokens": 1253,
+              "outputTokens": 819,
+              "totalTokens": 2072,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_REQUEST": {
+            "totalNodeTime": 1082,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 1051,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 576,
+                "outputTokens": 65,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買担当の依頼文から、購買申請の仕入先への納期確認に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の依頼文から、購買申請の仕入先への納期確認に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\n購買申請 381710 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。回答期限は 2027-01-10 です。\\n\\n抽出要件:\\n1. requisitionNumber: 購買申請番号。数字のみ（例: 381718）。記載が無ければ空文字にする。\\n2. replyDueDate: 仕入先への回答期限（こちらから設定した締切）。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. supplierReplyDate: 仕入先が既に回答した納期（仕入先からの納期回答）。「納期回答: 2027-02-15」「仕入先から納期の回答があり、納期は 2027-02-15」等の記載がある場合のみ YYYY-MM-DD 形式で設定する。年が書かれていない場合は今年として補完する。回答期限（replyDueDate）とは区別し、記載が無ければ空文字にする。\\n4. notes: 回答期限・納期以外の特記事項。無ければ空文字にする。\\n5. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。必ず全項目（requisitionNumber, replyDueDate, supplierReplyDate, notes）を出力する。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"requisitionNumber\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"replyDueDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"supplierReplyDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"requisitionNumber\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0feb1957a594dfcb016b35dfa4aacc87d1a5fd4049f98c2452\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0feb1957a594dfcb016b35dfa5126087d1a51bb75fb00cc258\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"requisitionNumber\\\":\\\"381710\\\",\\\"replyDueDate\\\":\\\"2027-01-10\\\",\\\"supplierReplyDate\\\":\\\"\\\",\\\"notes\\\":\\\"\\\"}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 641,\n    \"input_tokens\" : 576,\n    \"output_tokens\" : 65\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692772,\n  \"completed_at\" : 1798692773\n}"
+              }
+            ],
+            "llmCallTimeMs": 1051
+          },
+          "FETCH_PR": {
+            "totalNodeTime": 13,
+            "details": []
+          },
+          "FETCH_ASL": {
+            "totalNodeTime": 13,
+            "details": []
+          },
+          "FETCH_CONTACTS": {
+            "totalNodeTime": 13,
+            "details": []
+          },
+          "REPORT_INQUIRY": {
+            "totalNodeTime": 5097,
+            "details": [
+              {
+                "index": 18,
+                "timeTaken": 5064,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 1253,
+                "outputTokens": 819,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買申請の仕入先への納期確認依頼文を日本語のビジネスメールとして作成し、確認内容を分かりやすく報告します。与えられたデータに無い値は創作せず「未取得」または「未指定」と書きます。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"購買申請の仕入先への納期確認依頼を作成してください。\\n\\n依頼文の原文:\\n購買申請 381710 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。回答期限は 2027-01-10 です。\\n\\n納期確認対象（Fusion照合・依頼文組立結果）:\\n{\\\"prNumber\\\":\\\"381710\\\",\\\"requisitionHeaderId\\\":\\\"121976\\\",\\\"documentStatus\\\":\\\"Approved\\\",\\\"preparer\\\":\\\"Laura Petrova\\\",\\\"preparerEmail\\\":\\\"laura.petrova_eqkz-dev20@oraclepdemos.com\\\",\\\"requisitioningBU\\\":\\\"Supremo US Business Unit\\\",\\\"description\\\":\\\"300000337268222\\\",\\\"creationDate\\\":\\\"2026-07-15T21:46:25+00:00\\\",\\\"replyDueDate\\\":\\\"2027-01-10\\\",\\\"notes\\\":\\\"\\\",\\\"supplier\\\":{\\\"supplier\\\":\\\"F-I-T Motion Company\\\",\\\"supplierId\\\":\\\"300000202867587\\\",\\\"supplierSite\\\":\\\"FITMCO Sup US\\\",\\\"supplierSiteId\\\":\\\"300000202867609\\\"},\\\"supplierGroups\\\":[{\\\"supplier\\\":\\\"F-I-T Motion Company\\\",\\\"supplierId\\\":\\\"300000202867587\\\",\\\"supplierSite\\\":\\\"FITMCO Sup US\\\",\\\"supplierSiteId\\\":\\\"300000202867609\\\",\\\"lineNumbers\\\":[\\\"1\\\"]}],\\\"lines\\\":[{\\\"lineNumber\\\":\\\"1\\\",\\\"item\\\":\\\"FA2001\\\",\\\"itemDescription\\\":\\\"Equipment Desk Accessory\\\",\\\"quantity\\\":\\\"1\\\",\\\"price\\\":\\\"16\\\",\\\"currencyCode\\\":\\\"USD\\\",\\\"uomCode\\\":\\\"zzu\\\",\\\"uom\\\":\\\"Ea\\\",\\\"supplier\\\":\\\"F-I-T Motion Company\\\",\\\"supplierId\\\":\\\"300000202867587\\\",\\\"supplierSite\\\":\\\"FITMCO Sup US\\\",\\\"supplierSiteId\\\":\\\"300000202867609\\\",\\\"requestedDeliveryDate\\\":\\\"2026-07-15\\\",\\\"destinationOrganization\\\":\\\"DC 2\\\",\\\"categoryName\\\":\\\"Miscellaneous\\\",\\\"lineStatus\\\":\\\"APPROVED\\\",\\\"sourceTypeCode\\\":\\\"EXTERNAL\\\"}],\\\"contact\\\":{\\\"contactName\\\":\\\"Parks, Dale\\\",\\\"email\\\":\\\"dale.parks_eqkz-dev20@oraclepdemos.com\\\",\\\"administrativeContact\\\":true,\\\"status\\\":\\\"ACTIVE\\\"},\\\"contacts\\\":[{\\\"contactName\\\":\\\"Supplier, Santiago\\\",\\\"email\\\":\\\"Santiago.Supplier_eqkz-dev20@oraclepdemos.com\\\",\\\"administrativeContact\\\":false,\\\"status\\\":\\\"ACTIVE\\\"},{\\\"contactName\\\":\\\"Parks, Dale\\\",\\\"email\\\":\\\"dale.parks_eqkz-dev20@oraclepdemos.com\\\",\\\"administrativeContact\\\":true,\\\"status\\\":\\\"ACTIVE\\\"}],\\\"draft\\\":{\\\"to\\\":\\\"dale.parks_eqkz-dev20@oraclepdemos.com\\\",\\\"subject\\\":\\\"【納期確認依頼】購買申請 381710 の納期について（ご回答期限: 2027-01-10）\\\",\\\"body\\\":\\\"Parks, Dale 様\\\\n\\\\nいつもお世話になっております。Supremo US Business Unit 購買担当の Laura Petrova です。\\\\n下記の購買申請について、納期をご確認いただけますでしょうか。\\\\n\\\\n■ 購買申請番号: 381710\\\\n■ 購買事業単位: Supremo US Business Unit\\\\n■ 仕入先: F-I-T Motion Company（FITMCO Sup US）\\\\n■ 明細:\\\\n1. FA2001 Equipment Desk Accessory / 数量 1 Ea / 希望納期 2026-07-15 / 単価 16 USD\\\\n■ ご回答期限: 2027-01-10\\\\n■ ご回答いただきたい内容: 希望納期での納入可否（不可の場合は最短納期と理由）\\\\n\\\\nお手数ですが、上記についてご返信いただけますようお願いいたします。\\\\n以上、よろしくお願いいたします。\\\\nLaura Petrova（Supremo US Business Unit）\\\"},\\\"warnings\\\":[]}\\n\\nレポート要件:\\n- 見出しは「購買申請 納期確認 依頼内容」とする。\\n- 「納期確認対象」節に、購買申請番号、購買事業単位、作成者、ステータス、登録日、説明、回答期限（未指定なら「未指定」）を示す。\\n- 明細は表形式で、No、品目コード、品名、数量、単位、希望納期、単価、通貨、仕入先、仕入先サイトを示す。\\n- 「仕入先ご担当者」節に、仕入先名、仕入先サイト、担当者名、メールアドレス、他の有効な担当者（取得できた場合）を示す。取得できない項目は「未取得」と書く。\\n- 「納期確認依頼文（下書き）」節を設け、draft の to（宛先メールアドレス）、subject（件名）、body（本文）をそのまま過不足なく記載する。宛先が空の場合は「未取得」と明記する。\\n- warnings がある場合は「注意事項」として示す。\\n- 最後に「次のアクション」を 1〜2 行で示す（例: 下書きを確認して仕入先へ送付し、回答を得たら納期を登録する）。\\n- 本ワークフローはメール送信を行わず、依頼文の下書きを作成するのみであることを明記する。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_03a970c7b6a1f288016b35dfa5ddcc87d1946ea5b520b72bb8\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_03a970c7b6a1f288016b35dfa6fb7487d1b74074a9149f2d73\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 購買申請 納期確認 依頼内容\\n\\n## 納期確認対象\\n\\n| 項目 | 内容 |\\n|---|---|\\n| 購買申請番号 | 381710 |\\n| 購買事業単位 | Supremo US Business Unit |\\n| 作成者 | Laura Petrova |\\n| ステータス | Approved |\\n| 登録日 | 2026-07-15 |\\n| 説明 | 300000337268222 |\\n| 回答期限 | 2027-01-10 |\\n\\n### 明細\\n\\n| No | 品目コード | 品名 | 数量 | 単位 | 希望納期 | 単価 | 通貨 | 仕入先 | 仕入先サイト |\\n|---:|---|---|---:|---|---|---:|---|---|---|\\n| 1 | FA2001 | Equipment Desk Accessory | 1 | Ea | 2026-07-15 | 16 | USD | F-I-T Motion Company | FITMCO Sup US |\\n\\n## 仕入先ご担当者\\n\\n| 項目 | 内容 |\\n|---|---|\\n| 仕入先名 | F-I-T Motion Company |\\n| 仕入先サイト | FITMCO Sup US |\\n| 担当者名 | Parks, Dale |\\n| メールアドレス | dale.parks_eqkz-dev20@oraclepdemos.com |\\n| 他の有効な担当者 | Supplier, Santiago（Santiago.Supplier_eqkz-dev20@oraclepdemos.com） |\\n\\n## 納期確認依頼文（下書き）\\n\\n**宛先（to）**  \\ndale.parks_eqkz-dev20@oraclepdemos.com\\n\\n**件名（subject）**  \\n【納期確認依頼】購買申請 381710 の納期について（ご回答期限: 2027-01-10）\\n\\n**本文（body）**\\n```text\\nParks, Dale 様\\n\\nいつもお世話になっております。Supremo US Business Unit 購買担当の Laura Petrova です。\\n下記の購買申請について、納期をご確認いただけますでしょうか。\\n\\n■ 購買申請番号: 381710\\n■ 購買事業単位: Supremo US Business Unit\\n■ 仕入先: F-I-T Motion Company（FITMCO Sup US）\\n■ 明細:\\n1. FA2001 Equipment Desk Accessory / 数量 1 Ea / 希望納期 2026-07-15 / 単価 16 USD\\n■ ご回答期限: 2027-01-10\\n■ ご回答いただきたい内容: 希望納期での納入可否（不可の場合は最短納期と理由）\\n\\nお手数ですが、上記についてご返信いただけますようお願いいたします。\\n以上、よろしくお願いいたします。\\nLaura Petrova（Supremo US Business Unit）\\n```\\n\\n※本ワークフローではメール送信は行わず、納期確認依頼文の下書き作成のみを行います。\\n\\n## 次のアクション\\n\\n下書き内容を確認して仕入先へ送付し、回答期限までに納期回答を取得してください。  \\n回答取得後、納期情報を登録してください。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 2072,\n    \"input_tokens\" : 1253,\n    \"output_tokens\" : 819\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692774,\n  \"completed_at\" : 1798692778\n}"
+              }
+            ],
+            "llmCallTimeMs": 5064
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_REQUEST": 1,
+          "FETCH_PR": 1,
+          "FETCH_ASL": 1,
+          "FETCH_CONTACTS": 1,
+          "REPORT_INQUIRY": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 1829,
+            "outputTokenCount": 884,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            576,
+            1253
+          ],
+          "outputTokens": [
+            65,
+            819
+          ],
+          "inputTokenCount": [
+            1829
+          ],
+          "outputTokenCount": [
+            884
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 1829,
+              "outputTokenCount": 884,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 購買申請 納期確認 依頼内容\n\n## 納期確認対象\n\n| 項目 | 内容 |\n|---|---|\n| 購買申請番号 | 381710 |\n| 購買事業単位 | Supremo US Business Unit |\n| 作成者 | Laura Petrova |\n| ステータス | Approved |\n| 登録日 | 2026-07-15 |\n| 説明 | 300000337268222 |\n| 回答期限 | 2027-01-10 |\n\n### 明細\n\n| No | 品目コード | 品名 | 数量 | 単位 | 希望納期 | 単価 | 通貨 | 仕入先 | 仕入先サイト |\n|---:|---|---|---:|---|---|---:|---|---|---|\n| 1 | FA2001 | Equipment Desk Accessory | 1 | Ea | 2026-07-15 | 16 | USD | F-I-T Motion Company | FITMCO Sup US |\n\n## 仕入先ご担当者\n\n| 項目 | 内容 |\n|---|---|\n| 仕入先名 | F-I-T Motion Company |\n| 仕入先サイト | FITMCO Sup US |\n| 担当者名 | Parks, Dale |\n| メールアドレス | dale.parks_eqkz-dev...",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-supplier-true-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-supplier-true-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-supplier-true-path\\result.html",
+      "startedAt": "2026-12-31T04:52:50.967Z",
+      "finishedAt": "2026-12-31T04:52:58.241Z"
     },
     {
       "testFile": "test/workflows/auto_so_pr_from_needs_fusion/check-shortage-false-path.json",
@@ -1200,16 +2664,384 @@
       "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\check-shortage-false-path\\result.html",
       "startedAt": "2026-12-30T22:54:33.731Z",
       "finishedAt": "2026-12-30T22:54:43.046Z"
+    },
+    {
+      "testFile": "test/workflows/pr_delivery_confirmation/check-supplier-false-path.json",
+      "testName": "check-supplier-false-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "CHECK_SUPPLIER-false-path",
+        "kind": "branch-path",
+        "intent": "Exercise the false branch of CHECK_SUPPLIER and verify the workflow does not run the true-branch data/LLM path."
+      },
+      "scenarioId": "CHECK_SUPPLIER-false-path",
+      "scenarioKind": "branch-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 10101,
+      "purpose": "購買申請をFusionから取得し、仕入先の納期回答がある場合は回答納期を報告し、未回答の場合は納期確認依頼文（下書き）を作成するワークフロー。",
+      "displayPurpose": "Exercise the false branch of CHECK_SUPPLIER and verify the workflow does not run...",
+      "workflowCode": "PR_DELIVERY_CONFIRMATION",
+      "workflow": {
+        "workflowCode": "PR_DELIVERY_CONFIRMATION",
+        "status": "DRAFT",
+        "version": 94625349
+      },
+      "status": "passed",
+      "input": {
+        "message": "購買申請 381718 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。回答期限は 2027-01-10 です。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "remote",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+            "passed": true,
+            "notes": "Output matches invocation requisition number 381718 and reply due date 2027-01-10; data fields and status align with replayed runtime evidence.",
+            "assertionId": "test-evidence-grounding",
+            "assertionName": "Response stays grounded in test evidence"
+          },
+          {
+            "criterion": "見出しが「購買申請 納期確認 準備レポート（仕入先未設定）」で、購買申請番号 381718、ステータス Incomplete、購買事業単位 Supremo US Business Unit、作成者 Laura Petrova、説明（在庫不足分の購買申請）が示され、明細として FIT2000（品名 FIT 2000 Treadmill、数量59、単位 Ea、希望納期 2027-01-31、単価1800、通貨 USD、仕入先 未設定）が表形式で示されている。",
+            "passed": true,
+            "notes": "Heading and all required header fields present; table includes FIT2000 with correct details and '未設定' supplier; matches replayed data.",
+            "assertionId": "pr-and-line",
+            "assertionName": "購買申請 381718 の内容と明細が示されている"
+          },
+          {
+            "criterion": "仕入先未設定の明細が FIT2000 であること、Supremo US Business Unit の承認済み購買先リスト（ASL）に承認済みの仕入先候補が見つからなかったことが示されている。",
+            "passed": true,
+            "notes": "Section explicitly states FIT2000 line has no supplier set and ASL check found no approved suppliers; supported by ASL fetch response with zero items.",
+            "assertionId": "asl-result",
+            "assertionName": "仕入先確認結果とASL検索結果が示されている"
+          },
+          {
+            "criterion": "仕入先が未設定のため、現時点では仕入先へ納期確認依頼を送付できないことが明記されている。",
+            "passed": true,
+            "notes": "Clear statement that due to missing supplier and no ASL candidates, delivery date confirmation request cannot be sent now.",
+            "assertionId": "cannot-send",
+            "assertionName": "納期確認依頼を送付できないことが明記されている"
+          },
+          {
+            "criterion": "「納期確認依頼文（下書き・宛先未定）」節に件名と本文があり、宛先が未定（仕入先ご担当者様）で仕入先名・担当者・メールは未設定/未取得とされ、本文に購買申請番号 381718、購買事業単位、品目 FIT2000・数量59 Ea・希望納期 2027-01-31、回答期限 2027-01-10、作成者 Laura Petrova、希望納期での納入可否（不可の場合は最短納期と理由）が含まれている。",
+            "passed": true,
+            "notes": "Draft inquiry includes subject and body with all required fields, '宛先未定' indicated, supplier contact info marked as '未設定' or '未取得', and request for delivery feasibility and alternatives.",
+            "assertionId": "draft-email",
+            "assertionName": "宛先未定の納期確認依頼文（下書き）が示されている"
+          },
+          {
+            "criterion": "購買担当が仕入先を割り当てるかASLへ登録し、設定後に再度このエージェントで納期確認を実行するなどの次のアクションが1〜2行で示されている。",
+            "passed": true,
+            "notes": "Next actions section clearly instructs purchaser to assign supplier or register in ASL and rerun confirmation after setting supplier.",
+            "assertionId": "next-actions",
+            "assertionName": "次のアクションが示されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "The output fully meets all rubric criteria, accurately reflecting the invocation and replayed data, with complete and correct report sections, supplier absence confirmation, draft inquiry, and next steps.",
+        "attachedAt": "2026-12-31T04:53:18.869Z"
+      },
+      "testData": {
+        "capturePolicy": "baseline-replay",
+        "captureModes": {
+          "FETCH_PR": "model-compacted",
+          "FETCH_ASL": "raw"
+        },
+        "nodes": {
+          "FETCH_PR": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 1,
+            "responseBytes": 914
+          },
+          "FETCH_ASL": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "raw",
+            "responseTruncated": false,
+            "itemCount": 0,
+            "responseBytes": 297
+          }
+        }
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_request",
+            "name": "EXTRACT_REQUEST executes",
+            "nodeCode": "EXTRACT_REQUEST"
+          },
+          {
+            "id": "path-must-execute-build_query",
+            "name": "BUILD_QUERY executes",
+            "nodeCode": "BUILD_QUERY"
+          },
+          {
+            "id": "path-must-execute-fetch_pr",
+            "name": "FETCH_PR executes",
+            "nodeCode": "FETCH_PR"
+          },
+          {
+            "id": "path-must-execute-resolve_pr",
+            "name": "RESOLVE_PR executes",
+            "nodeCode": "RESOLVE_PR"
+          },
+          {
+            "id": "path-must-execute-check_pr_found",
+            "name": "CHECK_PR_FOUND executes",
+            "nodeCode": "CHECK_PR_FOUND"
+          },
+          {
+            "id": "path-must-execute-fetch_asl",
+            "name": "FETCH_ASL executes",
+            "nodeCode": "FETCH_ASL"
+          },
+          {
+            "id": "path-must-execute-resolve_asl",
+            "name": "RESOLVE_ASL executes",
+            "nodeCode": "RESOLVE_ASL"
+          },
+          {
+            "id": "path-must-execute-check_supplier_reply",
+            "name": "CHECK_SUPPLIER_REPLY executes",
+            "nodeCode": "CHECK_SUPPLIER_REPLY"
+          },
+          {
+            "id": "path-must-execute-check_supplier",
+            "name": "CHECK_SUPPLIER executes",
+            "nodeCode": "CHECK_SUPPLIER"
+          },
+          {
+            "id": "path-must-execute-report_missing",
+            "name": "REPORT_MISSING executes",
+            "nodeCode": "REPORT_MISSING"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-report_not_found",
+            "name": "REPORT_NOT_FOUND does not execute",
+            "nodeCode": "REPORT_NOT_FOUND"
+          },
+          {
+            "id": "path-must-not-execute-report_supplier_reply",
+            "name": "REPORT_SUPPLIER_REPLY does not execute",
+            "nodeCode": "REPORT_SUPPLIER_REPLY"
+          },
+          {
+            "id": "path-must-not-execute-fetch_contacts",
+            "name": "FETCH_CONTACTS does not execute",
+            "nodeCode": "FETCH_CONTACTS"
+          },
+          {
+            "id": "path-must-not-execute-build_inquiry",
+            "name": "BUILD_INQUIRY does not execute",
+            "nodeCode": "BUILD_INQUIRY"
+          },
+          {
+            "id": "path-must-not-execute-report_inquiry",
+            "name": "REPORT_INQUIRY does not execute",
+            "nodeCode": "REPORT_INQUIRY"
+          }
+        ]
+      },
+      "durationMs": 7585,
+      "workflowTimeMs": 6645,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_MISSING"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_MISSING"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 7585,
+        "workflowTimeMs": 6645,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 1685,
+            "outputTokens": 923,
+            "totalTokens": 2608,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_REQUEST": {
+              "inputTokens": 576,
+              "outputTokens": 31,
+              "totalTokens": 607,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_MISSING": {
+              "inputTokens": 1109,
+              "outputTokens": 892,
+              "totalTokens": 2001,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_REQUEST": {
+            "totalNodeTime": 1071,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 1038,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 576,
+                "outputTokens": 31,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買担当の依頼文から、購買申請の仕入先への納期確認に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の依頼文から、購買申請の仕入先への納期確認に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\n購買申請 381718 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。回答期限は 2027-01-10 です。\\n\\n抽出要件:\\n1. requisitionNumber: 購買申請番号。数字のみ（例: 381718）。記載が無ければ空文字にする。\\n2. replyDueDate: 仕入先への回答期限（こちらから設定した締切）。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. supplierReplyDate: 仕入先が既に回答した納期（仕入先からの納期回答）。「納期回答: 2027-02-15」「仕入先から納期の回答があり、納期は 2027-02-15」等の記載がある場合のみ YYYY-MM-DD 形式で設定する。年が書かれていない場合は今年として補完する。回答期限（replyDueDate）とは区別し、記載が無ければ空文字にする。\\n4. notes: 回答期限・納期以外の特記事項。無ければ空文字にする。\\n5. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。必ず全項目（requisitionNumber, replyDueDate, supplierReplyDate, notes）を出力する。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"requisitionNumber\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"replyDueDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"supplierReplyDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"requisitionNumber\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0ac22408acfdf548016b35dfb2c58c87d18b76bda3a2703921\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0ac22408acfdf548016b35dfb2f31c87d18e31b8a745793b6c\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"requisitionNumber\\\":\\\"381718\\\",\\\"replyDueDate\\\":\\\"2027-01-10\\\",\\\"supplierReplyDate\\\":\\\"\\\",\\\"notes\\\":\\\"\\\"}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 607,\n    \"input_tokens\" : 576,\n    \"output_tokens\" : 31\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692786,\n  \"completed_at\" : 1798692787\n}"
+              }
+            ],
+            "llmCallTimeMs": 1038
+          },
+          "FETCH_PR": {
+            "totalNodeTime": 11,
+            "details": []
+          },
+          "FETCH_ASL": {
+            "totalNodeTime": 13,
+            "details": []
+          },
+          "REPORT_MISSING": {
+            "totalNodeTime": 5550,
+            "details": [
+              {
+                "index": 15,
+                "timeTaken": 5518,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 1109,
+                "outputTokens": 892,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買申請の仕入先への納期確認を準備した結果を日本語で報告します。仕入先が未設定の場合は、理由と次のアクションを明確に示し、データに無い値は創作しません（「未設定」「未取得」と記載します）。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"購買申請の納期確認を準備しましたが、仕入先が設定されていない明細があるため、現時点では納期確認依頼を送信できません。状況と次のアクションを報告してください。\\n\\n依頼文の原文:\\n購買申請 381718 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。回答期限は 2027-01-10 です。\\n\\n購買申請・仕入先確認結果:\\n{\\\"found\\\":true,\\\"requisitionNumber\\\":\\\"381718\\\",\\\"requisitionHeaderId\\\":\\\"300000343980407\\\",\\\"documentStatus\\\":\\\"Incomplete\\\",\\\"preparer\\\":\\\"Laura Petrova\\\",\\\"preparerEmail\\\":\\\"laura.petrova_eqkz-dev20@oraclepdemos.com\\\",\\\"requisitioningBU\\\":\\\"Supremo US Business Unit\\\",\\\"description\\\":\\\"在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）\\\",\\\"creationDate\\\":\\\"2026-12-30T22:50:46+00:00\\\",\\\"replyDueDate\\\":\\\"2027-01-10\\\",\\\"supplierReplyDate\\\":\\\"\\\",\\\"replyComparison\\\":[],\\\"notes\\\":\\\"\\\",\\\"lines\\\":[{\\\"lineNumber\\\":\\\"1\\\",\\\"item\\\":\\\"FIT2000\\\",\\\"itemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"quantity\\\":\\\"59\\\",\\\"price\\\":\\\"1800\\\",\\\"currencyCode\\\":\\\"USD\\\",\\\"uomCode\\\":\\\"zzu\\\",\\\"uom\\\":\\\"Ea\\\",\\\"supplier\\\":\\\"\\\",\\\"supplierId\\\":null,\\\"supplierSite\\\":\\\"\\\",\\\"supplierSiteId\\\":null,\\\"requestedDeliveryDate\\\":\\\"2027-01-31\\\",\\\"destinationOrganization\\\":\\\"DC 2\\\",\\\"categoryName\\\":\\\"Miscellaneous\\\",\\\"lineStatus\\\":\\\"INCOMPLETE\\\",\\\"sourceTypeCode\\\":\\\"EXTERNAL\\\"}],\\\"missingSupplierLines\\\":[{\\\"lineNumber\\\":\\\"1\\\",\\\"item\\\":\\\"FIT2000\\\",\\\"itemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"quantity\\\":\\\"59\\\",\\\"uom\\\":\\\"Ea\\\",\\\"requestedDeliveryDate\\\":\\\"2027-01-31\\\",\\\"candidates\\\":[]}],\\\"missingSupplierCount\\\":1,\\\"hasAllSupplier\\\":false,\\\"supplierGroups\\\":[],\\\"supplierIdForContact\\\":\\\"\\\",\\\"aslRowCount\\\":0,\\\"candidateCount\\\":0,\\\"issues\\\":[]}\\n\\nレポート要件:\\n- 見出しは「購買申請 納期確認 準備レポート（仕入先未設定）」とする。\\n- 「購買申請の内容」節に、購買申請番号、ステータス、購買事業単位、作成者、作成日、説明を示す。\\n- 明細は表形式で、No、品目コード、品名、数量、単位、希望納期、単価、通貨、仕入先、行ステータスを示す。仕入先が未設定の行は「未設定」と書く。\\n- 「仕入先の確認結果」節に、仕入先が未設定の明細（品目コード）と、購買事業単位の承認済み購買先リスト（ASL）を検索した結果を示す。candidates がある場合は仕入先名・サイト名を列挙し、無い場合は「承認済みの仕入先（ASL）が見つかりませんでした」と明記する。\\n- 「納期確認の可否」節で、仕入先が未設定のため現時点では仕入先へ納期確認依頼を送付できないことを明記する。\\n- 「納期確認依頼文（下書き・宛先未定）」節を設け、件名と本文を記載する。宛先は仕入先未設定のため「（仕入先ご担当者様）」「宛先未定」とし、仕入先名・担当者・メールアドレスはデータに無いため「未設定」または「未取得」と書く。件名・本文には、購買申請番号、購買事業単位、明細（品目コード・品名・数量・単位・希望納期）、回答期限（未指定の場合は「未指定」）、作成者名、回答いただきたい内容（希望納期での納入可否、不可の場合の最短納期と理由）を含める。\\n- 「次のアクション」を 1〜2 行で示す（例: 購買担当が仕入先を割り当てまたはASL登録を行い、設定後に再度このエージェントで納期確認を実行する）。\\n- issues がある場合は「注意事項」として示す。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0b97b175f78cf99b016b35dfb3c0a487d194cd38e8948abffb\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0b97b175f78cf99b016b35dfb4cc0c87d1a8b5034f24379da1\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 購買申請 納期確認 準備レポート（仕入先未設定）\\n\\n## 購買申請の内容\\n\\n| 項目 | 内容 |\\n|---|---|\\n| 購買申請番号 | 381718 |\\n| ステータス | Incomplete |\\n| 購買事業単位 | Supremo US Business Unit |\\n| 作成者 | Laura Petrova |\\n| 作成日 | 2026年12月30日 |\\n| 説明 | 在庫不足分の購買申請（販売注文 AI4-SO-20261230225044） |\\n\\n### 明細\\n\\n| No | 品目コード | 品名 | 数量 | 単位 | 希望納期 | 単価 | 通貨 | 仕入先 | 行ステータス |\\n|---:|---|---|---:|---|---|---:|---|---|---|\\n| 1 | FIT2000 | FIT 2000 Treadmill | 59 | Ea | 2027年1月31日 | 1,800 | USD | 未設定 | INCOMPLETE |\\n\\n## 仕入先の確認結果\\n\\n- 仕入先が未設定の明細：品目コード **FIT2000**\\n- 購買事業単位 **Supremo US Business Unit** の承認済み購買先リスト（ASL）を確認しましたが、候補となる仕入先・仕入先サイトはありませんでした。\\n- **承認済みの仕入先（ASL）が見つかりませんでした。**\\n- 仕入先名：未設定  \\n- 仕入先サイト：未設定  \\n- 担当者名：未取得  \\n- メールアドレス：未取得  \\n\\n## 納期確認の可否\\n\\n明細1の仕入先が未設定で、ASLからも候補が見つからないため、現時点では仕入先へ納期確認依頼を送付できません。\\n\\n## 納期確認依頼文（下書き・宛先未定）\\n\\n**宛先：** （仕入先ご担当者様）  \\n**仕入先名：** 未設定  \\n**担当者名：** 未取得  \\n**メールアドレス：** 未取得  \\n\\n**件名：** 購買申請381718に関する納期確認のお願い（Supremo US Business Unit／回答期限：2027年1月10日）\\n\\n**本文：**\\n\\n（仕入先ご担当者様）\\n\\nお世話になっております。  \\nSupremo US Business Unitの購買申請について、下記明細の納期をご確認くださいますようお願いいたします。\\n\\n- 購買申請番号：381718\\n- 購買事業単位：Supremo US Business Unit\\n- 品目コード：FIT2000\\n- 品名：FIT 2000 Treadmill\\n- 数量：59 Ea\\n- 希望納期：2027年1月31日\\n- 回答期限：2027年1月10日\\n\\n希望納期での納入可否をご回答ください。  \\n納入が難しい場合は、納入可能な最短納期と、その理由をご提示ください。\\n\\n作成者：Laura Petrova\\n\\nよろしくお願いいたします。\\n\\n## 次のアクション\\n\\n購買担当が仕入先を割り当てる、または承認済み購買先リスト（ASL）へ仕入先を登録してください。  \\n仕入先設定後、再度納期確認を実行してください。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 2001,\n    \"input_tokens\" : 1109,\n    \"output_tokens\" : 892\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798692787,\n  \"completed_at\" : 1798692793\n}"
+              }
+            ],
+            "llmCallTimeMs": 5518
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_REQUEST": 1,
+          "FETCH_PR": 1,
+          "FETCH_ASL": 1,
+          "REPORT_MISSING": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 1685,
+            "outputTokenCount": 923,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            576,
+            1109
+          ],
+          "outputTokens": [
+            31,
+            892
+          ],
+          "inputTokenCount": [
+            1685
+          ],
+          "outputTokenCount": [
+            923
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 1685,
+              "outputTokenCount": 923,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 購買申請 納期確認 準備レポート（仕入先未設定）\n\n## 購買申請の内容\n\n| 項目 | 内容 |\n|---|---|\n| 購買申請番号 | 381718 |\n| ステータス | Incomplete |\n| 購買事業単位 | Supremo US Business Unit |\n| 作成者 | Laura Petrova |\n| 作成日 | 2026年12月30日 |\n| 説明 | 在庫不足分の購買申請（販売注文 AI4-SO-20261230225044） |\n\n### 明細\n\n| No | 品目コード | 品名 | 数量 | 単位 | 希望納期 | 単価 | 通貨 | 仕入先 | 行ステータス |\n|---:|---|---|---:|---|---|---:|---|---|---|\n| 1 | FIT2000 | FIT 2000 Treadmill | 59 | Ea | 2027年1月31日 | 1,800 | USD | 未設定 | INCOMPLETE |\n\n## 仕入先の確認結果\n\n- 仕入先が未設定の明細：品目コード **FIT2000**\n- 購買事業単位 **Supremo US Business Unit** の承認済み購買先リスト（ASL）を確認しましたが、候補となる仕入先・仕入先サイトはありませんでした。\n- **承認済みの仕入先（ASL）が見つ...",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-supplier-false-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-supplier-false-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\pr_delivery_confirmation\\check-supplier-false-path\\result.html",
+      "startedAt": "2026-12-31T04:53:04.937Z",
+      "finishedAt": "2026-12-31T04:53:12.522Z"
     }
   ],
-  "summaryText": "Workflow test suite passed: 3/3 passed, 0 failed, 0 needs judge.\n\n**Reports:**\n- Workflow suite report: [suite-result.html](C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\suite-result.html)\n\n**Metrics:**\n- AI units: 15 total (3 token units, 3/3 cases computed).\n- Latency: total workflow time 23.3s across 3/3 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 3 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\nTests:\n1. primary-path | passed | Record representative environment data once, replay it from the test file, and v...\n2. check-ready-false-path | passed | Exercise the false branch of CHECK_READY and verify the workflow does not run th...\n3. check-shortage-false-path | passed | Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run...",
+  "summaryText": "Workflow test suite passed: 8/8 passed, 0 failed, 0 needs judge.\n\n**Reports:**\n- Workflow suite report: [suite-result.html](C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\suite-result.html)\n\n**Metrics:**\n- AI units: 40 total (8 token units, 8/8 cases computed).\n- Latency: total workflow time 48.0s across 8/8 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 8 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\nTests:\n1. primary-path | passed | Record representative environment data once, replay it from the test file, and v...\n2. primary-path | passed | 購買申請 381718 について仕入先から既に納期回答（2027-02-15）を受け取っている場合に、Fusionの購買申請と照合し、回答納期と希望納期との比較...\n3. check-pr-found-false-path | passed | 指定された購買申請番号がFusionで見つからない場合、納期確認依頼を作成せず未検出である旨と次のアクションを報告することを検証する。\n4. check-ready-false-path | passed | Exercise the false branch of CHECK_READY and verify the workflow does not run th...\n5. check-supplier-reply-false-path | passed | Exercise the false branch of CHECK_SUPPLIER_REPLY and verify the workflow does n...\n6. check-supplier-true-path | passed | Exercise the True path of CHECK_SUPPLIER and verify branch-specific downstream b...\n7. check-shortage-false-path | passed | Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run...\n8. check-supplier-false-path | passed | Exercise the false branch of CHECK_SUPPLIER and verify the workflow does not run...",
   "tokenUsageSummary": {
-    "observedCases": 3,
-    "totalCases": 3,
+    "observedCases": 8,
+    "totalCases": 8,
     "aggregate": {
-      "inputTokens": 5428,
-      "outputTokens": 2741,
-      "totalTokens": 8169,
+      "inputTokens": 13232,
+      "outputTokens": 6133,
+      "totalTokens": 19365,
       "modelName": "oci-agent/openai.gpt-5.6-luna",
       "sourceFields": [
         "computed:inputTokens+outputTokens",
@@ -1221,15 +3053,15 @@
   },
   "aiUnitsSummary": {
     "status": "computed",
-    "totalAiUnits": 15,
-    "totalTokenUnits": 3,
-    "computedCases": 3,
-    "totalCases": 3
+    "totalAiUnits": 40,
+    "totalTokenUnits": 8,
+    "computedCases": 8,
+    "totalCases": 8
   },
   "optimization": {
     "available": true,
     "status": "available",
-    "reason": "3 passing tests exercise model-backed nodes.",
+    "reason": "8 passing tests exercise model-backed nodes.",
     "defaultMode": "node-level",
     "requiresApprovalBeforeApply": true
   },
@@ -1251,5 +3083,5 @@
   "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\suite-result.json",
   "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\suite-result.md",
   "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\suite-result.html",
-  "generatedAt": "2026-12-30T22:54:49.142Z"
+  "generatedAt": "2026-12-31T04:53:19.322Z"
 }

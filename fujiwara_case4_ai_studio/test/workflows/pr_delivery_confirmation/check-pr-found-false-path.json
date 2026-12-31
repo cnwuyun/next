@@ -1,0 +1,182 @@
+{
+  "testName": "check-pr-found-false-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "CHECK_PR_FOUND-false-path",
+    "kind": "branch-path",
+    "intent": "指定された購買申請番号がFusionで見つからない場合、納期確認依頼を作成せず未検出である旨と次のアクションを報告することを検証する。"
+  },
+  "workflow": {
+    "workflowCode": "PR_DELIVERY_CONFIRMATION"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-31T03:17:13.084Z",
+    "userPrompt": "購買申請をFusionから取得し、仕入先・仕入先担当者と照合して納期確認依頼文（下書き）を作成するワークフロー。",
+    "modelNotes": "CHECK_PR_FOUND の false 分岐（購買申請が見つからない場合）を、FETCH_PR の応答を空に差し替えて検証する。"
+  },
+  "input": {
+    "message": "購買申請 999999 の納期確認をお願いします。"
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_request",
+        "name": "EXTRACT_REQUEST executes",
+        "nodeCode": "EXTRACT_REQUEST"
+      },
+      {
+        "id": "path-must-execute-build_query",
+        "name": "BUILD_QUERY executes",
+        "nodeCode": "BUILD_QUERY"
+      },
+      {
+        "id": "path-must-execute-fetch_pr",
+        "name": "FETCH_PR executes",
+        "nodeCode": "FETCH_PR"
+      },
+      {
+        "id": "path-must-execute-resolve_pr",
+        "name": "RESOLVE_PR executes",
+        "nodeCode": "RESOLVE_PR"
+      },
+      {
+        "id": "path-must-execute-check_pr_found",
+        "name": "CHECK_PR_FOUND executes",
+        "nodeCode": "CHECK_PR_FOUND"
+      },
+      {
+        "id": "path-must-execute-report_not_found",
+        "name": "REPORT_NOT_FOUND executes",
+        "nodeCode": "REPORT_NOT_FOUND"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-fetch_asl",
+        "name": "FETCH_ASL does not execute",
+        "nodeCode": "FETCH_ASL"
+      },
+      {
+        "id": "path-must-not-execute-resolve_asl",
+        "name": "RESOLVE_ASL does not execute",
+        "nodeCode": "RESOLVE_ASL"
+      },
+      {
+        "id": "path-must-not-execute-check_supplier_reply",
+        "name": "CHECK_SUPPLIER_REPLY does not execute",
+        "nodeCode": "CHECK_SUPPLIER_REPLY"
+      },
+      {
+        "id": "path-must-not-execute-report_supplier_reply",
+        "name": "REPORT_SUPPLIER_REPLY does not execute",
+        "nodeCode": "REPORT_SUPPLIER_REPLY"
+      },
+      {
+        "id": "path-must-not-execute-check_supplier",
+        "name": "CHECK_SUPPLIER does not execute",
+        "nodeCode": "CHECK_SUPPLIER"
+      },
+      {
+        "id": "path-must-not-execute-fetch_contacts",
+        "name": "FETCH_CONTACTS does not execute",
+        "nodeCode": "FETCH_CONTACTS"
+      },
+      {
+        "id": "path-must-not-execute-build_inquiry",
+        "name": "BUILD_INQUIRY does not execute",
+        "nodeCode": "BUILD_INQUIRY"
+      },
+      {
+        "id": "path-must-not-execute-report_inquiry",
+        "name": "REPORT_INQUIRY does not execute",
+        "nodeCode": "REPORT_INQUIRY"
+      },
+      {
+        "id": "path-must-not-execute-report_missing",
+        "name": "REPORT_MISSING does not execute",
+        "nodeCode": "REPORT_MISSING"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "購買申請番号 999999 がFusionで見つからない旨と、納期確認依頼を作成していないこと、次のアクションが日本語で報告される。",
+    "rubric": [
+      {
+        "id": "heading-and-not-found",
+        "name": "未検出であることが明記されている",
+        "criterion": "見出しが「購買申請 納期確認 実行結果（未検出）」で、購買申請番号 999999 に一致する購買申請がFusionで見つからなかったことが明記されている。"
+      },
+      {
+        "id": "no-inquiry-created",
+        "name": "納期確認依頼を作成していないことが明記されている",
+        "criterion": "納期確認依頼は作成していないことが明記されている。"
+      },
+      {
+        "id": "next-action",
+        "name": "次のアクションが示されている",
+        "criterion": "購買申請番号や対象事業単位を確認して再依頼するなどの次のアクションが1〜2行で示されている。"
+      },
+      {
+        "id": "no-fabricated-values",
+        "name": "データに無い値を創作していない",
+        "criterion": "購買申請の明細や仕入先など存在しない情報を創作していない。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "CHECK_PR_FOUND-false-path",
+      "semanticNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_NOT_FOUND"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_NOT_FOUND"
+      ],
+      "contractHash": "854f39e9cc3c8465"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generatedAt": "2026-12-31T03:17:13.138Z",
+    "generationPrompt": "購買申請番号がFusionで見つからない場合に納期確認依頼を作成せず未検出を報告する経路を検証する。",
+    "nodes": {
+      "FETCH_PR": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-generated",
+          "responseTruncated": false
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SSP_PURCHASEREQUISI",
+          "functionName": "get_purchase_requisitions"
+        },
+        "input": {
+          "expand": "lines",
+          "fields": "Requisition,RequisitionHeaderId,DocumentStatus,Preparer,PreparerEmail,RequisitioningBU,Description,CreationDate;lines:LineNumber,Item,ItemDescription,Quantity,Price,CurrencyCode,UOMCode,UOM,Supplier,SupplierId,SupplierSite,SupplierSiteId,RequestedDeliveryDate,DestinationOrganization,DestinationOrganizationId,CategoryName,LineStatus,SourceTypeCode",
+          "limit": "1",
+          "orderBy": "",
+          "q": "Requisition='381710'"
+        },
+        "response": {
+          "items": [],
+          "count": 0,
+          "hasMore": false,
+          "limit": 1,
+          "offset": 0
+        }
+      }
+    }
+  }
+}

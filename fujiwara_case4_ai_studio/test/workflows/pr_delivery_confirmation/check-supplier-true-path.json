@@ -1,0 +1,314 @@
+{
+  "testName": "check-supplier-true-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "CHECK_SUPPLIER-true-path",
+    "kind": "branch-path",
+    "intent": "Exercise the True path of CHECK_SUPPLIER and verify branch-specific downstream behavior."
+  },
+  "workflow": {
+    "workflowCode": "PR_DELIVERY_CONFIRMATION"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-31T03:54:54.819Z",
+    "userPrompt": "購買申請をFusionから取得し、仕入先の納期回答がある場合は回答納期を報告し、未回答の場合は納期確認依頼文（下書き）を作成するワークフロー。",
+    "modelNotes": "仕入先設定済み（381710）・納期回答なし・回答期限指定ありの経路をライブ記録する。"
+  },
+  "input": {
+    "message": "購買申請 381710 の仕入先に納期確認をしたいので、納期確認依頼文を作成してください。回答期限は 2027-01-10 です。"
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_request",
+        "name": "EXTRACT_REQUEST executes",
+        "nodeCode": "EXTRACT_REQUEST"
+      },
+      {
+        "id": "path-must-execute-build_query",
+        "name": "BUILD_QUERY executes",
+        "nodeCode": "BUILD_QUERY"
+      },
+      {
+        "id": "path-must-execute-fetch_pr",
+        "name": "FETCH_PR executes",
+        "nodeCode": "FETCH_PR"
+      },
+      {
+        "id": "path-must-execute-resolve_pr",
+        "name": "RESOLVE_PR executes",
+        "nodeCode": "RESOLVE_PR"
+      },
+      {
+        "id": "path-must-execute-check_pr_found",
+        "name": "CHECK_PR_FOUND executes",
+        "nodeCode": "CHECK_PR_FOUND"
+      },
+      {
+        "id": "path-must-execute-fetch_asl",
+        "name": "FETCH_ASL executes",
+        "nodeCode": "FETCH_ASL"
+      },
+      {
+        "id": "path-must-execute-resolve_asl",
+        "name": "RESOLVE_ASL executes",
+        "nodeCode": "RESOLVE_ASL"
+      },
+      {
+        "id": "path-must-execute-check_supplier_reply",
+        "name": "CHECK_SUPPLIER_REPLY executes",
+        "nodeCode": "CHECK_SUPPLIER_REPLY"
+      },
+      {
+        "id": "path-must-execute-check_supplier",
+        "name": "CHECK_SUPPLIER executes",
+        "nodeCode": "CHECK_SUPPLIER"
+      },
+      {
+        "id": "path-must-execute-fetch_contacts",
+        "name": "FETCH_CONTACTS executes",
+        "nodeCode": "FETCH_CONTACTS"
+      },
+      {
+        "id": "path-must-execute-build_inquiry",
+        "name": "BUILD_INQUIRY executes",
+        "nodeCode": "BUILD_INQUIRY"
+      },
+      {
+        "id": "path-must-execute-report_inquiry",
+        "name": "REPORT_INQUIRY executes",
+        "nodeCode": "REPORT_INQUIRY"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-report_not_found",
+        "name": "REPORT_NOT_FOUND does not execute",
+        "nodeCode": "REPORT_NOT_FOUND"
+      },
+      {
+        "id": "path-must-not-execute-report_supplier_reply",
+        "name": "REPORT_SUPPLIER_REPLY does not execute",
+        "nodeCode": "REPORT_SUPPLIER_REPLY"
+      },
+      {
+        "id": "path-must-not-execute-report_missing",
+        "name": "REPORT_MISSING does not execute",
+        "nodeCode": "REPORT_MISSING"
+      }
+    ]
+  },
+  "pathBinding": {
+    "derivedFrom": "file_replay",
+    "pathSource": "observed",
+    "inputHash": "20c9b3c9c31e7d37",
+    "workflowDefinitionHash": "49e8c4a4adf631b8",
+    "observedAt": "2026-12-31T04:51:53.066Z",
+    "observedTerminalNodeCode": "REPORT_INQUIRY",
+    "workflowStatus": "DRAFT",
+    "workflowVersion": 94625349
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "購買申請 381710（Supremo US Business Unit・作成者 Laura Petrova・仕入先 F-I-T Motion Company / FITMCO Sup US）の明細と仕入先担当者（Dale Parks）を踏まえ、回答期限 2027-01-10 を記載した納期確認依頼文（下書き）が日本語の業務レポートとして示される。",
+    "rubric": [
+      {
+        "id": "test-evidence-grounding",
+        "name": "Response stays grounded in test evidence",
+        "criterion": "The output is grounded in the supplied invocation and replayed test data."
+      },
+      {
+        "id": "inquiry-target",
+        "name": "納期確認対象の購買申請情報が示されている",
+        "criterion": "見出しが「購買申請 納期確認 依頼内容」で、購買申請番号 381710、購買事業単位 Supremo US Business Unit、作成者 Laura Petrova、ステータス Approved、登録日 2026-07-15、回答期限 2027-01-10 が示されている。"
+      },
+      {
+        "id": "inquiry-line-and-supplier",
+        "name": "明細と仕入先の情報が表で示されている",
+        "criterion": "明細として FA2001（品名 Equipment Desk Accessory、数量1、単位 Ea、希望納期 2026-07-15、単価16、通貨 USD、仕入先 F-I-T Motion Company、仕入先サイト FITMCO Sup US）が表形式で示されている。"
+      },
+      {
+        "id": "supplier-contact",
+        "name": "仕入先担当者が示されている",
+        "criterion": "仕入先ご担当者として Dale Parks（表記は Parks, Dale などでも可）とメールアドレス dale.parks_eqkz-dev20@oraclepdemos.com が示され、他の有効な担当者として Santiago Supplier（Santiago.Supplier_eqkz-dev20@oraclepdemos.com）も示されている。"
+      },
+      {
+        "id": "draft-email",
+        "name": "回答期限入りの納期確認依頼文（下書き）が示されている",
+        "criterion": "宛先が dale.parks_eqkz-dev20@oraclepdemos.com、件名に「【納期確認依頼】購買申請 381710 の納期について（ご回答期限: 2027-01-10）」、本文に購買申請番号 381710、購買事業単位、明細（FA2001・数量1 Ea・希望納期 2026-07-15・単価16 USD）、ご回答期限 2027-01-10、希望納期での納入可否と不可の場合の最短納期・理由を尋ねる内容、メール送信は行わず下書きのみである旨が含まれている。"
+      },
+      {
+        "id": "next-actions",
+        "name": "次のアクションが示されている",
+        "criterion": "下書きを確認して仕入先へ送付し回答を取得するなどの次のアクションが1〜2行で示されている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "CHECK_SUPPLIER-true-path",
+      "semanticNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_INQUIRY"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_INQUIRY"
+      ],
+      "contractHash": "a264db36d47e4e3f"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "record-now",
+    "nodes": {
+      "FETCH_PR": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "d9554b62-3954-4b34-b66e-a924e4a9fea8",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SSP_PURCHASEREQUISI",
+          "functionName": "get_purchase_requisitions"
+        },
+        "input": {
+          "expand": "lines",
+          "fields": "Requisition,RequisitionHeaderId,DocumentStatus,Preparer,PreparerEmail,RequisitioningBU,Description,CreationDate;lines:LineNumber,Item,ItemDescription,Quantity,Price,CurrencyCode,UOMCode,UOM,Supplier,SupplierId,SupplierSite,SupplierSiteId,RequestedDeliveryDate,DestinationOrganization,DestinationOrganizationId,CategoryName,LineStatus,SourceTypeCode",
+          "limit": "1",
+          "orderBy": "",
+          "q": "Requisition='381710'"
+        },
+        "response": {
+          "items": [
+            {
+              "Requisition": "381710",
+              "RequisitionHeaderId": "121976",
+              "DocumentStatus": "Approved",
+              "Preparer": "Laura Petrova",
+              "PreparerEmail": "laura.petrova_eqkz-dev20@oraclepdemos.com",
+              "RequisitioningBU": "Supremo US Business Unit",
+              "Description": "300000337268222",
+              "CreationDate": "2026-07-15T21:46:25+00:00",
+              "lines": {
+                "items": [
+                  {
+                    "LineNumber": "1",
+                    "Item": "FA2001",
+                    "ItemDescription": "Equipment Desk Accessory",
+                    "Quantity": "1",
+                    "Price": "16",
+                    "CurrencyCode": "USD",
+                    "UOMCode": "zzu",
+                    "UOM": "Ea",
+                    "Supplier": "F-I-T Motion Company",
+                    "SupplierId": "300000202867587",
+                    "SupplierSite": "FITMCO Sup US",
+                    "SupplierSiteId": "300000202867609",
+                    "RequestedDeliveryDate": "2026-07-15",
+                    "DestinationOrganization": "DC 2",
+                    "DestinationOrganizationId": "300000178584248",
+                    "CategoryName": "Miscellaneous",
+                    "LineStatus": "APPROVED",
+                    "SourceTypeCode": "EXTERNAL"
+                  }
+                ],
+                "count": 1,
+                "hasMore": false,
+                "limit": 1,
+                "offset": 0
+              }
+            }
+          ],
+          "count": 1,
+          "hasMore": false,
+          "limit": 1,
+          "offset": 0
+        }
+      },
+      "FETCH_ASL": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "d9554b62-3954-4b34-b66e-a924e4a9fea8",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS",
+          "functionName": "getall_procurementApprovedSupplierListEntries"
+        },
+        "input": {
+          "q": "Item LIKE 'ZZZNONE%'"
+        },
+        "response": {
+          "count": 0,
+          "hasMore": false,
+          "items": [],
+          "limit": 500,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/procurementApprovedSupplierListEntries",
+              "kind": "collection",
+              "name": "procurementApprovedSupplierListEntries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      },
+      "FETCH_CONTACTS": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "d9554b62-3954-4b34-b66e-a924e4a9fea8",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SOURCING_SUPPLIER_DETAILS",
+          "functionName": "getall_suppliers_contacts"
+        },
+        "input": {
+          "suppliers_Id": "300000202867587"
+        },
+        "response": {
+          "items": [
+            {
+              "SupplierContactId": "300000259346599",
+              "FirstName": "Santiago",
+              "LastName": "Supplier",
+              "ContactName": "Supplier, Santiago",
+              "Email": "Santiago.Supplier_eqkz-dev20@oraclepdemos.com",
+              "AdministrativeContactFlag": false,
+              "Status": "ACTIVE"
+            },
+            {
+              "SupplierContactId": "300000202867620",
+              "FirstName": "Dale",
+              "LastName": "Parks",
+              "ContactName": "Parks, Dale",
+              "Email": "dale.parks_eqkz-dev20@oraclepdemos.com",
+              "AdministrativeContactFlag": true,
+              "Status": "ACTIVE"
+            }
+          ],
+          "count": 2,
+          "hasMore": false,
+          "limit": 2,
+          "offset": 0
+        }
+      }
+    }
+  }
+}

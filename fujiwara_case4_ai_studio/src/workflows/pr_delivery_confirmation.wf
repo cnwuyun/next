@@ -1,0 +1,506 @@
+{
+  "workflowId": "300000343997794",
+  "deploymentIdentifier": null,
+  "workflowCode": "PR_DELIVERY_CONFIRMATION",
+  "name": "購買申請 納期確認エージェント",
+  "description": "購買申請を取得し、明細の NoteToBuyer に記録された仕入先納期回答があれば回答納期を直接報告し、未回答の場合は仕入先・仕入先担当者と照合して納期確認依頼文（下書き）を作成するワークフロー。仕入先未設定や購買申請未検出の場合も日本語で報告する。",
+  "specification": {
+    "jsonSchemaName": "Workflow.spec",
+    "jsonSchemaVersion": "1",
+    "inputs": [],
+    "outputSpecification": " ",
+    "agentsValueMappings": [],
+    "dataPipeline": {
+      "pipelineNodes": [
+        {
+          "id": "start",
+          "code": "START",
+          "type": "START",
+          "metadata": {
+            "name": "Start",
+            "description": "Start of data pipeline"
+          },
+          "outcomes": {
+            "success": "1"
+          },
+          "inputs": [],
+          "diagram": {
+            "x": 5000,
+            "y": 5000
+          }
+        },
+        {
+          "id": "1",
+          "code": "EXTRACT_REQUEST",
+          "type": "LLM",
+          "metadata": {
+            "name": "依頼内容の抽出",
+            "description": "購買担当の依頼文から購買申請番号・回答期限・特記事項を抽出する。"
+          },
+          "outcomes": {
+            "success": "2"
+          },
+          "inputs": [
+            {
+              "id": "1_systemPrompt",
+              "name": "systemPrompt",
+              "type": "string",
+              "value": "あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買担当の依頼文から、購買申請の仕入先への納期確認に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\n"
+            },
+            {
+              "id": "1_prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "次の依頼文から、購買申請の仕入先への納期確認に必要な項目を抽出してください。\n\nINPUT_MESSAGE:\n{{$context.$system.$inputMessage}}\n\n抽出要件:\n1. requisitionNumber: 購買申請番号。数字のみ（例: 381718）。記載が無ければ空文字にする。\n2. replyDueDate: 仕入先への回答期限（こちらから設定した締切）。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\n3. supplierReplyDate: 仕入先が既に回答した納期（仕入先からの納期回答）。「納期回答: 2027-02-15」「仕入先から納期の回答があり、納期は 2027-02-15」等の記載がある場合のみ YYYY-MM-DD 形式で設定する。年が書かれていない場合は今年として補完する。回答期限（replyDueDate）とは区別し、記載が無ければ空文字にする。\n4. notes: 回答期限・納期以外の特記事項。無ければ空文字にする。\n5. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。必ず全項目（requisitionNumber, replyDueDate, supplierReplyDate, notes）を出力する。\n"
+            }
+          ],
+          "diagram": {
+            "x": 5000,
+            "y": 5150
+          },
+          "outputSpecification": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"requisitionNumber\": {\n      \"type\": \"string\"\n    },\n    \"replyDueDate\": {\n      \"type\": \"string\"\n    },\n    \"supplierReplyDate\": {\n      \"type\": \"string\"\n    },\n    \"notes\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"requisitionNumber\"\n  ]\n}"
+        },
+        {
+          "id": "2",
+          "code": "BUILD_QUERY",
+          "type": "CODE",
+          "metadata": {
+            "name": "検索条件の組み立て",
+            "description": "抽出した購買申請番号からFusion購買申請の検索条件と取得項目を組み立てる。",
+            "sourceCode": "const upstream = $context.$nodes.EXTRACT_REQUEST.$output || {};\nconst ex = upstream && upstream.result && typeof upstream.result === 'object' ? upstream.result : upstream;\n\nconst s = function (v) {\n  return String(v == null ? '' : v).replace(/^\\s+|\\s+$/g, '');\n};\n\nconst rawNum = s(ex.requisitionNumber);\nconst digits = rawNum.replace(/[^0-9]/g, '');\nconst reqNum = digits !== '' ? digits : rawNum;\nconst escaped = reqNum.replace(/'/g, \"''\");\nconst q = reqNum !== '' ? \"Requisition='\" + escaped + \"'\" : \"Requisition='__NONE__'\";\nconst fields = \"Requisition,RequisitionHeaderId,DocumentStatus,Preparer,PreparerEmail,RequisitioningBU,Description,CreationDate;lines:LineNumber,Item,ItemDescription,Quantity,Price,CurrencyCode,UOMCode,UOM,Supplier,SupplierId,SupplierSite,SupplierSiteId,RequestedDeliveryDate,DestinationOrganization,DestinationOrganizationId,CategoryName,LineStatus,SourceTypeCode,NoteToBuyer\";\n\nreturn {\n  requisitionNumber: reqNum,\n  replyDueDate: s(ex.replyDueDate),\n  supplierReplyDate: s(ex.supplierReplyDate),\n  notes: s(ex.notes),\n  q: q,\n  expand: 'lines',\n  fields: fields,\n  limit: '1'\n};\n",
+            "returnType": "object"
+          },
+          "outcomes": {
+            "success": "3"
+          },
+          "inputs": [],
+          "diagram": {
+            "x": 5000,
+            "y": 5310
+          },
+          "outputSpecification": "{\n  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"result\": {\n      \"type\": \"object\"\n    },\n    \"timeout\": {\n      \"type\": \"boolean\"\n    },\n    \"error\": {\n      \"type\": \"string\"\n    }\n  },\n  \"additionalProperties\": false,\n  \"required\": [\n    \"result\",\n    \"timeout\",\n    \"error\"\n  ]\n}"
+        },
+        {
+          "id": "3",
+          "code": "FETCH_PR",
+          "type": "BO_FUNCTION",
+          "metadata": {
+            "name": "Fusion購買申請の取得",
+            "description": "購買申請番号でFusionの購買申請（ヘッダ・明細）を取得する。",
+            "businessObjectCode": "ORA_PRC_SSP_PURCHASEREQUISI",
+            "functionName": "get_purchase_requisitions"
+          },
+          "outcomes": {
+            "success": "4"
+          },
+          "inputs": [
+            {
+              "id": "3_q",
+              "name": "q",
+              "type": "string",
+              "value": "{{$context.$nodes.BUILD_QUERY.$output.result.q}}"
+            },
+            {
+              "id": "3_expand",
+              "name": "expand",
+              "type": "string",
+              "value": "{{$context.$nodes.BUILD_QUERY.$output.result.expand}}"
+            },
+            {
+              "id": "3_fields",
+              "name": "fields",
+              "type": "string",
+              "value": "{{$context.$nodes.BUILD_QUERY.$output.result.fields}}"
+            },
+            {
+              "id": "3_orderBy",
+              "name": "orderBy",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "3_limit",
+              "name": "limit",
+              "type": "string",
+              "value": "{{$context.$nodes.BUILD_QUERY.$output.result.limit}}"
+            }
+          ],
+          "diagram": {
+            "x": 5000,
+            "y": 5480
+          }
+        },
+        {
+          "id": "4",
+          "code": "RESOLVE_PR",
+          "type": "CODE",
+          "metadata": {
+            "name": "購買申請の解析・仕入先判定",
+            "description": "取得した購買申請を正規化する。明細の NoteToBuyer に記録された「仕入先納期回答: YYYY-MM-DD」があれば、依頼文に頼らず supplierReplyDate として直接採用する。",
+            "sourceCode": "const exUp = $context.$nodes.EXTRACT_REQUEST.$output || {};\nconst ex = exUp && exUp.result && typeof exUp.result === 'object' ? exUp.result : exUp;\nconst builtUp = $context.$nodes.BUILD_QUERY.$output || {};\nconst built = builtUp && builtUp.result && typeof builtUp.result === 'object' ? builtUp.result : builtUp;\nconst prOut = $context.$nodes.FETCH_PR.$output || {};\n\nconst s = function (v) {\n  return String(v == null ? '' : v).replace(/^\\s+|\\s+$/g, '');\n};\nconst rowsOf = function (o) {\n  if (Array.isArray(o)) {\n    return o;\n  }\n  if (o && Array.isArray(o.items)) {\n    return o.items;\n  }\n  if (o && o.result && Array.isArray(o.result.items)) {\n    return o.result.items;\n  }\n  if (o && o.result && Array.isArray(o.result)) {\n    return o.result;\n  }\n  return [];\n};\n\nconst rows = rowsOf(prOut);\nconst reqNum = s(built.requisitionNumber) || s(ex.requisitionNumber);\nconst replyDueDate = s(built.replyDueDate) || s(ex.replyDueDate);\nconst notes = s(built.notes) || s(ex.notes);\nconst extractedReplyDate = s(built.supplierReplyDate) || s(ex.supplierReplyDate);\n\nif (rows.length === 0) {\n  return {\n    found: false,\n    requisitionNumber: reqNum,\n    replyDueDate: replyDueDate,\n    supplierReplyDate: extractedReplyDate,\n    notes: notes,\n    requisitionHeaderId: null,\n    documentStatus: '',\n    preparer: '',\n    preparerEmail: '',\n    requisitioningBU: '',\n    description: '',\n    creationDate: '',\n    lines: [],\n    missingSupplierLines: [],\n    missingSupplierCount: 0,\n    hasAllSupplier: false,\n    supplierGroups: [],\n    supplierIdForContact: '',\n    aslQuery: \"Item LIKE 'ZZZNONE%'\",\n    issues: ['購買申請番号 ' + (reqNum || '(未指定)') + ' に一致する購買申請がFusionで見つかりません。']\n  };\n}\n\nconst h = rows[0];\nconst rawLines = Array.isArray(h.lines) ? h.lines : (h.lines && Array.isArray(h.lines.items) ? h.lines.items : []);\nconst lines = [];\nconst noteReplyPattern = /仕入先納期回答\\s*[:：]\\s*(\\d{4}-\\d{2}-\\d{2})/;\nlet noteReplyDate = '';\nfor (let i = 0; i < rawLines.length; i += 1) {\n  const l = rawLines[i];\n  if (noteReplyDate === '') {\n    const noteMatch = noteReplyPattern.exec(s(l.NoteToBuyer));\n    if (noteMatch) {\n      noteReplyDate = noteMatch[1];\n    }\n  }\n  lines.push({\n    lineNumber: l.LineNumber != null ? l.LineNumber : i + 1,\n    item: s(l.Item),\n    itemDescription: s(l.ItemDescription),\n    quantity: l.Quantity != null ? l.Quantity : null,\n    price: l.Price != null ? l.Price : null,\n    currencyCode: s(l.CurrencyCode),\n    uomCode: s(l.UOMCode),\n    uom: s(l.UOM),\n    supplier: s(l.Supplier),\n    supplierId: l.SupplierId != null ? l.SupplierId : null,\n    supplierSite: s(l.SupplierSite),\n    supplierSiteId: l.SupplierSiteId != null ? l.SupplierSiteId : null,\n    requestedDeliveryDate: s(l.RequestedDeliveryDate),\n    destinationOrganization: s(l.DestinationOrganization),\n    categoryName: s(l.CategoryName),\n    lineStatus: s(l.LineStatus),\n    sourceTypeCode: s(l.SourceTypeCode)\n  });\n}\n\nconst supplierReplyDate = noteReplyDate || extractedReplyDate;\n\nconst missing = [];\nconst groupsMap = {};\nfor (let j = 0; j < lines.length; j += 1) {\n  const line = lines[j];\n  if (!line.supplierId && line.supplier === '') {\n    missing.push(line);\n  } else {\n    const key = String(line.supplierId != null ? line.supplierId : line.supplier) + '|' + String(line.supplierSiteId != null ? line.supplierSiteId : line.supplierSite);\n    if (!groupsMap[key]) {\n      groupsMap[key] = {\n        supplier: line.supplier,\n        supplierId: line.supplierId,\n        supplierSite: line.supplierSite,\n        supplierSiteId: line.supplierSiteId,\n        lineNumbers: []\n      };\n    }\n    groupsMap[key].lineNumbers.push(line.lineNumber);\n  }\n}\nconst supplierGroups = [];\nconst groupKeys = Object.keys(groupsMap);\nfor (let g = 0; g < groupKeys.length; g += 1) {\n  supplierGroups.push(groupsMap[groupKeys[g]]);\n}\n\nlet aslQuery = \"Item LIKE 'ZZZNONE%'\";\nif (missing.length > 0) {\n  let prefix = s(missing[0].item);\n  for (let m = 1; m < missing.length; m += 1) {\n    const cur = s(missing[m].item);\n    let k = 0;\n    while (k < prefix.length && k < cur.length && prefix.charAt(k) === cur.charAt(k)) {\n      k += 1;\n    }\n    prefix = prefix.slice(0, k);\n  }\n  if (prefix.length < 2) {\n    prefix = s(missing[0].item);\n  }\n  const esc = prefix.replace(/'/g, \"''\");\n  if (esc !== '') {\n    aslQuery = \"Item LIKE '\" + esc + \"%'\";\n  }\n}\n\nconst issues = [];\nif (lines.length === 0) {\n  issues.push('購買申請 ' + s(h.Requisition) + ' に明細が登録されていません。');\n}\n\nreturn {\n  found: true,\n  requisitionNumber: s(h.Requisition) || reqNum,\n  replyDueDate: replyDueDate,\n  supplierReplyDate: supplierReplyDate,\n  notes: notes,\n  requisitionHeaderId: h.RequisitionHeaderId != null ? h.RequisitionHeaderId : null,\n  documentStatus: s(h.DocumentStatus),\n  preparer: s(h.Preparer),\n  preparerEmail: s(h.PreparerEmail),\n  requisitioningBU: s(h.RequisitioningBU),\n  description: s(h.Description),\n  creationDate: s(h.CreationDate),\n  lines: lines,\n  missingSupplierLines: missing,\n  missingSupplierCount: missing.length,\n  hasAllSupplier: lines.length > 0 && missing.length === 0,\n  supplierGroups: supplierGroups,\n  supplierIdForContact: supplierGroups.length > 0 && supplierGroups[0].supplierId != null ? supplierGroups[0].supplierId : '',\n  aslQuery: aslQuery,\n  issues: issues\n};\n",
+            "returnType": "object"
+          },
+          "outcomes": {
+            "success": "5"
+          },
+          "inputs": [],
+          "diagram": {
+            "x": 5000,
+            "y": 5650
+          },
+          "outputSpecification": "{\n  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"result\": {\n      \"type\": \"object\"\n    },\n    \"timeout\": {\n      \"type\": \"boolean\"\n    },\n    \"error\": {\n      \"type\": \"string\"\n    }\n  },\n  \"additionalProperties\": false,\n  \"required\": [\n    \"result\",\n    \"timeout\",\n    \"error\"\n  ]\n}"
+        },
+        {
+          "id": "5",
+          "code": "CHECK_PR_FOUND",
+          "type": "CONDITION",
+          "metadata": {
+            "name": "購買申請の検出判定",
+            "description": "購買申請が見つかった場合のみ後続の照合へ進む。"
+          },
+          "outcomes": {
+            "true": "6",
+            "false": "13"
+          },
+          "inputs": [
+            {
+              "id": "5_condition",
+              "name": "condition",
+              "type": "string",
+              "value": "{{$context.$nodes.RESOLVE_PR.$output.result.found === true}}"
+            }
+          ],
+          "diagram": {
+            "x": 5000,
+            "y": 5820
+          }
+        },
+        {
+          "id": "6",
+          "code": "FETCH_ASL",
+          "type": "BO_FUNCTION",
+          "metadata": {
+            "name": "承認済み仕入先（ASL）の検索",
+            "description": "仕入先未設定の品目について、購買事業単位の承認済み購買先リスト（ASL）を検索する。",
+            "businessObjectCode": "ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS",
+            "functionName": "getall_procurementApprovedSupplierListEntries"
+          },
+          "outcomes": {
+            "success": "7"
+          },
+          "inputs": [
+            {
+              "id": "6_q",
+              "name": "q",
+              "type": "string",
+              "value": "{{$context.$nodes.RESOLVE_PR.$output.result.aslQuery}}"
+            }
+          ],
+          "diagram": {
+            "x": 5000,
+            "y": 5990
+          }
+        },
+        {
+          "id": "7",
+          "code": "RESOLVE_ASL",
+          "type": "CODE",
+          "metadata": {
+            "name": "仕入先候補の照合",
+            "description": "ASL検索結果を明細の品目と照合し、仕入先候補を整理する。",
+            "sourceCode": "const prUp = $context.$nodes.RESOLVE_PR.$output || {};\nconst pr = prUp && prUp.result && typeof prUp.result === 'object' ? prUp.result : prUp;\nconst aslOut = $context.$nodes.FETCH_ASL.$output || {};\n\nconst s = function (v) {\n  return String(v == null ? '' : v).replace(/^\\s+|\\s+$/g, '');\n};\nconst rowsOf = function (o) {\n  if (Array.isArray(o)) {\n    return o;\n  }\n  if (o && Array.isArray(o.items)) {\n    return o.items;\n  }\n  if (o && o.result && Array.isArray(o.result.items)) {\n    return o.result.items;\n  }\n  if (o && o.result && Array.isArray(o.result)) {\n    return o.result;\n  }\n  return [];\n};\n\nconst aslRows = rowsOf(aslOut);\nconst bu = s(pr.requisitioningBU);\nconst missing = Array.isArray(pr.missingSupplierLines) ? pr.missingSupplierLines : [];\nconst missingOut = [];\nlet candidateCount = 0;\n\nfor (let i = 0; i < missing.length; i += 1) {\n  const m = missing[i];\n  const item = s(m.item);\n  const cands = [];\n  for (let j = 0; j < aslRows.length; j += 1) {\n    const r = aslRows[j];\n    const ri = s(r.Item);\n    const st = s(r.Status);\n    const rbu = s(r.ProcurementBU);\n    if (ri.toLowerCase() === item.toLowerCase() && st.toLowerCase() === 'approved' && (bu === '' || rbu === '' || rbu === bu)) {\n      cands.push({\n        supplier: s(r.Supplier),\n        supplierId: r.SupplierId != null ? r.SupplierId : null,\n        supplierSite: s(r.SupplierSite),\n        supplierSiteId: r.SupplierSiteId != null ? r.SupplierSiteId : null,\n        procurementBU: rbu,\n        status: st\n      });\n    }\n  }\n  candidateCount += cands.length;\n  missingOut.push({\n    lineNumber: m.lineNumber,\n    item: item,\n    itemDescription: s(m.itemDescription),\n    quantity: m.quantity,\n    uom: s(m.uom),\n    requestedDeliveryDate: s(m.requestedDeliveryDate),\n    candidates: cands\n  });\n}\n\nconst replyDate = s(pr.supplierReplyDate);\nconst parseDate = function (v) {\n  const m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(s(v));\n  if (!m) {\n    return null;\n  }\n  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));\n};\nconst replyMs = parseDate(replyDate);\nconst replyComparison = [];\nconst prLines = Array.isArray(pr.lines) ? pr.lines : [];\nif (replyDate !== '' && replyMs != null) {\n  for (let k = 0; k < prLines.length; k += 1) {\n    const ln = prLines[k];\n    const reqMs = parseDate(ln.requestedDeliveryDate);\n    const row = {\n      lineNumber: ln.lineNumber,\n      item: s(ln.item),\n      itemDescription: s(ln.itemDescription),\n      requestedDeliveryDate: s(ln.requestedDeliveryDate),\n      supplierReplyDate: replyDate,\n      deltaDays: null,\n      status: '比較不可'\n    };\n    if (reqMs != null) {\n      const delta = Math.round((replyMs - reqMs) / 86400000);\n      row.deltaDays = delta;\n      row.status = delta > 0 ? '遅延' : (delta < 0 ? '前倒し' : '同日');\n    }\n    replyComparison.push(row);\n  }\n}\n\nreturn {\n  found: pr.found === true,\n  requisitionNumber: s(pr.requisitionNumber),\n  requisitionHeaderId: pr.requisitionHeaderId != null ? pr.requisitionHeaderId : null,\n  documentStatus: s(pr.documentStatus),\n  preparer: s(pr.preparer),\n  preparerEmail: s(pr.preparerEmail),\n  requisitioningBU: bu,\n  description: s(pr.description),\n  creationDate: s(pr.creationDate),\n  replyDueDate: s(pr.replyDueDate),\n  supplierReplyDate: replyDate,\n  replyComparison: replyComparison,\n  notes: s(pr.notes),\n  lines: prLines,\n  missingSupplierLines: missingOut,\n  missingSupplierCount: missingOut.length,\n  hasAllSupplier: pr.hasAllSupplier === true,\n  supplierGroups: Array.isArray(pr.supplierGroups) ? pr.supplierGroups : [],\n  supplierIdForContact: s(pr.supplierIdForContact),\n  aslRowCount: aslRows.length,\n  candidateCount: candidateCount,\n  issues: Array.isArray(pr.issues) ? pr.issues : []\n};\n",
+            "returnType": "object"
+          },
+          "outcomes": {
+            "success": "14"
+          },
+          "inputs": [],
+          "diagram": {
+            "x": 5000,
+            "y": 6160
+          },
+          "outputSpecification": "{\n  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"result\": {\n      \"type\": \"object\"\n    },\n    \"timeout\": {\n      \"type\": \"boolean\"\n    },\n    \"error\": {\n      \"type\": \"string\"\n    }\n  },\n  \"additionalProperties\": false,\n  \"required\": [\n    \"result\",\n    \"timeout\",\n    \"error\"\n  ]\n}"
+        },
+        {
+          "id": "8",
+          "code": "CHECK_SUPPLIER",
+          "type": "CONDITION",
+          "metadata": {
+            "name": "仕入先設定の判定",
+            "description": "全明細に仕入先が設定されている場合のみ担当者取得と依頼文作成へ進む。"
+          },
+          "outcomes": {
+            "true": "9",
+            "false": "12"
+          },
+          "inputs": [
+            {
+              "id": "8_condition",
+              "name": "condition",
+              "type": "string",
+              "value": "{{$context.$nodes.RESOLVE_ASL.$output.result.hasAllSupplier === true}}"
+            }
+          ],
+          "diagram": {
+            "x": 5000,
+            "y": 6330
+          }
+        },
+        {
+          "id": "9",
+          "code": "FETCH_CONTACTS",
+          "type": "BO_FUNCTION",
+          "metadata": {
+            "name": "仕入先担当者の取得",
+            "description": "仕入先の有効な担当者（連絡先）を取得する。",
+            "businessObjectCode": "ORA_PRC_SOURCING_SUPPLIER_DETAILS",
+            "functionName": "getall_suppliers_contacts"
+          },
+          "outcomes": {
+            "success": "10"
+          },
+          "inputs": [
+            {
+              "id": "9_suppliers_Id",
+              "name": "suppliers_Id",
+              "type": "string",
+              "value": "{{$context.$nodes.RESOLVE_ASL.$output.result.supplierIdForContact}}"
+            }
+          ],
+          "diagram": {
+            "x": 5000,
+            "y": 6500
+          }
+        },
+        {
+          "id": "10",
+          "code": "BUILD_INQUIRY",
+          "type": "CODE",
+          "metadata": {
+            "name": "納期確認依頼文の作成",
+            "description": "仕入先担当者と明細から納期確認依頼メールの下書きを組み立てる。",
+            "sourceCode": "const up = $context.$nodes.RESOLVE_ASL.$output || {};\nconst data = up && up.result && typeof up.result === 'object' ? up.result : up;\nconst contactsOut = $context.$nodes.FETCH_CONTACTS.$output || {};\n\nconst s = function (v) {\n  return String(v == null ? '' : v).replace(/^\\s+|\\s+$/g, '');\n};\nconst rowsOf = function (o) {\n  if (Array.isArray(o)) {\n    return o;\n  }\n  if (o && Array.isArray(o.items)) {\n    return o.items;\n  }\n  if (o && o.result && Array.isArray(o.result.items)) {\n    return o.result.items;\n  }\n  if (o && o.result && Array.isArray(o.result)) {\n    return o.result;\n  }\n  return [];\n};\n\nconst rawContacts = rowsOf(contactsOut);\nconst contacts = [];\nfor (let i = 0; i < rawContacts.length; i += 1) {\n  const c = rawContacts[i];\n  const status = s(c.Status).toUpperCase();\n  if (status !== '' && status !== 'ACTIVE') {\n    continue;\n  }\n  const first = s(c.FirstName);\n  const last = s(c.LastName);\n  const fullName = s(c.ContactName) !== '' ? s(c.ContactName) : (first + ' ' + last).replace(/^\\s+|\\s+$/g, '');\n  contacts.push({\n    contactName: fullName,\n    email: s(c.Email),\n    administrativeContact: c.AdministrativeContactFlag === true,\n    status: status === '' ? 'ACTIVE' : status\n  });\n}\n\nlet primary = null;\nfor (let a = 0; a < contacts.length; a += 1) {\n  if (contacts[a].administrativeContact && contacts[a].email !== '') {\n    primary = contacts[a];\n    break;\n  }\n}\nif (!primary) {\n  for (let b = 0; b < contacts.length; b += 1) {\n    if (contacts[b].email !== '') {\n      primary = contacts[b];\n      break;\n    }\n  }\n}\nif (!primary && contacts.length > 0) {\n  primary = contacts[0];\n}\n\nconst groups = Array.isArray(data.supplierGroups) ? data.supplierGroups : [];\nconst g = groups.length > 0 ? groups[0] : {};\nconst prNum = s(data.requisitionNumber);\nconst bu = s(data.requisitioningBU);\nconst preparer = s(data.preparer);\nconst replyDue = s(data.replyDueDate);\nconst lines = Array.isArray(data.lines) ? data.lines : [];\n\nconst lineTexts = [];\nfor (let k = 0; k < lines.length; k += 1) {\n  const l = lines[k];\n  const uom = s(l.uom) || s(l.uomCode) || '未指定';\n  const due = s(l.requestedDeliveryDate) || '未指定';\n  const price = l.price != null ? String(l.price) : '未取得';\n  lineTexts.push(\n    (k + 1) + '. ' + (s(l.item) || '品目未取得') + ' ' + s(l.itemDescription) +\n    ' / 数量 ' + (l.quantity != null ? String(l.quantity) : '未取得') + ' ' + uom +\n    ' / 希望納期 ' + due + ' / 単価 ' + price + ' ' + s(l.currencyCode)\n  );\n}\n\nconst contactLabel = primary && primary.contactName !== '' ? primary.contactName + ' 様' : 'ご担当者様';\nconst subject = '【納期確認依頼】購買申請 ' + prNum + ' の納期について' + (replyDue !== '' ? '（ご回答期限: ' + replyDue + '）' : '');\nconst bodyLines = [\n  contactLabel,\n  '',\n  'いつもお世話になっております。' + bu + ' 購買担当の ' + preparer + ' です。',\n  '下記の購買申請について、納期をご確認いただけますでしょうか。',\n  '',\n  '■ 購買申請番号: ' + prNum,\n  '■ 購買事業単位: ' + bu,\n  '■ 仕入先: ' + (s(g.supplier) || '未設定') + (s(g.supplierSite) !== '' ? '（' + s(g.supplierSite) + '）' : ''),\n  '■ 明細:',\n  lineTexts.join('\\n'),\n  replyDue !== '' ? '■ ご回答期限: ' + replyDue : '■ ご回答期限: 未指定',\n  '■ ご回答いただきたい内容: 希望納期での納入可否（不可の場合は最短納期と理由）',\n  '',\n  'お手数ですが、上記についてご返信いただけますようお願いいたします。',\n  '以上、よろしくお願いいたします。',\n  preparer + '（' + bu + '）'\n];\n\nconst warnings = [];\nif (groups.length > 1) {\n  warnings.push('複数の仕入先が設定されています。担当者連絡先は先頭の仕入先（' + (s(g.supplier) || '未取得') + '）のみ取得しています。');\n}\nif (!primary || primary.email === '') {\n  warnings.push('仕入先の有効な担当者メールアドレスが取得できませんでした。宛先は未取得として扱ってください。');\n}\nif (s(data.replyDueDate) === '') {\n  warnings.push('回答期限が指定されていません。必要に応じて回答期限を設定してください。');\n}\n\nreturn {\n  prNumber: prNum,\n  requisitionHeaderId: data.requisitionHeaderId != null ? data.requisitionHeaderId : null,\n  documentStatus: s(data.documentStatus),\n  preparer: preparer,\n  preparerEmail: s(data.preparerEmail),\n  requisitioningBU: bu,\n  description: s(data.description),\n  creationDate: s(data.creationDate),\n  replyDueDate: replyDue,\n  notes: s(data.notes),\n  supplier: {\n    supplier: s(g.supplier),\n    supplierId: g.supplierId != null ? g.supplierId : null,\n    supplierSite: s(g.supplierSite),\n    supplierSiteId: g.supplierSiteId != null ? g.supplierSiteId : null\n  },\n  supplierGroups: groups,\n  lines: lines,\n  contact: primary ? primary : null,\n  contacts: contacts,\n  draft: {\n    to: primary && primary.email !== '' ? primary.email : '',\n    subject: subject,\n    body: bodyLines.join('\\n')\n  },\n  warnings: warnings\n};\n",
+            "returnType": "object"
+          },
+          "outcomes": {
+            "success": "11"
+          },
+          "inputs": [],
+          "diagram": {
+            "x": 5000,
+            "y": 6670
+          },
+          "outputSpecification": "{\n  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"result\": {\n      \"type\": \"object\"\n    },\n    \"timeout\": {\n      \"type\": \"boolean\"\n    },\n    \"error\": {\n      \"type\": \"string\"\n    }\n  },\n  \"additionalProperties\": false,\n  \"required\": [\n    \"result\",\n    \"timeout\",\n    \"error\"\n  ]\n}"
+        },
+        {
+          "id": "11",
+          "code": "REPORT_INQUIRY",
+          "type": "LLM",
+          "metadata": {
+            "name": "納期確認依頼の報告",
+            "description": "仕入先への納期確認依頼文（下書き）と確認結果を日本語で報告する。"
+          },
+          "outcomes": {
+            "success": "end"
+          },
+          "inputs": [
+            {
+              "id": "11_systemPrompt",
+              "name": "systemPrompt",
+              "type": "string",
+              "value": "あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買申請の仕入先への納期確認依頼文を日本語のビジネスメールとして作成し、確認内容を分かりやすく報告します。与えられたデータに無い値は創作せず「未取得」または「未指定」と書きます。ツール名や内部処理の手順には触れません。\n"
+            },
+            {
+              "id": "11_prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "購買申請の仕入先への納期確認依頼を作成してください。\n\n依頼文の原文:\n{{$context.$system.$inputMessage}}\n\n納期確認対象（Fusion照合・依頼文組立結果）:\n{{$context.$nodes.BUILD_INQUIRY.$output.result}}\n\nレポート要件:\n- 見出しは「購買申請 納期確認 依頼内容」とする。\n- 「納期確認対象」節に、購買申請番号、購買事業単位、作成者、ステータス、登録日、説明、回答期限（未指定なら「未指定」）を示す。\n- 明細は表形式で、No、品目コード、品名、数量、単位、希望納期、単価、通貨、仕入先、仕入先サイトを示す。\n- 「仕入先ご担当者」節に、仕入先名、仕入先サイト、担当者名、メールアドレス、他の有効な担当者（取得できた場合）を示す。取得できない項目は「未取得」と書く。\n- 「納期確認依頼文（下書き）」節を設け、draft の to（宛先メールアドレス）、subject（件名）、body（本文）をそのまま過不足なく記載する。宛先が空の場合は「未取得」と明記する。\n- warnings がある場合は「注意事項」として示す。\n- 最後に「次のアクション」を 1〜2 行で示す（例: 下書きを確認して仕入先へ送付し、回答を得たら納期を登録する）。\n- 本ワークフローはメール送信を行わず、依頼文の下書きを作成するのみであることを明記する。\n"
+            }
+          ],
+          "diagram": {
+            "x": 5000,
+            "y": 6840
+          }
+        },
+        {
+          "id": "12",
+          "code": "REPORT_MISSING",
+          "type": "LLM",
+          "metadata": {
+            "name": "仕入先未設定の報告",
+            "description": "仕入先が未設定のため納期確認依頼を送付できない旨と、ASL検索結果・下書き・次のアクションを日本語で報告する。"
+          },
+          "outcomes": {
+            "success": "end"
+          },
+          "inputs": [
+            {
+              "id": "12_systemPrompt",
+              "name": "systemPrompt",
+              "type": "string",
+              "value": "あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買申請の仕入先への納期確認を準備した結果を日本語で報告します。仕入先が未設定の場合は、理由と次のアクションを明確に示し、データに無い値は創作しません（「未設定」「未取得」と記載します）。ツール名や内部処理の手順には触れません。\n"
+            },
+            {
+              "id": "12_prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "購買申請の納期確認を準備しましたが、仕入先が設定されていない明細があるため、現時点では納期確認依頼を送信できません。状況と次のアクションを報告してください。\n\n依頼文の原文:\n{{$context.$system.$inputMessage}}\n\n購買申請・仕入先確認結果:\n{{$context.$nodes.RESOLVE_ASL.$output.result}}\n\nレポート要件:\n- 見出しは「購買申請 納期確認 準備レポート（仕入先未設定）」とする。\n- 「購買申請の内容」節に、購買申請番号、ステータス、購買事業単位、作成者、作成日、説明を示す。\n- 明細は表形式で、No、品目コード、品名、数量、単位、希望納期、単価、通貨、仕入先、行ステータスを示す。仕入先が未設定の行は「未設定」と書く。\n- 「仕入先の確認結果」節に、仕入先が未設定の明細（品目コード）と、購買事業単位の承認済み購買先リスト（ASL）を検索した結果を示す。candidates がある場合は仕入先名・サイト名を列挙し、無い場合は「承認済みの仕入先（ASL）が見つかりませんでした」と明記する。\n- 「納期確認の可否」節で、仕入先が未設定のため現時点では仕入先へ納期確認依頼を送付できないことを明記する。\n- 「納期確認依頼文（下書き・宛先未定）」節を設け、件名と本文を記載する。宛先は仕入先未設定のため「（仕入先ご担当者様）」「宛先未定」とし、仕入先名・担当者・メールアドレスはデータに無いため「未設定」または「未取得」と書く。件名・本文には、購買申請番号、購買事業単位、明細（品目コード・品名・数量・単位・希望納期）、回答期限（未指定の場合は「未指定」）、作成者名、回答いただきたい内容（希望納期での納入可否、不可の場合の最短納期と理由）を含める。\n- 「次のアクション」を 1〜2 行で示す（例: 購買担当が仕入先を割り当てまたはASL登録を行い、設定後に再度このエージェントで納期確認を実行する）。\n- issues がある場合は「注意事項」として示す。\n"
+            }
+          ],
+          "diagram": {
+            "x": 5250,
+            "y": 6500
+          }
+        },
+        {
+          "id": "13",
+          "code": "REPORT_NOT_FOUND",
+          "type": "LLM",
+          "metadata": {
+            "name": "購買申請未検出の報告",
+            "description": "指定された購買申請がFusionで見つからなかった旨と次のアクションを日本語で報告する。"
+          },
+          "outcomes": {
+            "success": "end"
+          },
+          "inputs": [
+            {
+              "id": "13_systemPrompt",
+              "name": "systemPrompt",
+              "type": "string",
+              "value": "あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買申請の納期確認を実行できなかった結果を日本語で簡潔に報告します。与えられたデータに無い値は創作しません。ツール名や内部処理の手順には触れません。\n"
+            },
+            {
+              "id": "13_prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "購買申請の納期確認を実行しようとしましたが、対象の購買申請をFusionで見つけられませんでした。\n\n依頼文の原文:\n{{$context.$system.$inputMessage}}\n\n抽出・検索結果:\n{{$context.$nodes.RESOLVE_PR.$output.result}}\n\nレポート要件:\n- 見出しは「購買申請 納期確認 実行結果（未検出）」とする。\n- 抽出した購買申請番号（未指定の場合は「未指定」）と、その番号に一致する購買申請がFusionで見つからなかったことを明記する。\n- 納期確認依頼は作成していないことを明記する。\n- 次のアクションを 1〜2 行で示す（購買申請番号の確認、対象事業単位の確認、再依頼など）。\n"
+            }
+          ],
+          "diagram": {
+            "x": 5250,
+            "y": 5990
+          }
+        },
+        {
+          "id": "end",
+          "code": "END",
+          "type": "END",
+          "metadata": {
+            "name": "End",
+            "description": "End of data pipeline"
+          },
+          "outcomes": {},
+          "inputs": [],
+          "diagram": {
+            "x": 5000,
+            "y": 5220
+          }
+        },
+        {
+          "id": "14",
+          "code": "CHECK_SUPPLIER_REPLY",
+          "type": "CONDITION",
+          "metadata": {
+            "name": "仕入先納期回答の有無判定",
+            "description": "仕入先から既に納期回答を受け取っている場合のみ、回答納期の報告へ進む。"
+          },
+          "outcomes": {
+            "true": "15",
+            "false": "8"
+          },
+          "inputs": [
+            {
+              "id": "14_condition",
+              "name": "condition",
+              "type": "string",
+              "value": "{{!!$context.$nodes.RESOLVE_ASL.$output.result.supplierReplyDate}}"
+            }
+          ],
+          "diagram": {
+            "x": 5000,
+            "y": 6420
+          }
+        },
+        {
+          "id": "15",
+          "code": "REPORT_SUPPLIER_REPLY",
+          "type": "LLM",
+          "metadata": {
+            "name": "仕入先納期回答の報告",
+            "description": "仕入先が既に回答した納期を、希望納期との比較とともに日本語で報告する。"
+          },
+          "outcomes": {
+            "success": "end"
+          },
+          "inputs": [
+            {
+              "id": "15_systemPrompt",
+              "name": "systemPrompt",
+              "type": "string",
+              "value": "あなたはオラクルFusion（SCM）の購買業務を支援する業務アシスタントです。購買申請の仕入先から既に回答された納期を日本語で分かりやすく報告します。回答された納期（supplierReplyDate）を必ず明記し、希望納期との比較（前倒し／同日／遅延日数）は与えられた replyComparison の値に従って示します。与えられたデータに無い値は創作しません。ツール名や内部処理の手順には触れません。\n"
+            },
+            {
+              "id": "15_prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "購買申請の仕入先から納期の回答を受け取っています。仕入先が回答した納期を分かりやすく報告してください。\n\n依頼文の原文:\n{{$context.$system.$inputMessage}}\n\n購買申請・納期回答データ:\n{{$context.$nodes.RESOLVE_ASL.$output.result}}\n\nレポート要件:\n- 見出しは「購買申請 納期回答の確認」とする。\n- 「仕入先の納期回答」節を設け、仕入先が回答した納期（supplierReplyDate）を YYYY-MM-DD 形式で明記する。\n- 「購買申請の内容」節に、購買申請番号、ステータス、購買事業単位、作成者、説明を示す。\n- 明細は表形式で、No、品目コード、品名、数量、単位、希望納期、単価、通貨、仕入先、行ステータスを示す。\n- 「希望納期との比較」節を設け、replyComparison の内容（品目コード、希望納期、回答納期、日数差 deltaDays、判定 status：前倒し／同日／遅延）を示す。\n- 仕入先が購買申請の明細に未設定の場合は「注意事項」として、回答納期は受け取っているが購買申請に仕入先が未設定であることを示す。\n- 最後に「次のアクション」を 1〜2 行で示す（例: 回答納期を購買担当・関連部門へ共有し、必要に応じて Fusion の購買申請や購買発注へ反映する）。\n- 本ワークフローは Fusion への書き込みやメール送信を行わないことを明記する。\n"
+            }
+          ],
+          "diagram": {
+            "x": 5300,
+            "y": 5750
+          }
+        }
+      ],
+      "rootNode": "start",
+      "variables": [],
+      "errorHandlers": []
+    },
+    "modelConfiguration": {
+      "code": "ORA_MODEL_GPT_5_6_LUNA",
+      "modelName": "GPT-5.6 Luna (Balanced)",
+      "provider": "CERT_PREMIUM",
+      "model": "OCI_GPT_5_6_LUNA",
+      "modelProperties": {
+        "max_completion_tokens": 32000,
+        "reasoning_effort": "medium",
+        "verbosity": "medium"
+      }
+    },
+    "humanApprovalFlag": false,
+    "waitFlag": false,
+    "triggers": [
+      {
+        "type": "REST",
+        "inputs": []
+      }
+    ],
+    "deletedTriggerTypes": [],
+    "answerInUserLanguage": false,
+    "userLanguagePrompt": "",
+    "chatExpTPFileUploadEnabledFlag": false,
+    "chatExpThirdPartyDetails": [],
+    "diagram": {
+      "orientation": "vertical",
+      "commentNodes": []
+    }
+  },
+  "status": "DRAFT",
+  "version": 94625349,
+  "family": "COMMON",
+  "product": "OTHER",
+  "ownerName": null,
+  "customFlag": false,
+  "seededFlag": false,
+  "isTemplate": false,
+  "hiddenFlag": false,
+  "useCaseId": "NA",
+  "accessModifier": "public",
+  "architecture": "data_pipeline",
+  "aiAppsCompatibleFlag": false,
+  "followupEnabledFlag": false,
+  "header": {
+    "ETag": "\"5\""
+  }
+}

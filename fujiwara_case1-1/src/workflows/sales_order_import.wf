@@ -1,0 +1,477 @@
+{
+  "workflowId": "300000343847452",
+  "workflowCode": "SALES_ORDER_IMPORT",
+  "name": "販売注文取込ワークフロー",
+  "description": "販売注文書からヘッダーを先に起票し、その後で明細を1行ずつ起票する販売注文取込ワークフロー。",
+  "specification": {
+    "jsonSchemaName": "Workflow.spec",
+    "jsonSchemaVersion": "1",
+    "inputs": [],
+    "outputSpecification": " ",
+    "agentsValueMappings": [],
+    "dataPipeline": {
+      "pipelineNodes": [
+        {
+          "id": "start",
+          "code": "START",
+          "type": "START",
+          "metadata": {
+            "name": "Start",
+            "description": "Start of data pipeline"
+          },
+          "outcomes": {
+            "success": "1"
+          },
+          "inputs": [],
+          "diagram": {
+            "x": 5375,
+            "y": 5000
+          }
+        },
+        {
+          "id": "1",
+          "code": "READ_DOCUMENT",
+          "type": "TOOL",
+          "metadata": {
+            "name": "販売注文書の読み取り",
+            "description": "チャットに添付された販売注文書ファイルを解析して本文テキストを取り出す。",
+            "toolCode": "ORA_MULTI_FILE_PROCESSOR_TOOL",
+            "parseFiles": true,
+            "makeRawFilesAvailable": false
+          },
+          "outcomes": {
+            "success": "2"
+          },
+          "inputs": [
+            {
+              "id": "1_conversationId",
+              "name": "conversationId",
+              "type": "string",
+              "value": "{{$context.$workflow.$conversationId}}"
+            }
+          ],
+          "diagram": {
+            "x": 5375,
+            "y": 5206
+          }
+        },
+        {
+          "id": "2",
+          "code": "EXTRACT_ORDER",
+          "type": "LLM",
+          "metadata": {
+            "name": "販売注文の抽出",
+            "description": "販売注文書からヘッダーと全明細を抽出する。"
+          },
+          "outcomes": {
+            "success": "3"
+          },
+          "inputs": [
+            {
+              "id": "2_systemPrompt",
+              "name": "systemPrompt",
+              "type": "string",
+              "value": "あなたは販売注文書（Sales Order）の項目抽出を行う業務アシスタントです。帳票に記載された値だけを使用し、推測や創作は行いません。数値項目は数値型で返します。"
+            },
+            {
+              "id": "2_prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "次の販売注文書データから、Fusion Order Management へ販売注文として登録するための項目を抽出してください。\n\nDOCUMENT TEXT:\n{{$context.$nodes.READ_DOCUMENT.$output}}\n\nUSER MESSAGE:\n{{$context.$system.$inputMessage}}\n\n抽出要件:\n1. 帳票種別: 販売注文書・注文請書・受注確認書のいずれかであることを確認する。購買注文書など他種別の場合は lines を空配列にし、issues に「販売注文書ではない」と記載する。\n2. ヘッダー: 販売注文番号（帳票番号）、得意先名、通貨、帳票日、出荷予定日（YYYY-MM-DD）。\n3. 明細: 全行を省略せず抽出する。品番／型番、品名・仕様、数量、単価、金額、納期を1行ずつ返す。行の統合や省略はしない。\n4. 数量・単価・金額は数値型で返す。通貨は帳票の記載に従う（例: JPY）。\n5. transactionType は標準品の受注なので STANDARD を返す。\n6. 読み取れない項目は空文字または 0 とし、issues に理由を記載する。値の創作や推測による補完はしない。\n7. 出力は指定スキーマに一致するJSONのみとし、説明文やマークダウンを含めない。"
+            }
+          ],
+          "diagram": {
+            "x": 5375,
+            "y": 5428
+          },
+          "outputSpecification": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"sourceOrderNumber\": { \"type\": \"string\" },\n    \"customerName\": { \"type\": \"string\" },\n    \"currency\": { \"type\": \"string\" },\n    \"documentDate\": { \"type\": \"string\" },\n    \"requestedShipDate\": { \"type\": \"string\" },\n    \"transactionType\": { \"type\": \"string\" },\n    \"subtotal\": { \"type\": \"number\" },\n    \"taxAmount\": { \"type\": \"number\" },\n    \"totalAmount\": { \"type\": \"number\" },\n    \"lines\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"lineNumber\": { \"type\": \"string\" },\n          \"productNumber\": { \"type\": \"string\" },\n          \"description\": { \"type\": \"string\" },\n          \"quantity\": { \"type\": \"number\" },\n          \"unitPrice\": { \"type\": \"number\" },\n          \"amount\": { \"type\": \"number\" },\n          \"requestedShipDate\": { \"type\": \"string\" }\n        },\n        \"required\": [\"productNumber\", \"quantity\", \"unitPrice\", \"amount\"]\n      }\n    },\n    \"issues\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } }\n  },\n  \"required\": [\"sourceOrderNumber\", \"customerName\", \"lines\"]\n}\n"
+        },
+        {
+          "id": "3",
+          "code": "PREPARE_ORDER",
+          "type": "CODE",
+          "metadata": {
+            "name": "起票データの整形と検証",
+            "description": "抽出結果を検証し、ヘッダーと明細の起票データを整形する。",
+            "sourceCode": "const raw = $context.$nodes.EXTRACT_ORDER.$output || {};\nconst issues = [];\n\nconst toFusionTimestamp = (value) => {\n  const text = String(value || '').trim();\n  if (!text) return '';\n  if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(text)) return text + 'T00:00:00+00:00';\n  return text;\n};\n\nconst header = {\n  sourceOrderNumber: String(raw.sourceOrderNumber || '').trim(),\n  customer: String(raw.customerName || '').trim(),\n  transactionType: String(raw.transactionType || 'STANDARD').trim() || 'STANDARD',\n  requestedShipDate: String(raw.requestedShipDate || '').trim(),\n  requestedShipDateIso: toFusionTimestamp(raw.requestedShipDate)\n};\n\nif (!header.sourceOrderNumber) issues.push('販売注文番号が取得できませんでした。');\nif (!header.customer) issues.push('得意先名が取得できませんでした。');\nif (!header.requestedShipDate) issues.push('出荷予定日が取得できませんでした。');\n\nconst sourceLines = Array.isArray(raw.lines) ? raw.lines : [];\nif (sourceLines.length === 0) issues.push('明細が1行も抽出できませんでした。');\n\nconst lines = sourceLines.map((line, index) => {\n  const quantity = Number(line.quantity);\n  const unitPrice = Number(line.unitPrice);\n  const amountRaw = Number(line.amount);\n  const amount = isFinite(amountRaw) ? amountRaw : quantity * unitPrice;\n  return {\n    lineNumber: String(line.lineNumber || index + 1),\n    productNumber: String(line.productNumber || '').trim(),\n    description: String(line.description || ''),\n    orderedQuantity: quantity,\n    unitSellingPrice: unitPrice,\n    amount: amount,\n    requestedShipDate: String(line.requestedShipDate || header.requestedShipDate || '').trim(),\n    requestedShipDateIso: toFusionTimestamp(line.requestedShipDate || header.requestedShipDate)\n  };\n});\n\nlines.forEach((line, index) => {\n  const label = '明細' + (index + 1);\n  if (!line.productNumber) issues.push(label + ': 品番が空です。');\n  if (!isFinite(line.orderedQuantity) || line.orderedQuantity <= 0) issues.push(label + ': 数量が不正です。');\n  if (!isFinite(line.unitSellingPrice) || line.unitSellingPrice < 0) issues.push(label + ': 単価が不正です。');\n  const expected = Math.round(line.orderedQuantity * line.unitSellingPrice);\n  if (isFinite(line.amount) && Math.abs(Math.round(line.amount) - expected) > 1) {\n    issues.push(label + ': 数量×単価と金額が一致しません。');\n  }\n});\n\nconst lineTotal = lines.reduce((sum, line) => sum + (isFinite(line.amount) ? line.amount : 0), 0);\nconst subtotal = isFinite(Number(raw.subtotal)) ? Number(raw.subtotal) : lineTotal;\nif (Math.abs(Math.round(subtotal) - Math.round(lineTotal)) > 1) {\n  issues.push('明細金額の合計と小計が一致しません。');\n}\n\nconst extractedIssues = Array.isArray(raw.issues) ? raw.issues : [];\nextractedIssues.forEach((issue) => {\n  if (issue) issues.push('抽出時の指摘: ' + issue);\n});\n\nreturn {\n  ready: issues.length === 0,\n  issues: issues,\n  header: header,\n  lines: lines,\n  lineCount: lines.length,\n  currency: String(raw.currency || 'JPY'),\n  subtotal: subtotal,\n  taxAmount: isFinite(Number(raw.taxAmount)) ? Number(raw.taxAmount) : 0,\n  totalAmount: isFinite(Number(raw.totalAmount)) ? Number(raw.totalAmount) : subtotal,\n  lineTotal: lineTotal,\n  documentDate: String(raw.documentDate || '')\n};\n",
+            "returnType": "object"
+          },
+          "outcomes": {
+            "success": "10"
+          },
+          "inputs": [],
+          "diagram": {
+            "x": 5375,
+            "y": 5650
+          },
+          "outputSpecification": "{\n  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"result\": {\n      \"type\": \"object\"\n    },\n    \"timeout\": {\n      \"type\": \"boolean\"\n    },\n    \"error\": {\n      \"type\": \"string\"\n    }\n  },\n  \"additionalProperties\": false,\n  \"required\": [\n    \"result\",\n    \"timeout\",\n    \"error\"\n  ]\n}"
+        },
+        {
+          "id": "4",
+          "code": "CREATE_HEADER",
+          "type": "EXTERNAL_REST",
+          "metadata": {
+            "name": "販売注文ヘッダーの起票",
+            "description": "Fusion Order Management に販売注文ヘッダーを起票する。",
+            "externalRestToolCode": "FUSION_SO_API",
+            "functionName": "createSalesOrderHeader"
+          },
+          "outcomes": {
+            "success": "5"
+          },
+          "inputs": [
+            {
+              "id": "4_sourceOrderNumber",
+              "name": "sourceOrderNumber",
+              "type": "string",
+              "value": "{{$context.$nodes.PREPARE_ORDER.$output.result.header.sourceOrderNumber}}"
+            },
+            {
+              "id": "4_customer",
+              "name": "customer",
+              "type": "string",
+              "value": "{{$context.$nodes.PREPARE_ORDER.$output.result.header.customer}}"
+            },
+            {
+              "id": "4_transactionType",
+              "name": "transactionType",
+              "type": "string",
+              "value": "{{$context.$nodes.PREPARE_ORDER.$output.result.header.transactionType}}"
+            },
+            {
+              "id": "4_requestedShipDate",
+              "name": "requestedShipDate",
+              "type": "string",
+              "value": "{{$context.$nodes.PREPARE_ORDER.$output.result.header.requestedShipDateIso}}"
+            },
+            {
+              "id": "4_sourceSystem",
+              "name": "sourceSystem",
+              "type": "string",
+              "value": "LEG1"
+            }
+          ],
+          "diagram": {
+            "x": 5150,
+            "y": 6094
+          },
+          "outputSpecification": ""
+        },
+        {
+          "id": "5",
+          "code": "RESOLVE_ORDER_KEY",
+          "type": "CODE",
+          "metadata": {
+            "name": "受注キーの特定",
+            "description": "ヘッダー起票の応答から受注キーと受注番号を取り出す。",
+            "sourceCode": "const out = $context.$nodes.CREATE_HEADER.$output || {};\nconst body = out && typeof out.result === 'object' && out.result !== null ? out.result : out;\n\nconst pick = function () {\n  const names = Array.prototype.slice.call(arguments);\n  for (let i = 0; i < names.length; i += 1) {\n    const value = body[names[i]];\n    if (value !== undefined && value !== null && String(value).trim() !== '') {\n      return String(value).trim();\n    }\n  }\n  return '';\n};\n\nconst orderKey = pick('OrderKey', 'orderKey', 'OrderNumber', 'orderNumber');\nconst orderNumber = pick('OrderNumber', 'orderNumber') || orderKey;\nconst status = pick('StatusCode', 'statusCode', 'Status', 'status');\nconst sourceTransactionNumber = pick('SourceTransactionNumber', 'sourceTransactionNumber');\nconst errorText = pick('detail', 'error', 'message');\n\nreturn {\n  created: orderKey !== '',\n  orderKey: orderKey,\n  orderNumber: orderNumber,\n  status: status,\n  sourceTransactionNumber: sourceTransactionNumber,\n  errorText: orderKey === '' ? errorText : ''\n};\n",
+            "returnType": "object"
+          },
+          "outcomes": {
+            "success": "6"
+          },
+          "inputs": [],
+          "diagram": {
+            "x": 5150,
+            "y": 6316
+          },
+          "outputSpecification": "{\n  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"result\": {\n      \"type\": \"object\"\n    },\n    \"timeout\": {\n      \"type\": \"boolean\"\n    },\n    \"error\": {\n      \"type\": \"string\"\n    }\n  },\n  \"additionalProperties\": false,\n  \"required\": [\n    \"result\",\n    \"timeout\",\n    \"error\"\n  ]\n}"
+        },
+        {
+          "id": "6",
+          "code": "CREATE_LINES",
+          "type": "LOOP",
+          "metadata": {
+            "name": "明細の一括起票",
+            "description": "抽出した明細を1行ずつ順番に起票する。",
+            "loopType": "SEQUENTIAL",
+            "dataPipeline": {
+              "pipelineNodes": [
+                {
+                  "id": "start_6",
+                  "code": "START",
+                  "type": "START",
+                  "metadata": {
+                    "name": "Start",
+                    "description": "Start of data pipeline"
+                  },
+                  "outcomes": {
+                    "success": "line_create"
+                  },
+                  "inputs": [],
+                  "diagram": {
+                    "x": 5150,
+                    "y": 6628
+                  }
+                },
+                {
+                  "id": "line_create",
+                  "code": "CREATE_LINE",
+                  "type": "EXTERNAL_REST",
+                  "metadata": {
+                    "name": "明細の起票（1行）",
+                    "description": "Fusion Order Management に販売注文明細を1行起票する。",
+                    "externalRestToolCode": "FUSION_SO_API",
+                    "functionName": "createSalesOrderLine"
+                  },
+                  "outcomes": {
+                    "success": "end_6"
+                  },
+                  "inputs": [
+                    {
+                      "id": "line_create_orderNumber",
+                      "name": "orderNumber",
+                      "type": "string",
+                      "value": "{{$context.$nodes.RESOLVE_ORDER_KEY.$output.result.orderKey}}"
+                    },
+                    {
+                      "id": "line_create_productNumber",
+                      "name": "productNumber",
+                      "type": "string",
+                      "value": "{{$context.$nodes.CREATE_LINES.$currentItem.productNumber}}"
+                    },
+                    {
+                      "id": "line_create_orderedQuantity",
+                      "name": "orderedQuantity",
+                      "type": "string",
+                      "value": "{{$context.$nodes.CREATE_LINES.$currentItem.orderedQuantity}}"
+                    },
+                    {
+                      "id": "line_create_unitSellingPrice",
+                      "name": "unitSellingPrice",
+                      "type": "string",
+                      "value": "{{$context.$nodes.CREATE_LINES.$currentItem.unitSellingPrice}}"
+                    },
+                    {
+                      "id": "line_create_requestedShipDate",
+                      "name": "requestedShipDate",
+                      "type": "string",
+                      "value": "{{$context.$nodes.CREATE_LINES.$currentItem.requestedShipDateIso}}"
+                    }
+                  ],
+                  "outputSpecification": "{\"type\":\"object\",\"properties\":{\"OrderKey\":{\"type\":\"string\"},\"OrderNumber\":{\"type\":\"string\"},\"OrderLineId\":{\"type\":\"number\"},\"LineNumber\":{\"type\":\"string\"},\"ProductNumber\":{\"type\":\"string\"},\"OrderedQuantity\":{\"type\":\"number\"},\"UnitSellingPrice\":{\"type\":\"number\"},\"detail\":{\"type\":\"string\"}}}",
+                  "diagram": {
+                    "x": 5150,
+                    "y": 6779
+                  }
+                },
+                {
+                  "id": "end_6",
+                  "code": "END",
+                  "type": "END",
+                  "metadata": {
+                    "name": "End",
+                    "description": "End of data pipeline"
+                  },
+                  "outcomes": {},
+                  "inputs": [],
+                  "diagram": {
+                    "x": 5000,
+                    "y": 5440
+                  }
+                }
+              ],
+              "rootNode": "start_6",
+              "variables": [],
+              "errorHandlers": []
+            }
+          },
+          "outcomes": {
+            "success": "7"
+          },
+          "inputs": [
+            {
+              "id": "6_collection",
+              "name": "collection",
+              "type": "string",
+              "value": "{{$context.$nodes.PREPARE_ORDER.$output.result.lines}}"
+            }
+          ],
+          "diagram": {
+            "x": 5000,
+            "y": 6538,
+            "width": 600,
+            "height": 348
+          }
+        },
+        {
+          "id": "7",
+          "code": "GET_LINES",
+          "type": "EXTERNAL_REST",
+          "metadata": {
+            "name": "登録明細の読み戻し",
+            "description": "起票した販売注文の明細を読み戻して件数を確認する。",
+            "externalRestToolCode": "FUSION_SO_API",
+            "functionName": "getSalesOrderLines"
+          },
+          "outcomes": {
+            "success": "8"
+          },
+          "inputs": [
+            {
+              "id": "7_orderNumber",
+              "name": "orderNumber",
+              "type": "string",
+              "value": "{{$context.$nodes.RESOLVE_ORDER_KEY.$output.result.orderKey}}"
+            }
+          ],
+          "diagram": {
+            "x": 5150,
+            "y": 7036
+          },
+          "outputSpecification": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"items\": { \"type\": \"array\", \"items\": { \"type\": \"object\" } },\n    \"count\": { \"type\": \"number\" },\n    \"hasMore\": { \"type\": \"boolean\" },\n    \"detail\": { \"type\": \"string\" }\n  }\n}\n"
+        },
+        {
+          "id": "8",
+          "code": "REPORT",
+          "type": "LLM",
+          "metadata": {
+            "name": "登録結果の報告",
+            "description": "起票結果と読み戻し結果を日本語の業務レポートにまとめる。"
+          },
+          "outcomes": {
+            "success": "end"
+          },
+          "inputs": [
+            {
+              "id": "8_systemPrompt",
+              "name": "systemPrompt",
+              "type": "string",
+              "value": "あなたはネクスティエレクトロニクスの販売業務を支援する業務アシスタントです。Fusion Order Management への登録結果を、日本語で簡潔かつ業務的に報告します。"
+            },
+            {
+              "id": "8_prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "次の販売注文登録の実行結果を、日本語の業務レポートとしてまとめてください。\n\n抽出・検証結果:\n{{$context.$nodes.PREPARE_ORDER.$output.result}}\n\nヘッダー起票結果:\n{{$context.$nodes.RESOLVE_ORDER_KEY.$output.result}}\n\n明細起票ループの結果:\n{{$context.$nodes.CREATE_LINES.$output}}\n\n登録済み明細の読み戻し結果:\n{{$context.$nodes.GET_LINES.$output}}\n\nレポート要件:\n- 見出しは「販売注文登録結果」とする。\n- 販売注文書番号、得意先、登録した受注番号（受注キー）、登録ステータス、通貨、明細件数、小計・税額・合計金額を示す。\n- 明細の一覧を表形式で示す（行番号、品番、品名、数量、単価、金額、納期）。\n- 件数は、抽出した明細件数と起票できた明細件数を区別して示す。\n- 警告・未解決事項があれば最後に列挙する。\n- 推測で値を補わず、上記データに無い情報は「未取得」と書く。\n- ツール名や内部手順、システム用語は書かず、業務結果として説明する。"
+            }
+          ],
+          "diagram": {
+            "x": 5150,
+            "y": 7258
+          }
+        },
+        {
+          "id": "9",
+          "code": "REPORT_NOT_READY",
+          "type": "LLM",
+          "metadata": {
+            "name": "確認が必要な旨の報告",
+            "description": "検証で不備があった場合に、登録しなかった理由を説明する。"
+          },
+          "outcomes": {
+            "success": "end"
+          },
+          "inputs": [
+            {
+              "id": "9_systemPrompt",
+              "name": "systemPrompt",
+              "type": "string",
+              "value": "あなたはネクスティエレクトロニクスの販売業務を支援する業務アシスタントです。登録に進めない理由を、日本語で簡潔かつ業務的に説明します。"
+            },
+            {
+              "id": "9_prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "次の販売注文書は、内容の確認が必要なため Fusion Order Management へ登録していません。\n\n抽出・検証結果:\n{{$context.$nodes.PREPARE_ORDER.$output.result}}\n\nユーザーの依頼内容:\n{{$context.$system.$inputMessage}}\n\n要件:\n- 見出しは「販売注文の確認が必要です」とする。\n- 登録しなかった理由（issues の内容）を箇条書きで示す。\n- 抽出できたヘッダー項目（販売注文番号、得意先、出荷予定日、通貨）と、抽出できた明細件数を示す。\n- ユーザーが修正・確認すべき点を具体的に示し、登録は行っていないことを明記する。\n- 値を推測で補わない。"
+            }
+          ],
+          "diagram": {
+            "x": 5750,
+            "y": 6094
+          }
+        },
+        {
+          "id": "10",
+          "code": "CHECK_READY",
+          "type": "CONDITION",
+          "metadata": {
+            "name": "登録可否の判定",
+            "description": "検証結果が揃っている場合のみ起票へ進む。"
+          },
+          "outcomes": {
+            "true": "4",
+            "false": "9"
+          },
+          "inputs": [
+            {
+              "id": "10_condition",
+              "name": "condition",
+              "type": "string",
+              "value": "{{$context.$nodes.PREPARE_ORDER.$output.result.ready === true}}"
+            }
+          ],
+          "diagram": {
+            "x": 5375,
+            "y": 5872
+          },
+          "convergenceTargetId": "end"
+        },
+        {
+          "id": "end",
+          "code": "END",
+          "type": "END",
+          "metadata": {
+            "name": "End",
+            "description": "End of data pipeline"
+          },
+          "outcomes": {},
+          "inputs": [],
+          "diagram": {
+            "x": 5000,
+            "y": 5220
+          }
+        }
+      ],
+      "rootNode": "start",
+      "variables": [],
+      "errorHandlers": []
+    },
+    "modelConfiguration": {
+      "code": "ORA_MODEL_GPT_5_6_LUNA",
+      "modelName": "GPT-5.6 Luna (Balanced)",
+      "provider": "CERT_PREMIUM",
+      "model": "OCI_GPT_5_6_LUNA",
+      "modelProperties": {
+        "max_completion_tokens": 32000,
+        "reasoning_effort": "medium",
+        "verbosity": "medium"
+      }
+    },
+    "humanApprovalFlag": false,
+    "waitFlag": false,
+    "triggers": [
+      {
+        "type": "REST",
+        "inputs": []
+      }
+    ],
+    "deletedTriggerTypes": [],
+    "answerInUserLanguage": false,
+    "userLanguagePrompt": "",
+    "chatExpTPFileUploadEnabledFlag": false,
+    "chatExpThirdPartyDetails": [],
+    "diagram": {
+      "orientation": "vertical",
+      "commentNodes": []
+    },
+    "chatExpLocalFileUploadEnabledFlag": true
+  },
+  "status": "DRAFT",
+  "version": 94627512,
+  "family": "SCM",
+  "product": "ORDER_MANAGEMENT",
+  "ownerName": null,
+  "customFlag": false,
+  "seededFlag": false,
+  "isTemplate": false,
+  "hiddenFlag": false,
+  "useCaseId": "NA",
+  "accessModifier": "public",
+  "architecture": "data_pipeline",
+  "aiAppsCompatibleFlag": false,
+  "followupEnabledFlag": false,
+  "header": {
+    "ETag": "\"15\""
+  }
+}

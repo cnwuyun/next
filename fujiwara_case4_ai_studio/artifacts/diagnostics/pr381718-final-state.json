@@ -1,0 +1,60 @@
+{
+  "environment": "eqkz-dev20",
+  "capturedAtUtc": "2026-12-31T04:54:32.717825Z",
+  "header": {
+    "Requisition": "381718",
+    "RequisitionHeaderId": 300000343980407,
+    "DocumentStatus": "Pending approval",
+    "Preparer": "Laura Petrova",
+    "PreparerEmail": "laura.petrova_eqkz-dev20@oraclepdemos.com",
+    "RequisitioningBU": "Supremo US Business Unit",
+    "Description": "在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）",
+    "CreationDate": "2026-12-30T22:50:46+00:00",
+    "SubmissionDate": "2026-12-31T04:42:24+00:00",
+    "ApprovedDate": null,
+    "ApprovedBy": null,
+    "LastUpdatedBy": "SCM_IMPL",
+    "HasPendingApprovalLinesFlag": true
+  },
+  "lines": [
+    {
+      "LineNumber": 1,
+      "RequisitionLineId": 300000343980408,
+      "Item": "FIT2000",
+      "ItemDescription": "FIT 2000 Treadmill",
+      "Quantity": 59,
+      "UOM": "Ea",
+      "UnitPrice": 1800,
+      "CurrencyCode": "USD",
+      "RequestedDeliveryDate": "2027-01-31",
+      "Supplier": "F-I-T Motion Company",
+      "SupplierId": 300000202867587,
+      "SupplierSite": "FITMCO Sup US",
+      "SupplierSiteId": 300000202867609,
+      "SupplierContact": "Parks, Dale",
+      "SupplierContactId": 300000202867638,
+      "SupplierContactEmail": "dale.parks_eqkz-dev20@oraclepdemos.com",
+      "NoteToBuyer": "仕入先納期回答: 2027-02-15",
+      "NoteToSupplier": "AI自動生成: 販売注文 AI4-SO-20261230225044 の在庫不足分 / 品目 FIT2000",
+      "LineStatus": "PENDING APPROVAL",
+      "distributions": [
+        {
+          "RequisitionDistributionId": 100002780169847,
+          "Quantity": 59,
+          "DistributionNumber": 1,
+          "CurrencyAmount": 106200,
+          "ChargeAccount": "120.10.14100.000.000.000"
+        }
+      ]
+    }
+  ],
+  "currentApprovers": {
+    "result": [
+      {
+        "assigneeDisplayName": "Ravi Chandra",
+        "assigneeType": "user",
+        "assigneeUserKey": "ravi.chandra"
+      }
+    ]
+  }
+}

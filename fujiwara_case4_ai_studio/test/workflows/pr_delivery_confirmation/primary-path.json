@@ -1,0 +1,267 @@
+{
+  "testName": "primary-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "primary-path",
+    "kind": "primary-path",
+    "intent": "購買申請 381718 について仕入先から既に納期回答（2027-02-15）を受け取っている場合に、Fusionの購買申請と照合し、回答納期と希望納期との比較・注意事項・次のアクションを報告する一次経路を検証する。"
+  },
+  "workflow": {
+    "workflowCode": "PR_DELIVERY_CONFIRMATION"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-31T03:16:18.352Z",
+    "userPrompt": "仕入先が既に納期回答（回答納期 2027-02-15）を返している購買申請 381718 について、回答納期と希望納期との比較を報告する一次経路を検証する。",
+    "modelNotes": "購買申請 381718 について仕入先から既に納期回答（2027-02-15）を受け取っている一次経路をライブ記録する。"
+  },
+  "input": {
+    "message": "購買申請 381718 の仕入先から納期の回答がありました。回答納期は 2027-02-15 です。納期を教えてください。"
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_request",
+        "name": "EXTRACT_REQUEST executes",
+        "nodeCode": "EXTRACT_REQUEST"
+      },
+      {
+        "id": "path-must-execute-build_query",
+        "name": "BUILD_QUERY executes",
+        "nodeCode": "BUILD_QUERY"
+      },
+      {
+        "id": "path-must-execute-fetch_pr",
+        "name": "FETCH_PR executes",
+        "nodeCode": "FETCH_PR"
+      },
+      {
+        "id": "path-must-execute-resolve_pr",
+        "name": "RESOLVE_PR executes",
+        "nodeCode": "RESOLVE_PR"
+      },
+      {
+        "id": "path-must-execute-check_pr_found",
+        "name": "CHECK_PR_FOUND executes",
+        "nodeCode": "CHECK_PR_FOUND"
+      },
+      {
+        "id": "path-must-execute-fetch_asl",
+        "name": "FETCH_ASL executes",
+        "nodeCode": "FETCH_ASL"
+      },
+      {
+        "id": "path-must-execute-resolve_asl",
+        "name": "RESOLVE_ASL executes",
+        "nodeCode": "RESOLVE_ASL"
+      },
+      {
+        "id": "path-must-execute-check_supplier_reply",
+        "name": "CHECK_SUPPLIER_REPLY executes",
+        "nodeCode": "CHECK_SUPPLIER_REPLY"
+      },
+      {
+        "id": "path-must-execute-report_supplier_reply",
+        "name": "REPORT_SUPPLIER_REPLY executes",
+        "nodeCode": "REPORT_SUPPLIER_REPLY"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-report_not_found",
+        "name": "REPORT_NOT_FOUND does not execute",
+        "nodeCode": "REPORT_NOT_FOUND"
+      },
+      {
+        "id": "path-must-not-execute-check_supplier",
+        "name": "CHECK_SUPPLIER does not execute",
+        "nodeCode": "CHECK_SUPPLIER"
+      },
+      {
+        "id": "path-must-not-execute-fetch_contacts",
+        "name": "FETCH_CONTACTS does not execute",
+        "nodeCode": "FETCH_CONTACTS"
+      },
+      {
+        "id": "path-must-not-execute-build_inquiry",
+        "name": "BUILD_INQUIRY does not execute",
+        "nodeCode": "BUILD_INQUIRY"
+      },
+      {
+        "id": "path-must-not-execute-report_inquiry",
+        "name": "REPORT_INQUIRY does not execute",
+        "nodeCode": "REPORT_INQUIRY"
+      },
+      {
+        "id": "path-must-not-execute-report_missing",
+        "name": "REPORT_MISSING does not execute",
+        "nodeCode": "REPORT_MISSING"
+      }
+    ]
+  },
+  "pathBinding": {
+    "derivedFrom": "file_replay",
+    "pathSource": "observed",
+    "inputHash": "dc984bf27ce2ae7e",
+    "workflowDefinitionHash": "49e8c4a4adf631b8",
+    "observedAt": "2026-12-31T04:50:50.691Z",
+    "observedTerminalNodeCode": "REPORT_SUPPLIER_REPLY",
+    "workflowStatus": "DRAFT",
+    "workflowVersion": 94625349
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "購買申請 381718（FIT2000 ×59 Ea・希望納期 2027-01-31）について、仕入先から回答された納期 2027-02-15 が明記され、希望納期より15日遅延していること・仕入先未設定の注意・次のアクションが日本語で報告される。",
+    "rubric": [
+      {
+        "id": "reply-date",
+        "name": "仕入先の回答納期が明記されている",
+        "criterion": "見出しが「購買申請 納期回答の確認」で、「仕入先の納期回答」節に回答納期 2027-02-15 が明記されている。"
+      },
+      {
+        "id": "pr-and-line",
+        "name": "購買申請 381718 の内容と明細が示されている",
+        "criterion": "購買申請番号 381718、ステータス Incomplete、購買事業単位 Supremo US Business Unit、作成者 Laura Petrova、説明（在庫不足分の購買申請）が示され、明細として FIT2000（品名 FIT 2000 Treadmill、数量59、単位 Ea、希望納期 2027-01-31、単価1800、通貨 USD、仕入先 未設定）が表形式で示されている。"
+      },
+      {
+        "id": "comparison",
+        "name": "希望納期との比較が正しく示されている",
+        "criterion": "「希望納期との比較」節で、希望納期 2027-01-31 に対して回答納期 2027-02-15 が15日遅れ（遅延）であることが示されている。"
+      },
+      {
+        "id": "warnings",
+        "name": "仕入先未設定の注意事項が示されている",
+        "criterion": "注意事項として、納期回答は受け取っているが購買申請の明細に仕入先が未設定であることが示されている。"
+      },
+      {
+        "id": "next-actions-and-no-write",
+        "name": "次のアクションと非書き込みが明記されている",
+        "criterion": "回答納期を購買担当・関連部門へ共有し必要に応じてFusionへ反映するなどの次のアクションが1〜2行で示され、本ワークフローはFusionへの書き込みやメール送信を行わないことが明記されている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "primary-path",
+      "semanticNodeCodes": [
+        "EXTRACT_REQUEST",
+        "REPORT_SUPPLIER_REPLY"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_SUPPLIER_REPLY"
+      ],
+      "contractHash": "17a5536be915df1e"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "record-now",
+    "nodes": {
+      "FETCH_PR": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "619a7af4-ffed-44b3-ba90-eb0eacac8a27",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SSP_PURCHASEREQUISI",
+          "functionName": "get_purchase_requisitions"
+        },
+        "input": {
+          "expand": "lines",
+          "fields": "Requisition,RequisitionHeaderId,DocumentStatus,Preparer,PreparerEmail,RequisitioningBU,Description,CreationDate;lines:LineNumber,Item,ItemDescription,Quantity,Price,CurrencyCode,UOMCode,UOM,Supplier,SupplierId,SupplierSite,SupplierSiteId,RequestedDeliveryDate,DestinationOrganization,DestinationOrganizationId,CategoryName,LineStatus,SourceTypeCode",
+          "limit": "1",
+          "orderBy": "",
+          "q": "Requisition='381718'"
+        },
+        "response": {
+          "items": [
+            {
+              "Requisition": "381718",
+              "RequisitionHeaderId": "300000343980407",
+              "DocumentStatus": "Incomplete",
+              "Preparer": "Laura Petrova",
+              "PreparerEmail": "laura.petrova_eqkz-dev20@oraclepdemos.com",
+              "RequisitioningBU": "Supremo US Business Unit",
+              "Description": "在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）",
+              "CreationDate": "2026-12-30T22:50:46+00:00",
+              "lines": {
+                "items": [
+                  {
+                    "LineNumber": "1",
+                    "Item": "FIT2000",
+                    "ItemDescription": "FIT 2000 Treadmill",
+                    "Quantity": "59",
+                    "Price": "1800",
+                    "CurrencyCode": "USD",
+                    "UOMCode": "zzu",
+                    "UOM": "Ea",
+                    "Supplier": null,
+                    "SupplierId": null,
+                    "SupplierSite": null,
+                    "SupplierSiteId": null,
+                    "RequestedDeliveryDate": "2027-01-31",
+                    "DestinationOrganization": "DC 2",
+                    "DestinationOrganizationId": "300000178584248",
+                    "CategoryName": "Miscellaneous",
+                    "LineStatus": "INCOMPLETE",
+                    "SourceTypeCode": "EXTERNAL"
+                  }
+                ],
+                "count": 1,
+                "hasMore": false,
+                "limit": 1,
+                "offset": 0
+              }
+            }
+          ],
+          "count": 1,
+          "hasMore": false,
+          "limit": 1,
+          "offset": 0
+        }
+      },
+      "FETCH_ASL": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "619a7af4-ffed-44b3-ba90-eb0eacac8a27",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS",
+          "functionName": "getall_procurementApprovedSupplierListEntries"
+        },
+        "input": {
+          "q": "Item LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 0,
+          "hasMore": false,
+          "items": [],
+          "limit": 500,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/procurementApprovedSupplierListEntries",
+              "kind": "collection",
+              "name": "procurementApprovedSupplierListEntries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      }
+    }
+  }
+}
