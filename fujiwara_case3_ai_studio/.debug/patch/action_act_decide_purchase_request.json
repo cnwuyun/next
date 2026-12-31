@@ -1,0 +1,1 @@
+{"actionId": "act_decide_purchase_request", "displayName": "購買申請を承認・却下", "description": "承認待ちの購買申請を承認または却下します。", "onInvokeSteps": [{"id": "step_decide_pr", "type": "agentCommand", "params": {"sendPayloadAsContext": true}}]}

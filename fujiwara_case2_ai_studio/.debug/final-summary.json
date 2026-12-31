@@ -1,0 +1,50 @@
+{
+  "workflowFile": "src/workflows/auto_so_pr_from_needs.wf",
+  "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+  "status": "passed",
+  "suiteReportPath": "test-reports/workflows/auto_so_pr_from_needs/suite-result.json",
+  "suiteHtmlReportPath": "test-reports/workflows/auto_so_pr_from_needs/suite-result.html",
+  "requiredReportLinks": [
+    {
+      "kind": "workflow-suite",
+      "label": "Workflow suite report",
+      "path": "test-reports/workflows/auto_so_pr_from_needs/suite-result.html"
+    }
+  ],
+  "economicDataSources": [
+    "file"
+  ],
+  "changeImpact": {
+    "status": "current",
+    "counts": {
+      "missing": 0,
+      "outOfSync": 0,
+      "needsReview": 0,
+      "upToDate": 3
+    },
+    "affectedGeneratedTests": [],
+    "reviewTests": []
+  },
+  "summaryText": "**Workflow Test Summary:**\nWorkflow: 受注・購買申請自動生成\nStatus: passed\nReport: [suite-result.html](test-reports/workflows/auto_so_pr_from_needs/suite-result.html)\nTests: 3/3 passed, 0 failed, 0 need judge\n\n**Metrics:**\n- AI units: 15 total (3 token units, 3/3 cases computed).\n- Latency: total workflow time 21.7s across 3/3 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 3 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\n**Economic Setup:**\n**Action Required: Economic Profile Not Configured**\n受注・購買申請自動生成 does not have an Economic Profile or an active runtime control-plane AI Unit allocation. Start guided profile setup so ATLAS can collect fresh replay and live measurements, project production usage, and propose the control-plane allocation. ATLAS will not change the allocation or save the profile without explicit approval.\nSuggested prompt: Set up Economic Regression Testing for AUTO_SO_PR_FROM_NEEDS. Create a fresh Economic Profile using representative replay and live measurements, and propose the runtime control-plane allocation for my approval.",
+  "economicProfile": {
+    "profilePath": "test\\workflows\\auto_so_pr_from_needs\\economic-profile.json",
+    "summary": "Economic profile is not configured for 受注・購買申請自動生成. Create one to baseline representative tests and evaluate monthly AI-unit budget and cost regressions.",
+    "prompts": [
+      "Create an economic profile for AUTO_SO_PR_FROM_NEEDS using its configured runtime allocation and current representative tests.",
+      "Recommend a monthly AI-unit allocation for AUTO_SO_PR_FROM_NEEDS from its current tests and my expected production volume, then create its economic profile."
+    ]
+  },
+  "economicSetup": {
+    "action": "create-profile",
+    "priority": "action-required",
+    "title": "Action Required: Economic Profile Not Configured",
+    "resourceType": "WORKFLOW",
+    "resourceCode": "AUTO_SO_PR_FROM_NEEDS",
+    "profilePath": "test\\workflows\\auto_so_pr_from_needs\\economic-profile.json",
+    "controlPlaneLookupStatus": "available",
+    "controlPlaneAllocationState": "incomplete",
+    "summary": "受注・購買申請自動生成 does not have an Economic Profile or an active runtime control-plane AI Unit allocation. Start guided profile setup so ATLAS can collect fresh replay and live measurements, project production usage, and propose the control-plane allocation. ATLAS will not change the allocation or save the profile without explicit approval.",
+    "suggestedPrompt": "Set up Economic Regression Testing for AUTO_SO_PR_FROM_NEEDS. Create a fresh Economic Profile using representative replay and live measurements, and propose the runtime control-plane allocation for my approval.",
+    "summaryText": "**Action Required: Economic Profile Not Configured**\n受注・購買申請自動生成 does not have an Economic Profile or an active runtime control-plane AI Unit allocation. Start guided profile setup so ATLAS can collect fresh replay and live measurements, project production usage, and propose the control-plane allocation. ATLAS will not change the allocation or save the profile without explicit approval.\nSuggested prompt: Set up Economic Regression Testing for AUTO_SO_PR_FROM_NEEDS. Create a fresh Economic Profile using representative replay and live measurements, and propose the runtime control-plane allocation for my approval."
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "kind": "workflow-test-focused-sync-plan",
+  "workflowFile": "src/workflows/auto_so_pr_from_needs.wf",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+    "status": "DRAFT",
+    "version": 94532642,
+    "name": "受注・購買申請自動生成",
+    "description": "顧客ニーズから販売注文ドラフトを生成し、在庫状況に基づいて購買申請ドラフトを仕入先ごとに生成するワークフロー。",
+    "family": "COMMON",
+    "product": "OTHER"
+  },
+  "view": {
+    "mode": "recommended-batch",
+    "totalActionsBeforeFilter": 1
+  },
+  "summary": {
+    "totalActions": 1,
+    "definitionActionsRemaining": 1,
+    "definitionsSynchronized": false,
+    "coverageComplete": false,
+    "expectedScenarioCount": 1,
+    "coveredScenarioCount": 0,
+    "deferred": 0
+  },
+  "syncLoopState": "actions-remaining",
+  "finalSummaryAllowed": false,
+  "coverageExecution": {
+    "primaryComplete": false,
+    "remainingActions": 1,
+    "nextActionId": "create:primary-path",
+    "nextAction": {
+      "actionId": "create:primary-path",
+      "action": "create",
+      "status": "missing",
+      "testName": "primary-path",
+      "testFile": "test/workflows/auto_so_pr_from_needs/primary-path.json",
+      "scenarioId": "primary-path",
+      "scenarioKind": "primary-path",
+      "displayOrder": 0,
+      "title": "Primary Path",
+      "purpose": "Verify the primary workflow path and final output.",
+      "dataCapturePolicy": "model-generated",
+      "coverageClass": "primary",
+      "costClass": "standard",
+      "lowRisk": true,
+      "reason": "No existing test covers this current workflow scenario.",
+      "requiresRuntimePathValidation": true,
+      "primaryClass": true,
+      "authoringHints": {
+        "scenarioId": "primary-path",
+        "scenarioKind": "primary-path",
+        "pathComplexity": "primary",
+        "inputDependencies": [
+          {
+            "nodeCode": "CHECK_SHORTAGE",
+            "nodeType": "CONDITION",
+            "source": "model-required",
+            "confidence": "unknown",
+            "reason": "CHECK_SHORTAGE routes on transformed upstream output from CREATE_SALES_ORDER. Model interpretation and live path validation are required.",
+            "expressionText": "{{$context.$nodes.CREATE_SALES_ORDER.$output.result.hasShortage === true}}"
+          }
+        ],
+        "routingDecisionContext": [
+          {
+            "nodeCode": "CHECK_NEEDS",
+            "nodeType": "CONDITION",
+            "expectedOutcome": "true",
+            "expression": "{{$context.$nodes.MATCH_PRODUCTS.$output.result.ready === true}}",
+            "producerNodes": [
+              {
+                "nodeCode": "MATCH_PRODUCTS",
+                "nodeType": "CODE",
+                "name": "商品・在庫の照合",
+                "sourceCodeExcerpt": "const upstream = $context.$nodes.EXTRACT_NEEDS.$output || {};\nconst needs = upstream && upstream.result && typeof upstream.result === 'object' ? upstream.result : upstream;\n\nconst CATALOG = [\n  { code: 'P-001', name: '車載マイコン 32bit MCU', category: '半導体', unit: '個', unitPrice: 1850, costPrice: 1320, supplierCode: 'S-001', supplierName: '東都セミコンダクター', safetyStock: 5000, onHand: 12000, reserved: 0, onOrder: 0 },\n  { code: 'P-002', name: 'パワーMOSFET 100V', category: '半導体', unit: '個', unitPrice: 320, costPrice: 210, supplierCode: 'S-001', supplierName: '東都セミコンダクター', safetyStock: 20000, onHand: 45000, reserved: 0, onOrder: 0 },\n  { code: 'P-003', name: 'CMOSイメージセンサー 8MP', category: '半導体', unit: '個', unitPrice: 4800, costPrice: 3500, supplierCode: 'S-001', supplierName: '東都セミコンダクター', safetyStock: 2000, onHand: 2500, reserved: 1800, onOrder: 0 },\n  { code: 'P-004', name: '車載Ethernet PHY', category: '半導体', unit: '個', unitPrice: 2100, costPrice: 1500, supplierCode: 'S-001', supplierName: '東都セミコンダクタ"
+              }
+            ]
+          },
+          {
+            "nodeCode": "CHECK_SHORTAGE",
+            "nodeType": "CONDITION",
+            "expectedOutcome": "true",
+            "expression": "{{$context.$nodes.CREATE_SALES_ORDER.$output.result.hasShortage === true}}",
+            "producerNodes": [
+              {
+                "nodeCode": "CREATE_SALES_ORDER",
+                "nodeType": "CODE",
+                "name": "販売注文ドラフトの作成",
+                "sourceCodeExcerpt": "const upstream = $context.$nodes.MATCH_PRODUCTS.$output || {};\nconst prep = upstream && upstream.result && typeof upstream.result === 'object' ? upstream.result : upstream;\n\nconst nowDigits = String($context.$system.$currentDateTime || '').replace(/[^0-9]/g, '');\nconst ymd = nowDigits.length >= 8 ? nowDigits.slice(0, 8) : '00000000';\nconst hhmm = nowDigits.length >= 12 ? nowDigits.slice(8, 12) : '0000';\nconst orderDate = ymd.slice(0, 4) + '-' + ymd.slice(4, 6) + '-' + ymd.slice(6, 8);\nconst orderNumber = 'SO-' + ymd + '-' + hhmm;\n\nconst sourceLines = Array.isArray(prep.lines) ? prep.lines : [];\nconst orderLines = [];\nconst shortageLines = [];\nlet subtotal = 0;\nlet totalQuantity = 0;\n\nfor (let i = 0; i < sourceLines.length; i += 1) {\n  const line = sourceLines[i];\n  const quantity = Number(line.quantity);\n  const unitPrice = Number(line.unitPrice);\n  const amount = Math.round(quantity * unitPrice);\n  subtotal += amount;\n  totalQuantity += quantity;\n  orderLines.push({\n    lineNumber: i "
+              }
+            ]
+          }
+        ],
+        "inputGuidance": {
+          "useSuggestedInput": false,
+          "reason": "The current suggestedInput is only a workflow-derived fallback, not an exact runtime contract. Interpret routingDecisionContext and create a natural user-facing message that drives every listed decision node toward its expected outcome before generating the test. Treat producerNodes, sourceCodeExcerpt, and variableNames as bounded evidence for model reasoning; do not mechanically execute or parse producer code. For an indirect unresolved primary route, live recording may bind the complete observed path. Do not apply that relaxation to custom tests, direct or proven routes, secondary branch targets, or specialized LOOP, WHILE, HUMAN, and WAIT contracts."
+        },
+        "dataGuidance": {
+          "baselineCompatible": false,
+          "requiredRecordableNodes": [],
+          "skippedRecordableNodes": [],
+          "requiredGeneratedNodeCodes": [],
+          "overrideRequiredNodeCodes": [],
+          "reason": "Provide complete generated data for every required recordable node that can execute in this asserted path."
+        },
+        "validationGuidance": {
+          "runAfterGenerate": true,
+          "pathFailureBlocksOnlyThisScenario": false,
+          "maxRepairAttempts": 2,
+          "repairPrompt": "Review the failed workflow test primary-path. If the semantic expectation is wrong, update the expected outcome or rubric. If the path expectation is wrong, compare the observed path with the sync-plan path and fix the input, test data, or sync-plan path refinement. Do not weaken scenario-backed path assertions just to make the test pass."
+        },
+        "judgeAuthoringContext": {
+          "scenario": {
+            "id": "primary-path",
+            "kind": "primary-path",
+            "intent": "Verify the primary workflow path and final output.",
+            "primaryClass": true
+          },
+          "invocation": {
+            "inputSource": "default",
+            "input": {
+              "message": "Run 受注・購買申請自動生成."
+            }
+          },
+          "path": {
+            "orderedNodes": [
+              {
+                "nodeCode": "EXTRACT_NEEDS",
+                "nodeType": "LLM"
+              },
+              {
+                "nodeCode": "MATCH_PRODUCTS",
+                "nodeType": "CODE"
+              },
+              {
+                "nodeCode": "CHECK_NEEDS",
+                "nodeType": "CONDITION"
+              },
+              {
+                "nodeCode": "CREATE_SALES_ORDER",
+                "nodeType": "CODE"
+              },
+              {
+                "nodeCode": "CHECK_SHORTAGE",
+                "nodeType": "CONDITION"
+              },
+              {
+                "nodeCode": "CREATE_PURCHASE_REQUESTS",
+                "nodeType": "CODE"
+              },
+              {
+                "nodeCode": "REPORT_RESULT",
+                "nodeType": "LLM"
+              }
+            ],
+            "excludedSemanticNodeCodes": [
+              "REPORT_ISSUES",
+              "REPORT_NO_SHORTAGE"
+            ],
+            "terminalNode": {
+              "nodeCode": "REPORT_RESULT",
+              "nodeType": "LLM",
+              "outputExpressions": [
+                {
+                  "included": false,
+                  "length": 116,
+                  "hash": "63fe4cb91d018c9e",
+                  "retrieval": {
+                    "command": "get-workflow-test-judge-context",
+                    "nodeCode": "REPORT_RESULT",
+                    "detail": "full"
+                  }
+                },
+                {
+                  "included": false,
+                  "length": 628,
+                  "hash": "46ed84f8d5b68bcf",
+                  "retrieval": {
+                    "command": "get-workflow-test-judge-context",
+                    "nodeCode": "REPORT_RESULT",
+                    "detail": "full"
+                  }
+                }
+              ]
+            }
+          },
+          "semanticNodes": [
+            {
+              "nodeCode": "EXTRACT_NEEDS",
+              "nodeType": "LLM",
+              "name": "顧客ニーズの抽出",
+              "description": "顧客の依頼文から顧客名・希望納期・商品と数量を抽出する。",
+              "role": "upstream-semantic",
+              "pathOrder": 0,
+              "distanceToTerminal": 6,
+              "terminalContribution": "supporting",
+              "dependencyPath": [
+                "EXTRACT_NEEDS",
+                "MATCH_PRODUCTS",
+                "REPORT_RESULT"
+              ],
+              "prompt": {
+                "included": false,
+                "length": 529,
+                "hash": "1a5b9a53af2fe6eb",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "EXTRACT_NEEDS",
+                  "detail": "full"
+                }
+              },
+              "systemPrompt": {
+                "included": false,
+                "length": 132,
+                "hash": "4a9ce9902e63372b",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "EXTRACT_NEEDS",
+                  "detail": "full"
+                }
+              },
+              "outputSpecification": {
+                "included": false,
+                "length": 583,
+                "hash": "535b4f8007522df2",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "EXTRACT_NEEDS",
+                  "detail": "full"
+                }
+              }
+            },
+            {
+              "nodeCode": "REPORT_RESULT",
+              "nodeType": "LLM",
+              "name": "購買申請を含む結果報告",
+              "description": "販売注文と購買申請の作成結果を日本語の業務レポートで報告する。",
+              "role": "terminal-output-owner",
+              "pathOrder": 6,
+              "distanceToTerminal": 0,
+              "terminalContribution": "direct",
+              "dependencyPath": [
+                "REPORT_RESULT"
+              ],
+              "prompt": {
+                "included": false,
+                "length": 634,
+                "hash": "e1ad4c864136090e",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "REPORT_RESULT",
+                  "detail": "full"
+                }
+              },
+              "systemPrompt": {
+                "included": false,
+                "length": 117,
+                "hash": "1ecd4384780dac93",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "REPORT_RESULT",
+                  "detail": "full"
+                }
+              }
+            }
+          ],
+          "ownership": {
+            "status": "proven-semantic",
+            "terminalNodeCode": "REPORT_RESULT",
+            "terminalNodeType": "LLM",
+            "semanticNodeCodes": [
+              "EXTRACT_NEEDS",
+              "REPORT_RESULT"
+            ],
+            "terminalOwnerCodes": [
+              "REPORT_RESULT"
+            ],
+            "candidateSemanticNodeCodes": [
+              "EXTRACT_NEEDS",
+              "REPORT_RESULT"
+            ],
+            "downstreamTransformationNodeCodes": [],
+            "dependencyPaths": {
+              "EXTRACT_NEEDS": [
+                "EXTRACT_NEEDS",
+                "MATCH_PRODUCTS",
+                "REPORT_RESULT"
+              ],
+              "REPORT_RESULT": [
+                "REPORT_RESULT"
+              ]
+            },
+            "containerMediatedDependencyPaths": {}
+          },
+          "downstreamTransformations": [],
+          "grounding": {
+            "capturePolicy": "model-generated",
+            "availableNodeCodes": [],
+            "requiredRecordableNodeCodes": []
+          },
+          "contractHash": "a0c610054b3c0f99"
+        }
+      }
+    },
+    "costClass": "standard"
+  },
+  "guidance": {
+    "mode": "automatic",
+    "nextStep": "Execute only the single primary-class action in coverageExecution.nextActionIds without asking for confirmation. Before generating this action, run get-workflow-test-sync-plan --recommended-batch-only true --format focused-json and use its routingDecisionContext to synthesize a natural scenario-specific input. The workflow-derived suggestedInput is advisory and must not be used as an exact runtime input. Before generation, author definition.judge whenever the focused action has semantic judge context. Complete the required recording or test-data preparation and validate that affected test with deterministic file data. Immediately rerun get-workflow-test-sync-plan --recommended-batch-only true --format focused-json. If nextActionIds contains another action, execute it next without asking. Do not stop while create or update actions remain, and do not start secondary scenarios until primary coverage is current."
+  }
+}

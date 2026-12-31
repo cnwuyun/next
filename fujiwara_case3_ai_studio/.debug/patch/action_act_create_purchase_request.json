@@ -1,0 +1,1 @@
+{"actionId": "act_create_purchase_request", "displayName": "購買申請を起票", "description": "不足数量に対する購買申請の内容を確認のうえ起票します。高額時は決裁待ちになります。", "onInvokeSteps": [{"id": "step_create_pr", "type": "agentCommand", "params": {"sendPayloadAsContext": true}}]}

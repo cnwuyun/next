@@ -1,0 +1,111 @@
+{
+  "testName": "init-communications",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "app-init-communications",
+    "kind": "app-stage",
+    "intent": "Verify the workflow routes the Agentic App InitCommunications trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+    "appStage": "InitCommunications"
+  },
+  "workflow": {
+    "workflowCode": "FORECAST_INCREASE_PLAN_PR"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T03:23:16.345Z",
+    "userPrompt": "内示増に基づく販売計画の更新と発注申請を支援する Agentic App 用ワークフローのアプリステージ応答を検証する。",
+    "modelNotes": "業務データは CODE ノード内蔵のデモデータ。外部記録対象ノードはないため testData.nodes は空。"
+  },
+  "input": {
+    "message": "",
+    "triggerType": "app",
+    "parameters": {
+      "appHint": "InitCommunications",
+      "OraUserContext": "",
+      "OraAppContext": ""
+    }
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-fetch_context",
+        "name": "FETCH_CONTEXT executes",
+        "nodeCode": "FETCH_CONTEXT"
+      },
+      {
+        "id": "path-must-execute-route_stage",
+        "name": "ROUTE_STAGE executes",
+        "nodeCode": "ROUTE_STAGE"
+      },
+      {
+        "id": "path-must-execute-draft_communications",
+        "name": "DRAFT_COMMUNICATIONS executes",
+        "nodeCode": "DRAFT_COMMUNICATIONS"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-build_startup_view",
+        "name": "BUILD_STARTUP_VIEW does not execute",
+        "nodeCode": "BUILD_STARTUP_VIEW"
+      },
+      {
+        "id": "path-must-not-execute-answer_question",
+        "name": "ANSWER_QUESTION does not execute",
+        "nodeCode": "ANSWER_QUESTION"
+      },
+      {
+        "id": "path-must-not-execute-summarize_situation",
+        "name": "SUMMARIZE_SITUATION does not execute",
+        "nodeCode": "SUMMARIZE_SITUATION"
+      },
+      {
+        "id": "path-must-not-execute-suggest_actions",
+        "name": "SUGGEST_ACTIONS does not execute",
+        "nodeCode": "SUGGEST_ACTIONS"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "顧客または仕入先への内示対応可否連絡メールを oraComms（type=email）で提案し、params に email/cc/subject を含み、本文に対象の顧客・商品・内示数量が含まれること。",
+    "rubric": [
+      {
+        "id": "comms-shape",
+        "name": "oraComms 形式",
+        "criterion": "oraComms 要素が出力され、type が email、params に email/cc/subject が含まれる。"
+      },
+      {
+        "id": "content-grounded",
+        "name": "内容がデータに基づく",
+        "criterion": "本文に対象の顧客名・商品・内示数量または不足数量が反映されている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "app-init-communications",
+      "semanticNodeCodes": [
+        "DRAFT_COMMUNICATIONS"
+      ],
+      "terminalOwnerCodes": [
+        "DRAFT_COMMUNICATIONS"
+      ],
+      "contractHash": "fad1d0774a6a0ee5"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generationPrompt": "アプリステージのルーティングと応答形式のみを検証するため、外部データの記録は不要。",
+    "nodes": {}
+  }
+}

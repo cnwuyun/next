@@ -1,0 +1,3 @@
+{
+  "AccountName": "{{$context.$nodes.BUILD_QUERIES.$output.result.customerName}}"
+}

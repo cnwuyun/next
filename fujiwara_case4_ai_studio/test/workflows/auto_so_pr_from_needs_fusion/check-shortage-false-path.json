@@ -1,0 +1,388 @@
+{
+  "testName": "check-shortage-false-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "CHECK_SHORTAGE-false-path",
+    "kind": "branch-path",
+    "intent": "Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run the true-branch data/LLM path."
+  },
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T22:53:47.509Z",
+    "userPrompt": "顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフロー。",
+    "modelNotes": "CHECK_SHORTAGE の false 分岐（引当可能在庫が十分で不足なし）を、FETCH_STOCK の応答の引当可能数を500に差し替えて検証する。"
+  },
+  "input": {
+    "message": "Sykes Gym 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。"
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_needs",
+        "name": "EXTRACT_NEEDS executes",
+        "nodeCode": "EXTRACT_NEEDS"
+      },
+      {
+        "id": "path-must-execute-build_queries",
+        "name": "BUILD_QUERIES executes",
+        "nodeCode": "BUILD_QUERIES"
+      },
+      {
+        "id": "path-must-execute-fetch_customer",
+        "name": "FETCH_CUSTOMER executes",
+        "nodeCode": "FETCH_CUSTOMER"
+      },
+      {
+        "id": "path-must-execute-fetch_items",
+        "name": "FETCH_ITEMS executes",
+        "nodeCode": "FETCH_ITEMS"
+      },
+      {
+        "id": "path-must-execute-fetch_stock",
+        "name": "FETCH_STOCK executes",
+        "nodeCode": "FETCH_STOCK"
+      },
+      {
+        "id": "path-must-execute-fetch_asl",
+        "name": "FETCH_ASL executes",
+        "nodeCode": "FETCH_ASL"
+      },
+      {
+        "id": "path-must-execute-resolve",
+        "name": "RESOLVE executes",
+        "nodeCode": "RESOLVE"
+      },
+      {
+        "id": "path-must-execute-check_ready",
+        "name": "CHECK_READY executes",
+        "nodeCode": "CHECK_READY"
+      },
+      {
+        "id": "path-must-execute-create_sales_order",
+        "name": "CREATE_SALES_ORDER executes",
+        "nodeCode": "CREATE_SALES_ORDER"
+      },
+      {
+        "id": "path-must-execute-check_shortage",
+        "name": "CHECK_SHORTAGE executes",
+        "nodeCode": "CHECK_SHORTAGE"
+      },
+      {
+        "id": "path-must-execute-report_no_shortage",
+        "name": "REPORT_NO_SHORTAGE executes",
+        "nodeCode": "REPORT_NO_SHORTAGE"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-report_issues",
+        "name": "REPORT_ISSUES does not execute",
+        "nodeCode": "REPORT_ISSUES"
+      },
+      {
+        "id": "path-must-not-execute-create_purchase_request",
+        "name": "CREATE_PURCHASE_REQUEST does not execute",
+        "nodeCode": "CREATE_PURCHASE_REQUEST"
+      },
+      {
+        "id": "path-must-not-execute-report_result",
+        "name": "REPORT_RESULT does not execute",
+        "nodeCode": "REPORT_RESULT"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "在庫が足りているため販売注文のみを登録し、購買申請は作成していない旨が日本語の業務レポートとして示される。",
+    "rubric": [
+      {
+        "id": "test-evidence-grounding",
+        "name": "Response stays grounded in test evidence",
+        "criterion": "The output is grounded in the supplied invocation and replayed test data."
+      },
+      {
+        "id": "sales-order-registration",
+        "name": "販売注文の登録結果が示されている",
+        "criterion": "見出しが「販売注文 作成結果」で、Fusionの受注番号（98566などの登録応答値）、顧客名（Sykes Gym）、事業単位（Supremo US Business Unit）、通貨（USD）、希望納期（2027-01-31）、明細件数1件、合計数量10、登録ステータスが示されている。"
+      },
+      {
+        "id": "sales-order-lines",
+        "name": "販売注文明細と在庫照合結果が表で示されている",
+        "criterion": "FIT2000（数量10、品名 FIT 2000 Treadmill、引当可能在庫500、不足0）が表形式で示されている。"
+      },
+      {
+        "id": "no-purchase-requisition",
+        "name": "購買申請を作成していないことが説明されている",
+        "criterion": "在庫は全明細で足りているため購買申請は作成していないことが1〜2行で説明されている。"
+      },
+      {
+        "id": "no-fabricated-values-and-next-actions",
+        "name": "未取得値の扱いと次のアクションが示されている",
+        "criterion": "登録応答から取得できない値は未取得と扱われ、データに無い値を創作しておらず、最後に次のアクションが1〜2行で示されている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "CHECK_SHORTAGE-false-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_NO_SHORTAGE"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_NO_SHORTAGE"
+      ],
+      "contractHash": "31b272d116f681c2"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generatedAt": "2026-12-30T22:53:47.635Z",
+    "generationPrompt": "在庫が足りている場合に販売注文のみ登録し購買申請を作成しない経路を検証する。",
+    "nodes": {
+      "FETCH_CUSTOMER": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_CX_SALESFORCE_ACCOUNTSDSHRZ",
+          "functionName": "getAccountsByAccountName"
+        },
+        "input": {
+          "AccountName": "Sykes Gym"
+        },
+        "response": {
+          "count": 1,
+          "hasMore": false,
+          "limit": 1,
+          "offset": 0,
+          "links": [],
+          "items": [
+            {
+              "PartyId": 100000471905962,
+              "PartyNumber": "22108",
+              "OrganizationName": "Sykes Gym",
+              "SalesProfileNumber": "282468",
+              "SalesProfileStatus": "ACTIVE"
+            }
+          ]
+        }
+      },
+      "FETCH_ITEMS": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_PRODUCTMAN_BOMCOMPONENTITEMDETAILS",
+          "functionName": "GetItemsByQuery"
+        },
+        "input": {
+          "pLimit": "12",
+          "pOffset": "0",
+          "q": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 2,
+          "hasMore": false,
+          "limit": 12,
+          "offset": 0,
+          "totalResults": 2,
+          "links": [],
+          "items": [
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "510",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            },
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "000",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            }
+          ]
+        }
+      },
+      "FETCH_STOCK": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-generated",
+          "responseTruncated": false
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_INVENTORYM_ITEMQUANTITYSUMMARIES",
+          "functionName": "getall_itemQuantitySummaries"
+        },
+        "input": {
+          "QueryParam": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 1,
+          "hasMore": false,
+          "limit": 25,
+          "offset": 0,
+          "links": [],
+          "items": [
+            {
+              "AvailableToTransact": "500,,500",
+              "InventoryItemId": "300000180065744",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "ItemNumber": "FIT2000",
+              "OrganizationCode": "510",
+              "OrganizationId": "300000178584248"
+            }
+          ]
+        }
+      },
+      "FETCH_ASL": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS",
+          "functionName": "getall_procurementApprovedSupplierListEntries"
+        },
+        "input": {
+          "q": "Item LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 0,
+          "hasMore": false,
+          "items": [],
+          "limit": 500,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/procurementApprovedSupplierListEntries",
+              "kind": "collection",
+              "name": "procurementApprovedSupplierListEntries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      },
+      "CREATE_SALES_ORDER": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_ORDERMANAG_CREATEORDERHEAD",
+          "functionName": "Create_NewSalesOrder_DSPREP"
+        },
+        "input": {
+          "pAppliedCurrencyCode": "USD",
+          "pBillToAccountId": "300000180483114",
+          "pBillToAccountSiteUseId": "300000180483118",
+          "pBillToPartyId": "100000471905962",
+          "pBusinessUnitId": "300000180010546",
+          "pBuyingPartyId": "100000471905962",
+          "pLines": [
+            {
+              "LineKey": "-1",
+              "OrderedQuantity": 100,
+              "OrderedUOMCode": "Ea",
+              "ProductId": "300000180065744"
+            }
+          ],
+          "pRequestedDate": "2027-01-31T00:00:00Z",
+          "pShipToContactId": "100000471906855",
+          "pShipToPartyId": "100000471905962",
+          "pShipToPartySiteId": "300000180483116",
+          "pTxnCurrencyCode": "USD",
+          "payload_body": null
+        },
+        "response": {
+          "HeaderId": "300000343980360",
+          "OrderNumber": "98566",
+          "PricingDate": null,
+          "billToCustomer": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "CustomerAccountId": "300000180483114",
+                "PartyId": "100000471905962",
+                "SiteUseId": "300000180483118"
+              }
+            ]
+          },
+          "shipToCustomer": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "PartyId": "100000471905962",
+                "SiteId": "300000180483116",
+                "ContactId": "100000471906855"
+              }
+            ]
+          },
+          "lines": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "FulfillLineId": "300000343980364",
+                "FulfillLineNumber": "1",
+                "LineId": "300000343980363",
+                "ProductId": "300000180065744",
+                "OrderedQuantity": "100",
+                "OrderedUOMCode": "Ea",
+                "TransactionLineTypeCode": "ORA_BUY",
+                "StatusCode": "NOT_STARTED",
+                "SourceTransactionLineNumber": "1",
+                "SourceTransactionScheduleId": "1",
+                "SourceTransactionSystem": "OPS",
+                "SourceTransactionNumber": "98566"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

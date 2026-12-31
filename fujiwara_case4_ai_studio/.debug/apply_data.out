@@ -1,0 +1,8 @@
+﻿Workflow test data applied.
+Workflow: AUTO_SO_PR_FROM_NEEDS_FUSION
+Test: primary-path
+Test file: test/workflows/auto_so_pr_from_needs_fusion/primary-path.json
+Data status: ready
+Data capture policy: record-now
+Cleaned scratch files:
+- .debug/atlas/workflows/auto_so_pr_from_needs_fusion/primary-path/test-data/3ed86153-10b1-46f3-8bde-3f1e04581a3a

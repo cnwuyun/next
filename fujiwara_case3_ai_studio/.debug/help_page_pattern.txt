@@ -1,0 +1,343 @@
+Args schema (--args JSON):
+  {
+    "type": "object",
+    "properties": {
+      "pagePattern": {
+        "type": "string",
+        "enum": [
+          "swimlanesPattern"
+        ],
+        "description": "Optional safety check: must be swimlanesPattern."
+      },
+      "allowUnknownAgentKeys": {
+        "type": "boolean",
+        "description": "If true, allows placing agent keys that do not exist in appConfig.agents (will still return warnings)."
+      },
+      "ops": {
+        "type": "array",
+        "description": "Ordered list of swimlanes pageConfig modifications to apply.",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "set-layout",
+                    "setLayout"
+                  ]
+                },
+                "layout": {
+                  "type": "string",
+                  "enum": [
+                    "1",
+                    "2",
+                    "2-left",
+                    "2-right"
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "layout"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "upsert-container",
+                    "upsertContainer"
+                  ]
+                },
+                "container": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "User-facing Display Name of Advisor for the panel. Use a reasonable content-specific advisor name, e.g. \"Workforce Advisor\" for workforce-related content."
+                    },
+                    "panelId": {
+                      "type": "string"
+                    },
+                    "initDisplayPromptOverride": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "initDisplayWidgetListOverride": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "agents": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "agents"
+                  ],
+                  "additionalProperties": false
+                },
+                "place": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "lane": {
+                          "type": "string",
+                          "enum": [
+                            "firstLane",
+                            "secondLane"
+                          ]
+                        },
+                        "index": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "lane"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "container"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "remove-container",
+                    "removeContainer"
+                  ]
+                },
+                "containerId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "op",
+                "containerId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "place-container",
+                    "placeContainer",
+                    "moveContainer"
+                  ]
+                },
+                "containerId": {
+                  "type": "string"
+                },
+                "lane": {
+                  "type": "string",
+                  "enum": [
+                    "firstLane",
+                    "secondLane"
+                  ]
+                },
+                "index": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "containerId",
+                "lane"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "set-lane-order",
+                    "setLaneOrder"
+                  ]
+                },
+                "lane": {
+                  "type": "string",
+                  "enum": [
+                    "firstLane",
+                    "secondLane"
+                  ]
+                },
+                "containerIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "op",
+                "lane",
+                "containerIds"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "set-container-agents",
+                    "setContainerAgents"
+                  ]
+                },
+                "containerId": {
+                  "type": "string"
+                },
+                "agentKeys": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "op",
+                "containerId",
+                "agentKeys"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "set-container-title",
+                    "setContainerTitle"
+                  ]
+                },
+                "containerId": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "User-facing Display Name of Advisor for the panel. Use a reasonable content-specific advisor name, e.g. \"Workforce Advisor\" for workforce-related content."
+                }
+              },
+              "required": [
+                "op",
+                "containerId",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "set-container-init-display",
+                    "setContainerInitDisplay"
+                  ]
+                },
+                "containerId": {
+                  "type": "string"
+                },
+                "initDisplayPromptOverride": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "initDisplayWidgetListOverride": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "containerId"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "required": [
+      "ops"
+    ],
+    "additionalProperties": false
+  }
+
+Examples:
+  aistudio do-modify-page-pattern --file src/apps/example_app.app --args @ops.json --dry-run

@@ -1,0 +1,1 @@
+{"dataDisplay": {"layouts": ["ORA_LAYOUT_MULTIRECORD"], "enableActions": true, "customNotes": "パネルごとの一覧を multiRecordWidget で表示し、必要に応じて oraInsight を出す。"}}

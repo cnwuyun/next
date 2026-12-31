@@ -1,0 +1,1 @@
+{"": "http://json-schema.org/draft-04/schema#", "type": "object", "properties": {"result": {"type": "object"}, "timeout": {"type": "boolean"}, "error": {"type": "string"}}, "additionalProperties": false, "required": ["result", "timeout", "error"]}

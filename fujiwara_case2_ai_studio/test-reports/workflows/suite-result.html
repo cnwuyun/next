@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Workflow Test Suite Result</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+      color: #263238;
+      background: #fff;
+    }
+    h1 {
+      color: #1f3545;
+      border-bottom: 2px solid #2f78b7;
+      padding-bottom: 10px;
+      margin-top: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    h2 {
+      color: #34495e;
+      margin-top: 28px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .metric, .section {
+      background: #f8f9fa;
+      border: 1px solid #e0e5ea;
+      border-radius: 5px;
+      padding: 14px 16px;
+    }
+    .suite-summary { color: #263238; }
+    .suite-summary h3 {
+      margin: 18px 0 7px;
+      color: #1f3545;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .suite-summary h3:first-child { margin-top: 0; }
+    .suite-summary p { margin: 7px 0; }
+    .suite-summary ul, .suite-summary ol { margin: 7px 0 12px; padding-left: 24px; }
+    .suite-summary li { margin: 4px 0; }
+    .suite-summary code {
+      border-radius: 3px;
+      padding: 1px 4px;
+      background: #eef1f4;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    .summary-card {
+      background: #f8f9fa;
+      border: 1px solid #e0e5ea;
+      border-radius: 5px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .summary-card h2 { color: #1f3545; font-size: 15px; margin: 0 0 10px; }
+    .summary-card__items { display: grid; gap: 8px; }
+    .summary-card__item { min-width: 0; }
+    .summary-card__item .label { margin-bottom: 1px; }
+    .summary-card__item .value { display: block; }
+    .report-overview {
+      margin: 18px 0 24px;
+      border: 1px solid #d7dee5;
+      border-radius: 5px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .report-overview__status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      background: #f8f9fa;
+      border-bottom: 1px solid #d7dee5;
+    }
+    .report-overview--passed .report-overview__status {
+      background: #f4faf7;
+      box-shadow: inset 4px 0 0 #2d7a52;
+    }
+    .report-overview--failed .report-overview__status {
+      background: #fff6f5;
+      box-shadow: inset 4px 0 0 #b63b31;
+    }
+    .report-overview--neutral .report-overview__status {
+      background: #fff9ef;
+      box-shadow: inset 4px 0 0 #b26a00;
+    }
+    .report-overview__status-copy {
+      color: #34495e;
+      font-weight: 600;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .report-overview__groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .report-overview__group {
+      min-width: 0;
+      padding: 16px;
+    }
+    .report-overview__group + .report-overview__group {
+      border-left: 1px solid #e0e5ea;
+    }
+    .report-overview__group h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #d7dee5;
+      color: #1f3545;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .report-overview__facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+    }
+    .report-overview__fact { min-width: 0; }
+    .report-overview__fact--wide { grid-column: 1 / -1; }
+    .report-overview__fact .label {
+      margin-bottom: 3px;
+      color: #607080;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .report-overview__fact .value {
+      display: block;
+      color: #1f3545;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .report-identity { color: #607080; margin: -8px 0 18px; overflow-wrap: anywhere; }
+    .report-freshness {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: -6px 0 18px;
+      padding: 8px 10px;
+      border-top: 1px solid #d7dee5;
+      border-bottom: 1px solid #d7dee5;
+      color: #34495e;
+      font-size: 13px;
+    }
+    .report-freshness__facts { display: flex; flex-wrap: wrap; gap: 6px 18px; min-width: 0; }
+    .report-freshness__facts span { overflow-wrap: anywhere; }
+    .report-freshness__reload {
+      flex: 0 0 auto;
+      border: 1px solid #2f78b7;
+      border-radius: 4px;
+      padding: 5px 9px;
+      color: #1f5f96;
+      background: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .report-freshness__reload:hover { background: #eef6fc; }
+    @media (max-width: 700px) {
+      .report-freshness { align-items: flex-start; flex-direction: column; }
+    }
+    .report-section { scroll-margin-top: 16px; }
+    .verification-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .verification-item {
+      display: block;
+      min-width: 0;
+      padding: 10px 12px;
+      color: inherit;
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid #d7dee5;
+      border-left: 4px solid #607080;
+      border-radius: 5px;
+    }
+    .verification-item:hover,
+    .verification-item:focus-visible {
+      background: #f3f8fc;
+      border-color: #8fb8d8;
+      outline: 2px solid transparent;
+    }
+    .verification-item--passed { border-left-color: #2d7a52; }
+    .verification-item--failed { border-left-color: #b63b31; }
+    .verification-item--neutral { border-left-color: #b26a00; }
+    .verification-item .value {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .conversation-journey { display: grid; gap: 8px; }
+    .conversation-journey__step { display: grid; grid-template-columns: minmax(150px, .7fr) minmax(220px, 1.6fr) minmax(130px, .7fr); gap: 12px; align-items: start; border-bottom: 1px solid #e0e5ea; padding: 8px 0; }
+    .conversation-journey__cell {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .conversation-journey__cell code {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .conversation-journey__step:last-child { border-bottom: 0; }
+    .report-disclosure > summary { padding: 4px 0; }
+    .report-disclosure[open] > summary { margin-bottom: 10px; }
+    .label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #607080;
+      margin-bottom: 4px;
+    }
+    .value {
+      font-weight: 600;
+      color: #1f3545;
+      word-break: break-word;
+    }
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+    .pill.passed { background: #e7f5ee; color: #176b43; }
+    .pill.failed { background: #fdeceb; color: #a1271d; }
+    .pill.neutral { background: #eef3f7; color: #435466; }
+    .tag-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin: 2px 4px 2px 0;
+      font-size: 12px;
+      font-weight: 600;
+      background: #eef3f7;
+      color: #435466;
+      overflow-wrap: anywhere;
+    }
+    .case-list, .action-list {
+      display: grid;
+      gap: 12px;
+    }
+    .case-card, .action-item {
+      border: 1px solid #d7dee5;
+      border-radius: 6px;
+      background: #fff;
+      padding: 14px;
+    }
+    .case-card__header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .case-card__title {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+    .case-card__name {
+      font-weight: 700;
+      color: #1f3545;
+      overflow-wrap: anywhere;
+    }
+    .case-card__meta, .case-card__detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px 12px;
+      margin-top: 10px;
+    }
+    .case-fact {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .node-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .node-pill-list code {
+      display: inline-block;
+      border-radius: 4px;
+      padding: 2px 6px;
+      background: #f1f2f6;
+      overflow-wrap: anywhere;
+    }
+    .scroll-table {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .scroll-table table {
+      min-width: 1500px;
+      table-layout: fixed;
+    }
+    .scroll-table table.report-compact-table {
+      min-width: 900px;
+      table-layout: auto;
+    }
+    .scroll-table table.report-wide-table {
+      min-width: 1200px;
+      table-layout: auto;
+    }
+    .scroll-table th {
+      overflow-wrap: normal;
+      white-space: nowrap;
+      word-break: normal;
+    }
+    .scroll-table table.verification-detail-table {
+      min-width: 1020px;
+    }
+    .verification-detail-table th:last-child,
+    .verification-detail-table td:last-child {
+      min-width: 220px;
+    }
+    .scroll-table table.path-assertions-table {
+      min-width: 1100px;
+      table-layout: auto;
+    }
+    .path-assertions-table th:nth-last-child(2),
+    .path-assertions-table td:nth-last-child(2) {
+      min-width: 240px;
+    }
+    .path-assertions-table th:last-child,
+    .path-assertions-table td:last-child {
+      min-width: 220px;
+    }
+    .path-assertions-table code {
+      overflow-wrap: anywhere;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .scroll-table table.node-assertions-table {
+      width: 1530px;
+      min-width: 1530px;
+      max-width: none;
+      table-layout: fixed;
+    }
+    .node-assertions-table:not(.node-assertions-table--conversation) th:nth-child(1),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(1) { width: 110px; }
+    .node-assertions-table:not(.node-assertions-table--conversation) th:nth-child(2),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(2) { width: 240px; }
+    .node-assertions-table:not(.node-assertions-table--conversation) th:nth-child(3),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(3) { width: 240px; }
+    .node-assertions-table:not(.node-assertions-table--conversation) th:nth-child(4),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(4) { width: 110px; }
+    .node-assertions-table:not(.node-assertions-table--conversation) th:nth-child(5),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(5) { width: 300px; }
+    .node-assertions-table:not(.node-assertions-table--conversation) th:nth-child(6),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(6) { width: 130px; }
+    .node-assertions-table:not(.node-assertions-table--conversation) th:nth-child(7),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(7) { width: 180px; }
+    .node-assertions-table:not(.node-assertions-table--conversation) th:nth-child(8),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(8) { width: 220px; }
+    .scroll-table table.node-assertions-table--conversation {
+      width: 1710px;
+      min-width: 1710px;
+    }
+    .node-assertions-table--conversation th:nth-child(1),
+    .node-assertions-table--conversation td:nth-child(1) { width: 180px; }
+    .node-assertions-table--conversation th:nth-child(2),
+    .node-assertions-table--conversation td:nth-child(2) { width: 110px; }
+    .node-assertions-table--conversation th:nth-child(3),
+    .node-assertions-table--conversation td:nth-child(3) { width: 240px; }
+    .node-assertions-table--conversation th:nth-child(4),
+    .node-assertions-table--conversation td:nth-child(4) { width: 240px; }
+    .node-assertions-table--conversation th:nth-child(5),
+    .node-assertions-table--conversation td:nth-child(5) { width: 110px; }
+    .node-assertions-table--conversation th:nth-child(6),
+    .node-assertions-table--conversation td:nth-child(6) { width: 300px; }
+    .node-assertions-table--conversation th:nth-child(7),
+    .node-assertions-table--conversation td:nth-child(7) { width: 130px; }
+    .node-assertions-table--conversation th:nth-child(8),
+    .node-assertions-table--conversation td:nth-child(8) { width: 180px; }
+    .node-assertions-table--conversation th:nth-child(9),
+    .node-assertions-table--conversation td:nth-child(9) { width: 220px; }
+    .node-assertions-table td {
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    .node-assertions-table code {
+      overflow-wrap: anywhere;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(1),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(4),
+    .node-assertions-table:not(.node-assertions-table--conversation) td:nth-child(6),
+    .node-assertions-table--conversation td:nth-child(2),
+    .node-assertions-table--conversation td:nth-child(5),
+    .node-assertions-table--conversation td:nth-child(7) {
+      white-space: nowrap;
+    }
+    .scroll-table table.runtime-metrics-table {
+      min-width: 900px;
+      table-layout: fixed;
+    }
+    .scroll-table table.runtime-metrics-table--token {
+      min-width: 1680px;
+    }
+    .scroll-table table.runtime-metrics-table--duration {
+      min-width: 1040px;
+    }
+    .scroll-table table.runtime-metrics-table--ai-units {
+      min-width: 1280px;
+    }
+    .scroll-table table.ai-unit-analysis-findings-table {
+      width: 1480px;
+      min-width: 1480px;
+    }
+    .scroll-table table.ai-unit-analysis-recommendations-table {
+      width: 2040px;
+      min-width: 2040px;
+    }
+    .runtime-metrics-table th,
+    .runtime-metrics-table td {
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    .runtime-metrics-table code {
+      white-space: nowrap;
+    }
+    .runtime-metrics-table__step code,
+    .runtime-metrics-table__node code {
+      overflow-wrap: anywhere;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .runtime-metrics-table__wrap,
+    .runtime-metrics-table__wrap code {
+      overflow-wrap: anywhere;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .runtime-details {
+      margin: 0;
+    }
+    .runtime-details pre {
+      max-height: 360px;
+      margin: 8px 0 0;
+    }
+    .judge-criteria-table {
+      min-width: 840px;
+      table-layout: fixed;
+    }
+    .judge-criteria-table th,
+    .judge-criteria-table td {
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    .judge-criteria-table__text {
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    .scroll-table table.model-overrides-table {
+      width: 1780px;
+      min-width: 1780px;
+      max-width: none;
+      table-layout: fixed;
+    }
+    .model-overrides-table th,
+    .model-overrides-table td {
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    .model-overrides-table__wrap,
+    .model-overrides-table__wrap code {
+      overflow-wrap: anywhere;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .model-overrides-table__nowrap {
+      white-space: nowrap;
+    }
+    .monospace-wrap {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .scroll-table table.suite-diagnostic-table {
+      width: 6200px;
+      min-width: 6200px;
+      max-width: none;
+      table-layout: fixed;
+    }
+    .scroll-table table.app-diagnostic-table {
+      width: 3530px;
+      min-width: 3530px;
+      max-width: none;
+      table-layout: fixed;
+    }
+    .scroll-table table.widget-diagnostic-table {
+      width: 1940px;
+      min-width: 1940px;
+      max-width: none;
+      table-layout: fixed;
+    }
+    .scroll-table table.consolidated-case-table {
+      width: 1950px;
+      min-width: 1950px;
+      max-width: none;
+      table-layout: fixed;
+    }
+    .suite-diagnostic-table th,
+    .app-diagnostic-table th,
+    .widget-diagnostic-table th,
+    .consolidated-case-table th {
+      white-space: nowrap;
+    }
+    .suite-diagnostic-table td,
+    .app-diagnostic-table td,
+    .widget-diagnostic-table td,
+    .consolidated-case-table td {
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .suite-diagnostic-table__wrap,
+    .suite-diagnostic-table__wrap code,
+    .app-diagnostic-table__wrap,
+    .app-diagnostic-table__wrap code,
+    .widget-diagnostic-table__wrap,
+    .widget-diagnostic-table__wrap code,
+    .consolidated-case-table__wrap,
+    .consolidated-case-table__wrap code {
+      overflow-wrap: anywhere;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .diagnostic-path-line {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .diagnostic-path-spacer {
+      height: 10px;
+    }
+    .action-item.failed {
+      border-left: 4px solid #a1271d;
+    }
+    .action-item.needs-judge {
+      border-left: 4px solid #b26a00;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #d7dee5;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    th {
+      background: #eaf4fb;
+      color: #1f3545;
+    }
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+    }
+    .report-file-path {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #f1f2f6;
+      border-left: 4px solid #2f78b7;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    pre.full-output {
+      max-height: 720px;
+      overflow-y: auto;
+    }
+    iframe.rendered-output {
+      width: 100%;
+      min-height: 260px;
+      border: 1px solid #d7dee5;
+      border-radius: 5px;
+      background: #fff;
+    }
+    details {
+      margin-top: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #1f3545;
+    }
+    .warning {
+      border-left: 4px solid #b26a00;
+      background: #fff8ec;
+    }
+    a { color: #236da8; }
+    ul { padding-left: 22px; }
+    @media (max-width: 720px) {
+      body { padding: 14px; }
+      .summary { grid-template-columns: 1fr; }
+      .conversation-journey__step { grid-template-columns: 1fr; gap: 4px; }
+      .metric, .section, .summary-card { padding: 12px; }
+      .report-overview__groups { grid-template-columns: 1fr; }
+      .report-overview__group + .report-overview__group {
+        border-left: 0;
+        border-top: 1px solid #e0e5ea;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Workflow Test Suite Result</h1>
+  <div class="report-freshness" role="group" aria-label="Report freshness"><div class="report-freshness__facts"><span><strong>Evidence:</strong> File replay</span><span><strong>Run:</strong> Dec 30, 2026, 3:19:20 AM UTC to Dec 30, 2026, 3:24:15 AM UTC</span><span><strong>Report refreshed:</strong> Dec 30, 2026, 3:24:15 AM UTC</span><span><strong>Report set:</strong> Canonical workflow suite</span></div><button type="button" class="report-freshness__reload" onclick="window.location.reload()">Reload latest report</button></div>
+  <section class="report-overview report-overview--passed"><div class="report-overview__status"><span class="pill passed">passed</span><span class="report-overview__status-copy">All 3 workflow tests passed.</span></div><div class="report-overview__groups"><section class="report-overview__group"><h2>Results</h2><div class="report-overview__facts"><div class="report-overview__fact"><span class="label">Passed</span><span class="value">3 / 3</span></div><div class="report-overview__fact report-overview__fact--wide"><span class="label">Judging</span><span class="value">3 judged locally, 0 pending</span></div></div></section><section class="report-overview__group"><h2>Run Configuration</h2><div class="report-overview__facts"><div class="report-overview__fact report-overview__fact--wide"><span class="label">Workflow</span><span class="value">AUTO_SO_PR_FROM_NEEDS</span></div><div class="report-overview__fact"><span class="label">Workflow Target</span><span class="value">DRAFT v94533519</span></div><div class="report-overview__fact"><span class="label">Data Source</span><span class="value">file</span></div><div class="report-overview__fact"><span class="label">Evaluation Mode</span><span class="value">hybrid</span></div><div class="report-overview__fact"><span class="label">Judge Provider</span><span class="value">Local</span></div></div></section><section class="report-overview__group"><h2>Runtime Metrics</h2><div class="report-overview__facts"><div class="report-overview__fact"><span class="label">Test Run Time</span><span class="value">29939 ms</span></div><div class="report-overview__fact"><span class="label">Workflow Execution Time</span><span class="value">21660 ms</span></div><div class="report-overview__fact report-overview__fact--wide"><span class="label">Token Usage</span><span class="value">observed for 3/3 cases; 7206 total (4895 input, 2311 output)</span></div><div class="report-overview__fact report-overview__fact--wide"><span class="label">AI Units</span><span class="value">15 total (3/3 cases computed)</span></div></div></section></div></section>
+  <div class="section">
+    <h2>Summary</h2>
+    <div class="suite-summary"><p>Workflow test suite passed: 3/3 passed, 0 failed, 0 needs judge.</p><h3>Reports:</h3><ul><li>Workflow suite report: [suite-result.html](C:\EEE\code\08_work\Fusion-Setup-Configuration-Registry\project\fujiwara_case2_ai_studio\test-reports\workflows\suite-result.html)</li></ul><h3>Metrics:</h3><ul><li>AI units: 15 total (3 token units, 3/3 cases computed).</li><li>Latency: total workflow time 21.7s across 3/3 model-backed cases.</li></ul><h3>Optimization:</h3><ul><li>Model optimization is available for this workflow. 3 passing tests exercise model-backed nodes.</li><li>Next action: Run node-level model optimization sweep.</li><li>Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.</li><li>Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.</li><li>The sweep reports recommendations only. Applying model changes requires a separate approval.</li><li>Workflow-wide model comparison is also available.</li><li>Suggested prompt: Run a workflow-level model optimization sweep.</li></ul><h3>Tests:</h3><ol><li>primary-path | passed | Verify the primary workflow path and final output.</li><li>check-needs-false-path | passed | Exercise the false branch of CHECK_NEEDS and verify the workflow does not run th...</li><li>check-shortage-false-path | passed | Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run...</li></ol></div>
+    <ul>
+      <li><a href="suite-result.json">JSON suite report</a></li>
+      <li><a href="suite-result.md">Markdown suite report</a></li>
+    </ul>
+  </div>
+  
+  
+  
+  <div class="section">
+    <h2>Cases</h2>
+    <div class="case-list"><article class="case-card">
+    <div class="case-card__header">
+      <div class="case-card__title">
+        <span class="pill passed">passed</span>
+        <span class="case-card__name">primary-path</span>
+        
+      </div>
+      <a href="auto_so_pr_from_needs/primary-path/result.html">Test report</a>
+    </div>
+    <div class="case-card__meta">
+      <div class="case-fact"><span class="label">Workflow</span><span class="value">AUTO_SO_PR_FROM_NEEDS</span></div>
+      
+      <div class="case-fact"><span class="label">Data source</span><span class="value">file</span></div>
+      <div class="case-fact"><span class="label">Evaluation</span><span class="value">hybrid</span></div>
+      
+      <div class="case-fact"><span class="label">Deterministic</span><span class="value">passed: 11/11 checks</span></div>
+      <div class="case-fact"><span class="label">Judge</span><span class="value">passed: score 5/5</span></div>
+      
+      <div class="case-fact"><span class="label">Test run time</span><span class="value">10892 ms</span></div>
+      <div class="case-fact"><span class="label">Workflow time</span><span class="value">7242 ms</span></div>
+      <div class="case-fact"><span class="label">Tokens</span><span class="value">3207 total (2318 input, 889 output)</span></div>
+      <div class="case-fact"><span class="label">AI Units</span><span class="value">5</span></div>
+      <div class="case-fact"><span class="label">Model</span><span class="value">oci-agent/openai.gpt-5.6-luna</span></div>
+    </div>
+    <details>
+      <summary>Details</summary>
+      <div class="case-card__detail-grid">
+        <div class="case-fact"><span class="label">Purpose</span>顧客ニーズから販売注文ドラフトと、在庫不足分の購買申請ドラフト（仕入先ごと）が生成されることを検証する。</div>
+        <div class="case-fact"><span class="label">Test Intent</span>Verify the primary workflow path and final output.</div>
+        
+        
+        <div class="case-fact"><span class="label">Capture policy</span>model-generated</div>
+        <div class="case-fact"><span class="label">Capture modes</span></div>
+        <div class="case-fact"><span class="label">Warnings</span>none</div>
+        <div class="case-fact"><span class="label">Failure</span>none</div>
+      </div>
+      <h3>Invocation</h3>
+      <p><strong>Trigger:</strong> chat</p>
+
+<p><strong>Message:</strong> <code>関西モビリティシステムズ向けに、CMOSイメージセンサー 8MP を 2500個、高周波コネクタを 12000個、希望納期 2027-02-15 で販売注文を起票してください。在庫が足りない分は購買申請もお願いします。</code></p>
+
+<p><strong>Parameters:</strong> none</p>
+      <h3>Path Assertions</h3>
+      <div class="case-card__detail-grid">
+<div class="case-fact"><span class="label">Must execute</span><span class="node-pill-list"><code>EXTRACT_NEEDS</code><code>MATCH_PRODUCTS</code><code>CHECK_NEEDS</code><code>CREATE_SALES_ORDER</code><code>CHECK_SHORTAGE</code><code>CREATE_PURCHASE_REQUESTS</code><code>REPORT_RESULT</code></span></div>
+<div class="case-fact"><span class="label">Must not execute</span><span class="node-pill-list"><code>REPORT_ISSUES</code><code>REPORT_NO_SHORTAGE</code></span></div>
+</div>
+      <h3>Final Output Preview</h3><pre># 販売注文・購買申請 作成結果
+
+## 販売注文
+
+| 項目 | 内容 |
+|---|---|
+| 注文番号 | SO-20261230-0323 |
+| 顧客名 | 関西モビリティシステムズ |
+| 顧客コード | C-002 |
+| 新規顧客 | いいえ |
+| 注文日 | 2026-12-30 |
+| 希望納期 | 2027-02-15 |
+| 通貨 | JPY |
+| 明細件数 | 2件 |
+| 小計 | 17,040,000円 |
+| 消費税 | 1,704,000円 |
+| 合計金額 | 18,744,000円 |
+| ステータス | 下書き |
+
+### 販売注文明細
+
+| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |
+|---:|---|---|---:|---|---:|---:|---:|---:|
+| 1 | P-003 | CMOSイメージセンサー 8MP | 2,500 | 個 | 4,800円 | 12,000,000円 | 700 | 1,800 |
+| 2 | P-007 | 高周波コネクタ | 12,000 | 個 | 420円 | 5,040,000円 | 7,800 | 4,200 |
+
+在庫不足数は、「今回注文数量 − 引当可能在庫 − 発注残」で算出しています。  
+発注残はいず...</pre>
+    </details>
+  </article><article class="case-card">
+    <div class="case-card__header">
+      <div class="case-card__title">
+        <span class="pill passed">passed</span>
+        <span class="case-card__name">check-needs-false-path</span>
+        
+      </div>
+      <a href="auto_so_pr_from_needs/check-needs-false-path/result.html">Test report</a>
+    </div>
+    <div class="case-card__meta">
+      <div class="case-fact"><span class="label">Workflow</span><span class="value">AUTO_SO_PR_FROM_NEEDS</span></div>
+      
+      <div class="case-fact"><span class="label">Data source</span><span class="value">file</span></div>
+      <div class="case-fact"><span class="label">Evaluation</span><span class="value">hybrid</span></div>
+      
+      <div class="case-fact"><span class="label">Deterministic</span><span class="value">passed: 11/11 checks</span></div>
+      <div class="case-fact"><span class="label">Judge</span><span class="value">passed: score 5/5</span></div>
+      
+      <div class="case-fact"><span class="label">Test run time</span><span class="value">11719 ms</span></div>
+      <div class="case-fact"><span class="label">Workflow time</span><span class="value">8931 ms</span></div>
+      <div class="case-fact"><span class="label">Tokens</span><span class="value">1910 total (1094 input, 816 output)</span></div>
+      <div class="case-fact"><span class="label">AI Units</span><span class="value">5</span></div>
+      <div class="case-fact"><span class="label">Model</span><span class="value">oci-agent/openai.gpt-5.6-luna</span></div>
+    </div>
+    <details>
+      <summary>Details</summary>
+      <div class="case-card__detail-grid">
+        <div class="case-fact"><span class="label">Purpose</span>顧客名が無い依頼では販売注文を作成せず、確認事項を返すことを検証する。</div>
+        <div class="case-fact"><span class="label">Test Intent</span>Exercise the false branch of CHECK_NEEDS and verify the workflow does not run the true-branch data/LLM path.</div>
+        
+        
+        <div class="case-fact"><span class="label">Capture policy</span>model-generated</div>
+        <div class="case-fact"><span class="label">Capture modes</span></div>
+        <div class="case-fact"><span class="label">Warnings</span>none</div>
+        <div class="case-fact"><span class="label">Failure</span>none</div>
+      </div>
+      <h3>Invocation</h3>
+      <p><strong>Trigger:</strong> chat</p>
+
+<p><strong>Message:</strong> <code>車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。</code></p>
+
+<p><strong>Parameters:</strong> none</p>
+      <h3>Path Assertions</h3>
+      <div class="case-card__detail-grid">
+<div class="case-fact"><span class="label">Must execute</span><span class="node-pill-list"><code>EXTRACT_NEEDS</code><code>MATCH_PRODUCTS</code><code>CHECK_NEEDS</code><code>REPORT_ISSUES</code></span></div>
+<div class="case-fact"><span class="label">Must not execute</span><span class="node-pill-list"><code>CREATE_SALES_ORDER</code><code>CHECK_SHORTAGE</code><code>CREATE_PURCHASE_REQUESTS</code><code>REPORT_RESULT</code><code>REPORT_NO_SHORTAGE</code></span></div>
+</div>
+      <h3>Final Output Preview</h3><pre># 販売注文を作成できませんでした
+
+未解決の事項：
+- 顧客名（会社名）が特定できていません。販売先の正式名称を確認してください。
+- 納期「来月前半」が具体的な日付ではありません。希望納期を年月日で指定してください。
+- 商品の在庫状況は「注意」です。現在の在庫は確保済みではないため、納期に間に合うか確認が必要です。
+
+依頼文から読み取れた内容：
+- 顧客名：未指定
+- 商品名：車載リレー 12V
+- 数量：3,000個
+- 希望納期：来月前半
+- 備考：急ぎ
+
+担当者が追記・修正する事項：
+1. 販売先の顧客名（会社名）を正式名称で追記してください。
+2. 希望納期を具体的な年月日で指定してください。
+3. 在庫・調達状況を確認し、納期を確定してください。
+
+顧客名が未特定のため、販売注文を登録できませんでした。販売注文および購買申請は作成していません。</pre>
+    </details>
+  </article><article class="case-card">
+    <div class="case-card__header">
+      <div class="case-card__title">
+        <span class="pill passed">passed</span>
+        <span class="case-card__name">check-shortage-false-path</span>
+        
+      </div>
+      <a href="auto_so_pr_from_needs/check-shortage-false-path/result.html">Test report</a>
+    </div>
+    <div class="case-card__meta">
+      <div class="case-fact"><span class="label">Workflow</span><span class="value">AUTO_SO_PR_FROM_NEEDS</span></div>
+      
+      <div class="case-fact"><span class="label">Data source</span><span class="value">file</span></div>
+      <div class="case-fact"><span class="label">Evaluation</span><span class="value">hybrid</span></div>
+      
+      <div class="case-fact"><span class="label">Deterministic</span><span class="value">passed: 11/11 checks</span></div>
+      <div class="case-fact"><span class="label">Judge</span><span class="value">passed: score 5/5</span></div>
+      
+      <div class="case-fact"><span class="label">Test run time</span><span class="value">7328 ms</span></div>
+      <div class="case-fact"><span class="label">Workflow time</span><span class="value">5487 ms</span></div>
+      <div class="case-fact"><span class="label">Tokens</span><span class="value">2089 total (1483 input, 606 output)</span></div>
+      <div class="case-fact"><span class="label">AI Units</span><span class="value">5</span></div>
+      <div class="case-fact"><span class="label">Model</span><span class="value">oci-agent/openai.gpt-5.6-luna</span></div>
+    </div>
+    <details>
+      <summary>Details</summary>
+      <div class="case-card__detail-grid">
+        <div class="case-fact"><span class="label">Purpose</span>在庫が足りている依頼では販売注文のみを作成し、購買申請を作成しないことを検証する。</div>
+        <div class="case-fact"><span class="label">Test Intent</span>Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run the true-branch data/LLM path.</div>
+        
+        
+        <div class="case-fact"><span class="label">Capture policy</span>model-generated</div>
+        <div class="case-fact"><span class="label">Capture modes</span></div>
+        <div class="case-fact"><span class="label">Warnings</span>none</div>
+        <div class="case-fact"><span class="label">Failure</span>none</div>
+      </div>
+      <h3>Invocation</h3>
+      <p><strong>Trigger:</strong> chat</p>
+
+<p><strong>Message:</strong> <code>台北・エッジAIテックに、水晶振動子 16MHz を 5000個、希望納期 2027-03-01 で販売注文をお願いします。在庫で対応できるかも確認してください。</code></p>
+
+<p><strong>Parameters:</strong> none</p>
+      <h3>Path Assertions</h3>
+      <div class="case-card__detail-grid">
+<div class="case-fact"><span class="label">Must execute</span><span class="node-pill-list"><code>EXTRACT_NEEDS</code><code>MATCH_PRODUCTS</code><code>CHECK_NEEDS</code><code>CREATE_SALES_ORDER</code><code>CHECK_SHORTAGE</code><code>REPORT_NO_SHORTAGE</code></span></div>
+<div class="case-fact"><span class="label">Must not execute</span><span class="node-pill-list"><code>REPORT_ISSUES</code><code>CREATE_PURCHASE_REQUESTS</code><code>REPORT_RESULT</code></span></div>
+</div>
+      <h3>Final Output Preview</h3><pre># 販売注文 作成結果
+
+| 項目 | 内容 |
+|---|---|
+| 注文番号 | SO-20261230-0323 |
+| 顧客名 | 台北・エッジAIテック |
+| 注文日 | 2026-12-30 |
+| 希望納期 | 2027-03-01 |
+| 通貨 | JPY |
+| 明細件数 | 1件 |
+| 小計 | 600,000円 |
+| 消費税 | 60,000円 |
+| 合計金額 | 660,000円 |
+| ステータス | 下書き |
+
+## 明細
+
+| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |
+|---:|---|---|---:|---|---:|---:|---:|---:|
+| 1 | P-009 | 水晶振動子 16MHz | 5,000 | 個 | 120円 | 600,000円 | 42,000個 | 0個 |
+
+全明細で不足数が0のため、購買申請は作成していません。引当可能在庫42,000個（発注残0個）で、今回の注文数量5,000個を充足できます。
+
+作成した販売注文は下書き状態です。確定処理は担当者が画面上で実施してください。
+
+## 次のアクション
+
+担当者は販売注文の内容を確認し、問題がなければ画面上で確定してください。  
+出荷準備は希望納期2027-03-01に合わせて進めてく...</pre>
+    </details>
+  </article></div>
+    <details>
+    <summary>Show raw diagnostic table</summary>
+    <div class="scroll-table">
+      <table class="suite-diagnostic-table">
+        <colgroup><col style="width: 130px"><col style="width: 360px"><col style="width: 340px"><col style="width: 180px"><col style="width: 240px"><col style="width: 420px"><col style="width: 140px"><col style="width: 140px"><col style="width: 520px"><col style="width: 210px"><col style="width: 220px"><col style="width: 160px"><col style="width: 200px"><col style="width: 520px"><col style="width: 140px"><col style="width: 150px"><col style="width: 130px"><col style="width: 140px"><col style="width: 130px"><col style="width: 340px"><col style="width: 150px"><col style="width: 340px"><col style="width: 340px"><col style="width: 120px"></colgroup>
+        <thead><tr><th>Status</th><th>Workflow</th><th>Test</th><th>Tags</th><th>Run label</th><th>Purpose</th><th>Data source</th><th>Evaluation</th><th>Invocation</th><th>Deterministic</th><th>Judge</th><th>Capture policy</th><th>Capture modes</th><th>Path</th><th>Test Run Time</th><th>Workflow Time</th><th>Input Tokens</th><th>Output Tokens</th><th>Total Tokens</th><th>Observed Model(s)</th><th>AI Units</th><th>Warnings</th><th>Failure</th><th>Report</th></tr></thead>
+        <tbody>
+      <tr>
+        <td><span class="pill passed">passed</span></td>
+        <td class="suite-diagnostic-table__wrap">AUTO_SO_PR_FROM_NEEDS</td>
+        <td class="suite-diagnostic-table__wrap">primary-path</td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap">顧客ニーズから販売注文ドラフトと、在庫不足分の購買申請ドラフト（仕入先ごと）が生成されることを検証する。</td>
+        <td>file</td>
+        <td>hybrid</td>
+        <td class="suite-diagnostic-table__wrap monospace-wrap">trigger: chat; message: 関西モビリティシステムズ向けに、CMOSイメージセンサー 8MP を 2500個、高周波コネクタを 12000個、希望納期 2027-02-15 で販売注文を起票してください。在庫が足りない分は購買申請もお願いします。</td>
+        <td class="suite-diagnostic-table__wrap">passed: 11/11 checks</td>
+        <td class="suite-diagnostic-table__wrap">passed: score 5/5</td>
+        <td>model-generated</td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap"><div class="diagnostic-path-line">executes EXTRACT_NEEDS, MATCH_PRODUCTS, CHECK_NEEDS, CREATE_SALES_ORDER, CHECK_SHORTAGE, CREATE_PURCHASE_REQUESTS, REPORT_RESULT</div>
+<div class="diagnostic-path-spacer"></div>
+<div class="diagnostic-path-line">skips REPORT_ISSUES, REPORT_NO_SHORTAGE</div></td>
+        <td>10892 ms</td>
+        <td>7242 ms</td>
+        <td>2318</td>
+        <td>889</td>
+        <td>3207</td>
+        <td class="suite-diagnostic-table__wrap">oci-agent/openai.gpt-5.6-luna</td>
+        <td>5</td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td><a href="auto_so_pr_from_needs/primary-path/result.html">Test report</a></td>
+      </tr>
+      <tr>
+        <td><span class="pill passed">passed</span></td>
+        <td class="suite-diagnostic-table__wrap">AUTO_SO_PR_FROM_NEEDS</td>
+        <td class="suite-diagnostic-table__wrap">check-needs-false-path</td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap">顧客名が無い依頼では販売注文を作成せず、確認事項を返すことを検証する。</td>
+        <td>file</td>
+        <td>hybrid</td>
+        <td class="suite-diagnostic-table__wrap monospace-wrap">trigger: chat; message: 車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。</td>
+        <td class="suite-diagnostic-table__wrap">passed: 11/11 checks</td>
+        <td class="suite-diagnostic-table__wrap">passed: score 5/5</td>
+        <td>model-generated</td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap"><div class="diagnostic-path-line">executes EXTRACT_NEEDS, MATCH_PRODUCTS, CHECK_NEEDS, REPORT_ISSUES</div>
+<div class="diagnostic-path-spacer"></div>
+<div class="diagnostic-path-line">skips CREATE_SALES_ORDER, CHECK_SHORTAGE, CREATE_PURCHASE_REQUESTS, REPORT_RESULT, REPORT_NO_SHORTAGE</div></td>
+        <td>11719 ms</td>
+        <td>8931 ms</td>
+        <td>1094</td>
+        <td>816</td>
+        <td>1910</td>
+        <td class="suite-diagnostic-table__wrap">oci-agent/openai.gpt-5.6-luna</td>
+        <td>5</td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td><a href="auto_so_pr_from_needs/check-needs-false-path/result.html">Test report</a></td>
+      </tr>
+      <tr>
+        <td><span class="pill passed">passed</span></td>
+        <td class="suite-diagnostic-table__wrap">AUTO_SO_PR_FROM_NEEDS</td>
+        <td class="suite-diagnostic-table__wrap">check-shortage-false-path</td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap">在庫が足りている依頼では販売注文のみを作成し、購買申請を作成しないことを検証する。</td>
+        <td>file</td>
+        <td>hybrid</td>
+        <td class="suite-diagnostic-table__wrap monospace-wrap">trigger: chat; message: 台北・エッジAIテックに、水晶振動子 16MHz を 5000個、希望納期 2027-03-01 で販売注文をお願いします。在庫で対応できるかも確認してください。</td>
+        <td class="suite-diagnostic-table__wrap">passed: 11/11 checks</td>
+        <td class="suite-diagnostic-table__wrap">passed: score 5/5</td>
+        <td>model-generated</td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap"><div class="diagnostic-path-line">executes EXTRACT_NEEDS, MATCH_PRODUCTS, CHECK_NEEDS, CREATE_SALES_ORDER, CHECK_SHORTAGE, REPORT_NO_SHORTAGE</div>
+<div class="diagnostic-path-spacer"></div>
+<div class="diagnostic-path-line">skips REPORT_ISSUES, CREATE_PURCHASE_REQUESTS, REPORT_RESULT</div></td>
+        <td>7328 ms</td>
+        <td>5487 ms</td>
+        <td>1483</td>
+        <td>606</td>
+        <td>2089</td>
+        <td class="suite-diagnostic-table__wrap">oci-agent/openai.gpt-5.6-luna</td>
+        <td>5</td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td class="suite-diagnostic-table__wrap"></td>
+        <td><a href="auto_so_pr_from_needs/check-shortage-false-path/result.html">Test report</a></td>
+      </tr></tbody>
+      </table>
+    </div>
+  </details>
+  </div>
+</body>
+</html>

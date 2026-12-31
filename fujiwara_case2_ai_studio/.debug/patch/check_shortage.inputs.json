@@ -1,0 +1,3 @@
+{
+  "condition": "{{$context.$nodes.CREATE_SALES_ORDER.$output.result.hasShortage === true}}"
+}

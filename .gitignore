@@ -1,0 +1,14 @@
+# 認証情報・シークレット（コミットしない）
+**/basic auth.txt
+**/.env
+!**/.env.example
+**/env.properties
+sales_order_management/wallet/
+sales_order_management/app/workspace-components/credentials/
+
+# ブラウザプロファイル・実行時出力
+**/.debug/edgeprofile/
+**/.run/
+**/__pycache__/
+*.pyc
+*.pyo

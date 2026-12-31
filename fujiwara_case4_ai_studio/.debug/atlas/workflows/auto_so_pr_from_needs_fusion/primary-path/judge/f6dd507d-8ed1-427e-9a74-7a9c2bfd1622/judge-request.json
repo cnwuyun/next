@@ -1,0 +1,632 @@
+{
+  "testName": "primary-path",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+    "status": "DRAFT",
+    "version": 94603446
+  },
+  "testFile": "test/workflows/auto_so_pr_from_needs_fusion/primary-path.json",
+  "reportPath": "test-reports/workflows/auto_so_pr_from_needs_fusion/primary-path/result.json",
+  "dataSource": "file",
+  "evaluationMode": "hybrid",
+  "finalOutput": "# 販売注文・購買申請 作成結果\n\n## 販売注文\n\n| 項目 | 内容 |\n|---|---|\n| Fusion受注番号 | 98566 |\n| 顧客名（顧客番号） | Sykes Gym（22108） |\n| 事業単位 | Supremo US Business Unit |\n| 注文日 | 2026-12-30 |\n| 希望納期 | 2027-01-31 |\n| 通貨 | USD |\n| 明細件数 | 1件 |\n| 合計数量 | 100 Ea |\n| 登録ステータス | 登録済み（明細ステータス：NOT_STARTED） |\n\n### 販売注文明細\n\n| No | 品目コード | 品名 | 数量 | 単位 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---:|---:|\n| 1 | FIT2000 | FIT 2000 Treadmill | 100 | Ea | 41 | 59 |\n\n不足数は、今回注文数量から引当可能在庫を差し引いて算出しています。\n\n## 購買申請\n\n| 項目 | 内容 |\n|---|---|\n| Fusion申請番号 | 381718 |\n| 作成者 | Laura Petrova |\n| 購買事業単位 | Supremo US Business Unit |\n| 見積合計金額 | 106,200 USD |\n| ステータス | Incomplete（未完了） |\n\n### 購買申請明細\n\n| 品目コード | 品名 | 不足数量 | 品目定価 | 通貨 | 仕入先名 |\n|---|---|---:|---:|---|---|\n| FIT2000 | FIT 2000 Treadmill | 59 | 1,800 | USD | 未設定 |\n\n## 注意事項\n\n- 品目 FIT2000 は、Supremo US Business Unit の購買先（ASL）に登録されていないため、仕入先未設定で購買申請を作成しています。\n- 購買申請は登録されていますが、ステータスは「Incomplete（未完了）」です。また、購買申請の説明に記載された販売注文番号が、登録済み受注番号と一致していません。\n\n## 次のアクション\n\n購買申請 381718 の仕入先、内容および関連販売注文番号を確認し、申請を完成・承認可能な状態にしてください。",
+  "deterministic": {
+    "passed": true,
+    "failures": [],
+    "checks": [
+      {
+        "category": "workflow",
+        "assertion": "finishReason",
+        "expected": "Workflow execution must not finish with error.",
+        "passed": true
+      },
+      {
+        "category": "output",
+        "assertion": "nonEmptyOutput",
+        "expected": "Workflow execution must produce a final answer.",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-extract_needs",
+        "assertionName": "EXTRACT_NEEDS executes",
+        "expected": "EXTRACT_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-build_queries",
+        "assertionName": "BUILD_QUERIES executes",
+        "expected": "BUILD_QUERIES",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-fetch_customer",
+        "assertionName": "FETCH_CUSTOMER executes",
+        "expected": "FETCH_CUSTOMER",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-fetch_items",
+        "assertionName": "FETCH_ITEMS executes",
+        "expected": "FETCH_ITEMS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-fetch_stock",
+        "assertionName": "FETCH_STOCK executes",
+        "expected": "FETCH_STOCK",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-fetch_asl",
+        "assertionName": "FETCH_ASL executes",
+        "expected": "FETCH_ASL",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-resolve",
+        "assertionName": "RESOLVE executes",
+        "expected": "RESOLVE",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-check_ready",
+        "assertionName": "CHECK_READY executes",
+        "expected": "CHECK_READY",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-create_sales_order",
+        "assertionName": "CREATE_SALES_ORDER executes",
+        "expected": "CREATE_SALES_ORDER",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-check_shortage",
+        "assertionName": "CHECK_SHORTAGE executes",
+        "expected": "CHECK_SHORTAGE",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-create_purchase_request",
+        "assertionName": "CREATE_PURCHASE_REQUEST executes",
+        "expected": "CREATE_PURCHASE_REQUEST",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-report_result",
+        "assertionName": "REPORT_RESULT executes",
+        "expected": "REPORT_RESULT",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_issues",
+        "assertionName": "REPORT_ISSUES does not execute",
+        "expected": "REPORT_ISSUES",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_no_shortage",
+        "assertionName": "REPORT_NO_SHORTAGE does not execute",
+        "expected": "REPORT_NO_SHORTAGE",
+        "observed": "Not executed",
+        "passed": true
+      }
+    ]
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      "EXTRACT_NEEDS",
+      "BUILD_QUERIES",
+      "FETCH_CUSTOMER",
+      "FETCH_ITEMS",
+      "FETCH_STOCK",
+      "FETCH_ASL",
+      "RESOLVE",
+      "CHECK_READY",
+      "CREATE_SALES_ORDER",
+      "CHECK_SHORTAGE",
+      "CREATE_PURCHASE_REQUEST",
+      "REPORT_RESULT"
+    ],
+    "mustNotExecute": [
+      "REPORT_ISSUES",
+      "REPORT_NO_SHORTAGE"
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "Fusion実データで照合した顧客（Sykes Gym）・品目（FIT2000）・在庫・購買先の結果と、Fusionへ登録した販売注文・購買申請の結果が、日本語の業務レポートとして示される。",
+    "rubric": [
+      "The output is grounded in the supplied invocation and replayed test data.",
+      "Fusionの受注番号（登録応答のOrderNumberやOrderKeyなど）、顧客名（Sykes Gym）、事業単位（Supremo US Business Unit）、通貨（USD）、希望納期（2027-01-31）、明細件数1件、合計数量100、登録ステータスが示されている。",
+      "FIT2000（数量100、品名 FIT 2000 Treadmill、引当可能在庫41、不足59）が表形式で示されている。",
+      "Fusionの購買申請番号（登録応答のRequisitionなどの値）、購買事業単位（Supremo US Business Unit）、明細（FIT2000 不足59、品目定価1800、通貨USD）が示されている。",
+      "不足数（59）が今回注文数量100と引当可能在庫41の差で算出されたことが説明され、FIT2000はSupremo US Business Unitの購買先（ASL）に登録がないため仕入先未設定で購買申請を作成した旨の注意が示されている。",
+      "登録応答から取得できない値は未取得と扱われ、データに無い値を創作しておらず、最後に次のアクションが1〜2行で示されている。"
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "primary-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_RESULT"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_RESULT"
+      ],
+      "contractHash": "1edaa66aa9255ad8"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "record-now",
+    "nodes": {
+      "FETCH_CUSTOMER": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_CX_SALESFORCE_ACCOUNTSDSHRZ",
+          "functionName": "getAccountsByAccountName"
+        },
+        "input": {
+          "AccountName": "Sykes Gym"
+        },
+        "response": {
+          "count": 1,
+          "hasMore": false,
+          "limit": 1,
+          "offset": 0,
+          "links": [],
+          "items": [
+            {
+              "PartyId": 100000471905962,
+              "PartyNumber": "22108",
+              "OrganizationName": "Sykes Gym",
+              "SalesProfileNumber": "282468",
+              "SalesProfileStatus": "ACTIVE"
+            }
+          ]
+        }
+      },
+      "FETCH_ITEMS": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_PRODUCTMAN_BOMCOMPONENTITEMDETAILS",
+          "functionName": "GetItemsByQuery"
+        },
+        "input": {
+          "pLimit": "12",
+          "pOffset": "0",
+          "q": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 2,
+          "hasMore": false,
+          "limit": 12,
+          "offset": 0,
+          "totalResults": 2,
+          "links": [],
+          "items": [
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "510",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            },
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "000",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            }
+          ]
+        }
+      },
+      "FETCH_STOCK": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_INVENTORYM_ITEMQUANTITYSUMMARIES",
+          "functionName": "getall_itemQuantitySummaries"
+        },
+        "input": {
+          "QueryParam": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 1,
+          "hasMore": false,
+          "items": [
+            {
+              "@context": {
+                "key": "300000178584248,300000180065744,"
+              },
+              "AvailableToTransact": "41,,41",
+              "InventoryItemId": "300000180065744",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "ItemNumber": "FIT2000",
+              "OrganizationCode": "510",
+              "OrganizationId": "300000178584248"
+            }
+          ],
+          "limit": 25,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/itemQuantitySummaries",
+              "kind": "collection",
+              "name": "itemQuantitySummaries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      },
+      "FETCH_ASL": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS",
+          "functionName": "getall_procurementApprovedSupplierListEntries"
+        },
+        "input": {
+          "q": "Item LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 0,
+          "hasMore": false,
+          "items": [],
+          "limit": 500,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/procurementApprovedSupplierListEntries",
+              "kind": "collection",
+              "name": "procurementApprovedSupplierListEntries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      },
+      "CREATE_SALES_ORDER": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_ORDERMANAG_CREATEORDERHEAD",
+          "functionName": "Create_NewSalesOrder_DSPREP"
+        },
+        "input": {
+          "pAppliedCurrencyCode": "USD",
+          "pBillToAccountId": "300000180483114",
+          "pBillToAccountSiteUseId": "300000180483118",
+          "pBillToPartyId": "100000471905962",
+          "pBusinessUnitId": "300000180010546",
+          "pBuyingPartyId": "100000471905962",
+          "pLines": [
+            {
+              "LineKey": "-1",
+              "OrderedQuantity": 100,
+              "OrderedUOMCode": "Ea",
+              "ProductId": "300000180065744"
+            }
+          ],
+          "pRequestedDate": "2027-01-31T00:00:00Z",
+          "pShipToContactId": "100000471906855",
+          "pShipToPartyId": "100000471905962",
+          "pShipToPartySiteId": "300000180483116",
+          "pTxnCurrencyCode": "USD",
+          "payload_body": null
+        },
+        "response": {
+          "HeaderId": "300000343980360",
+          "OrderNumber": "98566",
+          "PricingDate": null,
+          "billToCustomer": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "CustomerAccountId": "300000180483114",
+                "PartyId": "100000471905962",
+                "SiteUseId": "300000180483118"
+              }
+            ]
+          },
+          "shipToCustomer": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "PartyId": "100000471905962",
+                "SiteId": "300000180483116",
+                "ContactId": "100000471906855"
+              }
+            ]
+          },
+          "lines": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "FulfillLineId": "300000343980364",
+                "FulfillLineNumber": "1",
+                "LineId": "300000343980363",
+                "ProductId": "300000180065744",
+                "OrderedQuantity": "100",
+                "OrderedUOMCode": "Ea",
+                "TransactionLineTypeCode": "ORA_BUY",
+                "StatusCode": "NOT_STARTED",
+                "SourceTransactionLineNumber": "1",
+                "SourceTransactionScheduleId": "1",
+                "SourceTransactionSystem": "OPS",
+                "SourceTransactionNumber": "98566"
+              }
+            ]
+          }
+        }
+      },
+      "CREATE_PURCHASE_REQUEST": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SSP_PURCHASEREQUISI",
+          "functionName": "create_purchase_requisition"
+        },
+        "input": {
+          "payload_body": {
+            "Description": "在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）",
+            "ExternallyManagedFlag": false,
+            "PreparerId": 100000471765125,
+            "RequisitioningBUId": 300000180010546,
+            "SourceApplicationCode": "PWA",
+            "lines": [
+              {
+                "CategoryId": 300000047292805,
+                "CurrencyCode": "USD",
+                "DeliverToLocationId": 300000180010715,
+                "DestinationOrganizationId": 300000178584248,
+                "DestinationTypeCode": "INVENTORY",
+                "ItemDescription": "FIT 2000 Treadmill",
+                "ItemId": "300000180065744",
+                "LineTypeId": "1",
+                "NoteToSupplier": "AI自動生成: 販売注文 AI4-SO-20261230225044 の在庫不足分 / 品目 FIT2000",
+                "Price": "1800",
+                "Quantity": "59",
+                "RequestedDeliveryDate": "2027-01-31",
+                "RequesterId": 100000471765125,
+                "RequisitionLineSource": "CATALOG",
+                "SourceTypeCode": "EXTERNAL",
+                "UOMCode": "zzu"
+              }
+            ]
+          }
+        },
+        "response": {
+          "RequisitionHeaderId": "300000343980407",
+          "Requisition": "381718",
+          "DocumentStatus": "Incomplete",
+          "DocumentStatusCode": "INCOMPLETE",
+          "Preparer": "Laura Petrova",
+          "PreparerId": "100000471765125",
+          "PreparerEmail": "laura.petrova_eqkz-dev20@oraclepdemos.com",
+          "RequisitioningBU": "Supremo US Business Unit",
+          "RequisitioningBUId": "300000180010546",
+          "SourceApplicationCode": "PWA",
+          "Description": "在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）",
+          "CreationDate": "2026-12-30T22:50:46+00:00",
+          "ExternallyManagedFlag": false,
+          "lines": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "LineNumber": "1",
+                "Item": "FIT2000",
+                "ItemId": "300000180065744",
+                "ItemDescription": "FIT 2000 Treadmill",
+                "Quantity": "59",
+                "Price": "1800",
+                "CurrencyCode": "USD",
+                "UOMCode": "zzu",
+                "LineTypeId": "1",
+                "RequisitionLineSource": "CATALOG",
+                "DestinationTypeCode": "INVENTORY",
+                "DestinationOrganizationId": "300000178584248",
+                "CategoryId": "300000047292805",
+                "CategoryName": "Miscellaneous",
+                "RequestedDeliveryDate": "2027-01-31",
+                "DeliverToLocationId": "300000180010715",
+                "LineStatus": "INCOMPLETE",
+                "NoteToSupplier": "AI自動生成: 販売注文 AI4-SO-20261230225044 の在庫不足分 / 品目 FIT2000"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "invocationEvidence": {
+    "source": "executed-runtime-input",
+    "invocations": [
+      {
+        "inputPreview": {
+          "message": "Sykes Gym 向けに FIT2000 を 100台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "semanticRuntimeEvidence": {
+    "source": "captured-runtime-node-values",
+    "nodes": [
+      {
+        "nodeCode": "REPORT_RESULT",
+        "role": "terminal-output-owner",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "次の実行結果を、日本語の業務レポートとしてまとめてください。\n\n顧客ニーズの原文:\nSykes Gym 向けに FIT2000 を 100台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\n\nFusion のマスタ・在庫照合結果:\n{\"ready\":true,\"requestedDateIso\":\"2027-01-31T00:00:00Z\",\"salesOrderLines\":[{\"ProductId\":\"300000180065744\",\"OrderedQuantity\":100,\"OrderedUOMCode\":\"Ea\",\"LineKey\":\"-1\"}],\"issues\":[],\"warnings\":[\"品目 FIT2000 は Supremo US Business Unit の購買先（ASL）に登録がありません。購買申請は仕入先未設定で作成します。\"],\"customer\":{\"partyId\":100000471905962,\"partyNumber\":\"22108\",\"organizationName\":\"Sykes Gym\",\"salesProfileNumber\":\"282468\",\"salesProfileStatus\":\"ACTIVE\",\"businessUnitName\":\"Supremo US Business Unit\",\"currency\":\"USD\"},\"requiredDate\":\"2027-01-31\",\"notes\":\"在庫が足りない分は購買申請も作成\",\"lines\":[{\"lineNo\":1,\"requestedItemNumber\":\"FIT2000\",\"itemNumber\":\"FIT2000\",\"itemId\":\"300000180065744\",\"itemDescription\":\"FIT 2000 Treadmill\",\"itemName\":\"FIT2000\",\"uom\":\"Ea\",\"listPrice\":1800,\"lifecycle\":\"Production\",\"quantity\":100,\"available\":41,\"shortage\":59,\"organizations\":[\"510\"],\"supplier\":null,\"matched\":true}],\"hasShortage\":true,\"salesOrder\":{\"sourceNumber\":\"AI4-SO-20261230225407\",\"orderDate\":\"2026-12-30\",\"requestedShipDate\":\"2027-01-31\",\"currency\":\"USD\",\"businessUnitName\":\"Supremo US Business Unit\",\"lineCount\":1,\"totalQuantity\":100},\"purchaseRequest\":{\"preparerName\":\"Laura Petrova\",\"requisitioningBU\":\"Supremo US Business Unit\",\"currency\":\"USD\",\"lineCount\":1,\"estimatedAmount\":106200},\"purchaseRequestPayload\":\"{\\\"PreparerId\\\":100000471765125,\\\"RequisitioningBUId\\\":300000180010546,\\\"SourceApplicationCode\\\":\\\"PWA\\\",\\\"ExternallyManagedFlag\\\":false,\\\"Description\\\":\\\"在庫不足分の購買申請（販売注文 AI4-SO-20261230225407）\\\",\\\"lines\\\":[{\\\"RequisitionLineSource\\\":\\\"CATALOG\\\",\\\"ItemId\\\":\\\"300000180065744\\\",\\\"ItemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"CategoryId\\\":300000047292805,\\\"LineTypeId\\\":\\\"1\\\",\\\"Quantity\\\":\\\"59\\\",\\\"Price\\\":\\\"1800\\\",\\\"CurrencyCode\\\":\\\"USD\\\",\\\"UOMCode\\\":\\\"zzu\\\",\\\"DestinationTypeCode\\\":\\\"INVENTORY\\\",\\\"DestinationOrganizationId\\\":300000178584248,\\\"DeliverToLocationId\\\":300000180010715,\\\"RequesterId\\\":100000471765125,\\\"SourceTypeCode\\\":\\\"EXTERNAL\\\",\\\"RequestedDeliveryDate\\\":\\\"2027-01-31\\\",\\\"NoteToSupplier\\\":\\\"AI自動生成: 販売注文 AI4-SO-20261230225407 の在庫不足分 / 品目 FIT2000\\\"}]}\"}\n\n販売注文の登録結果:\n{\"HeaderId\":\"300000343980360\",\"OrderNumber\":\"98566\",\"PricingDate\":null,\"billToCustomer\":{\"count\":1,\"hasMore\":false,\"limit\":1,\"offset\":0,\"links\":[],\"items\":[{\"CustomerAccountId\":\"300000180483114\",\"PartyId\":\"100000471905962\",\"SiteUseId\":\"300000180483118\"}]},\"shipToCustomer\":{\"count\":1,\"hasMore\":false,\"limit\":1,\"offset\":0,\"links\":[],\"items\":[{\"PartyId\":\"100000471905962\",\"SiteId\":\"300000180483116\",\"ContactId\":\"100000471906855\"}]},\"lines\":{\"count\":1,\"hasMore\":false,\"limit\":1,\"offset\":0,\"links\":[],\"items\":[{\"FulfillLineId\":\"300000343980364\",\"FulfillLineNumber\":\"1\",\"LineId\":\"300000343980363\",\"ProductId\":\"300000180065744\",\"OrderedQuantity\":\"100\",\"OrderedUOMCode\":\"Ea\",\"TransactionLineTypeCode\":\"ORA_BUY\",\"StatusCode\":\"NOT_STARTED\",\"SourceTransactionLineNumber\":\"1\",\"SourceTransactionScheduleId\":\"1\",\"SourceTransactionSystem\":\"OPS\",\"SourceTransactionNumber\":\"98566\"}]}}\n\n購買申請の登録結果:\n{\"RequisitionHeaderId\":\"300000343980407\",\"Requisition\":\"381718\",\"DocumentStatus\":\"Incomplete\",\"DocumentStatusCode\":\"INCOMPLETE\",\"Preparer\":\"Laura Petrova\",\"PreparerId\":\"100000471765125\",\"PreparerEmail\":\"laura.petrova_eqkz-dev20@oraclepdemos.com\",\"RequisitioningBU\":\"Supremo US Business Unit\",\"RequisitioningBUId\":\"300000180010546\",\"SourceApplicationCode\":\"PWA\",\"Description\":\"在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）\",\"CreationDate\":\"2026-12-30T22:50:46+00:00\",\"ExternallyManagedFlag\":false,\"lines\":{\"count\":1,\"hasMore\":false,\"limit\":1,\"offset\":0,\"links\":[],\"items\":[{\"LineNumber\":\"1\",\"Item\":\"FIT2000\",\"ItemId\":\"300000180065744\",\"ItemDescription\":\"FIT 2000 Treadmill\",\"Quantity\":\"59\",\"Price\":\"1800\",\"CurrencyCode\":\"USD\",\"UOMCode\":\"zzu\",\"LineTypeId\":\"1\",\"RequisitionLineSource\":\"CATALOG\",\"DestinationTypeCode\":\"INVENTORY\",\"DestinationOrganizationId\":\"300000178584248\",\"CategoryId\":\"300000047292805\",\"CategoryName\":\"Miscellaneous\",\"RequestedDeliveryDate\":\"2027-01-31\",\"DeliverToLocationId\":\"300000180010715\",\"LineStatus\":\"INCOMPLETE\",\"NoteToSupplier\":\"AI自動生成: 販売注文 AI4-SO-20261230225044 の在庫不足分 / 品目 FIT2000\"}]}}\n\nレポート要件:\n- 見出しは「販売注文・購買申請 作成結果」とする。\n- 「販売注文」節に、Fusion の受注番号（OrderNumber や OrderKey などの応答値）、顧客名（顧客番号）、事業単位、注文日、希望納期、通貨、明細件数、合計数量、登録ステータスを示す。\n- 販売注文明細は表形式で、No、品目コード、品名、数量、単位、引当可能在庫、不足数を示す。\n- 「購買申請」節に、Fusion の申請番号（Requisition などの応答値）、作成者、購買事業単位、明細（品目コード・品名・不足数量・品目定価・通貨・仕入先名）、見積合計金額、ステータスを表形式で示す。\n- 在庫不足の判定根拠（不足数 = 今回注文数量 − 引当可能在庫）を 1〜2 行で説明する。在庫数そのものは照合結果に含まれないため記載しない。\n- 照合結果に警告がある場合は「注意事項」として示す。\n- 登録結果が失敗・エラーを含む場合は、その内容と次のアクションを明記する。\n- 最後に「次のアクション」を 1〜2 行で示す。",
+        "outputPreview": "# 販売注文・購買申請 作成結果\n\n## 販売注文\n\n| 項目 | 内容 |\n|---|---|\n| Fusion受注番号 | 98566 |\n| 顧客名（顧客番号） | Sykes Gym（22108） |\n| 事業単位 | Supremo US Business Unit |\n| 注文日 | 2026-12-30 |\n| 希望納期 | 2027-01-31 |\n| 通貨 | USD |\n| 明細件数 | 1件 |\n| 合計数量 | 100 Ea |\n| 登録ステータス | 登録済み（明細ステータス：NOT_STARTED） |\n\n### 販売注文明細\n\n| No | 品目コード | 品名 | 数量 | 単位 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---:|---:|\n| 1 | FIT2000 | FIT 2000 Treadmill | 100 | Ea | 41 | 59 |\n\n不足数は、今回注文数量から引当可能在庫を差し引いて算出しています。\n\n## 購買申請\n\n| 項目 | 内容 |\n|---|---|\n| Fusion申請番号 | 381718 |\n| 作成者 | Laura Petrova |\n| 購買事業単位 | Supremo US Business Unit |\n| 見積合計金額 | 106,200 USD |\n| ステータス | Incomplete（未完了） |\n\n### 購買申請明細\n\n| 品目コード | 品名 | 不足数量 | 品目定価 | 通貨 | 仕入先名 |\n|---|---|---:|---:|---|---|\n| FIT2000 | FIT 2000 Treadmill | 59 | 1,800 | USD | 未設定 |\n\n## 注意事項\n\n- 品目 FIT2000 は、Supremo US Business Unit の購買先（ASL）に登録されていないため、仕入先未設定で購買申請を作成しています。\n- 購買申請は登録されていますが、ステータスは「Incomplete（未完了）」です。また、購買申請の説明に記載された販売注文番号が、登録済み受注番号と一致していません。\n\n## 次のアクション\n\n購買申請 381718 の仕入先、内容および関連販売注文番号を確認し、申請を完成・承認可能な状態にしてください。"
+      },
+      {
+        "nodeCode": "EXTRACT_NEEDS",
+        "role": "supporting-semantic",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "次の顧客ニーズの記述から、販売注文の作成に必要な項目を抽出してください。\n\nINPUT_MESSAGE:\nSykes Gym 向けに FIT2000 を 100台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\n\n抽出要件:\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\n4. items: 注文する商品ごとの配列。\n   - itemNumber: 依頼文に書かれた品目番号・型番（例: FIT3205、FIT 3205 のような空白入りはそのまま）。記載が無ければ空文字。\n   - itemName: 依頼文に書かれた商品名をそのまま入れる。商品マスタの名称への変換や補完はしない。\n   - quantity: 1 以上の数値。\n5. 商品名・品目番号が読み取れない明細、または数量が読み取れない明細は items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\n6. 通貨は USD 固定。単価・金額・在庫はこの段階では算出しない。\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\n\n---- OUTPUT INSTRUCTIONS ---\nReturn response in valid json format using below json schema: \n {\n  \"type\": \"object\",\n  \"properties\": {\n    \"customerName\": {\n      \"type\": \"string\"\n    },\n    \"requiredDate\": {\n      \"type\": \"string\"\n    },\n    \"notes\": {\n      \"type\": \"string\"\n    },\n    \"items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"itemNumber\": {\n            \"type\": \"string\"\n          },\n          \"itemName\": {\n            \"type\": \"string\"\n          },\n          \"quantity\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"itemName\",\n          \"quantity\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"customerName\",\n    \"items\"\n  ]\n} \n Remove the ```json markdown from the output",
+        "outputPreview": "{\"customerName\":\"Sykes Gym\",\"requiredDate\":\"2027-01-31\",\"notes\":\"在庫が足りない分は購買申請も作成\",\"items\":[{\"itemNumber\":\"FIT2000\",\"itemName\":\"FIT2000\",\"quantity\":100}]}"
+      }
+    ],
+    "truncated": false
+  },
+  "requiredResultShape": {
+    "score": "integer 1-5",
+    "passed": "boolean",
+    "criterionResults": "array of { criterion: string, passed: boolean, notes: non-empty string }",
+    "unsupportedClaims": "array",
+    "summary": "string"
+  },
+  "judgeResultTemplate": {
+    "score": 5,
+    "passed": true,
+    "summary": "",
+    "criterionResults": [
+      {
+        "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "Fusionの受注番号（登録応答のOrderNumberやOrderKeyなど）、顧客名（Sykes Gym）、事業単位（Supremo US Business Unit）、通貨（USD）、希望納期（2027-01-31）、明細件数1件、合計数量100、登録ステータスが示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "FIT2000（数量100、品名 FIT 2000 Treadmill、引当可能在庫41、不足59）が表形式で示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "Fusionの購買申請番号（登録応答のRequisitionなどの値）、購買事業単位（Supremo US Business Unit）、明細（FIT2000 不足59、品目定価1800、通貨USD）が示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "不足数（59）が今回注文数量100と引当可能在庫41の差で算出されたことが説明され、FIT2000はSupremo US Business Unitの購買先（ASL）に登録がないため仕入先未設定で購買申請を作成した旨の注意が示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "登録応答から取得できない値は未取得と扱われ、データに無い値を創作しておらず、最後に次のアクションが1〜2行で示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "instructions": [
+    "Evaluate the final workflow output locally using judge.expectedOutcome and judge.rubric.",
+    "Set passed to true exactly when score is greater than or equal to judge.minimumScore; otherwise set passed to false. The CLI applies this same threshold.",
+    "When semanticRuntimeEvidence inputSource is resolved-runtime-llm-request, inputPreview is the authoritative resolved user content presented to that semantic node.",
+    "When inputSource is node-input-event, inputPreview is fallback structural context and may still contain configured expressions; do not treat an unresolved expression as a runtime value.",
+    "semanticRuntimeEvidence outputPreview is the captured semantic-node output.",
+    "Use testData as upstream replay evidence. Do not reject a derived value solely because it is absent from raw testData when it is present in semanticRuntimeEvidence.",
+    "Report a genuine contradiction between semanticRuntimeEvidence and testData instead of silently choosing either source.",
+    "Use invocationEvidence as the authoritative trigger input supplied to this execution. It is distinct from replayed node outputs in testData.",
+    "Use testData as grounding evidence when dataSource is file.",
+    "Do not call the workflow debug API, live environment, backend Builder agent, or any remote judge API for judging.",
+    "Return a JSON object with score, passed, criterionResults, unsupportedClaims, and summary.",
+    "Write the result to .debug/atlas/workflows/auto_so_pr_from_needs_fusion/primary-path/judge/f6dd507d-8ed1-427e-9a74-7a9c2bfd1622/judge-result.json.",
+    "Attach generated-suite judge results with: aistudio attach-workflow-test-judge-results --workflow-code AUTO_SO_PR_FROM_NEEDS_FUSION --test-name primary-path --cleanup-scratch true",
+    "Use the single-report attach command only for targeted manual repair: aistudio attach-workflow-test-judge-result --report test-reports/workflows/auto_so_pr_from_needs_fusion/primary-path/result.json --judge-result @.debug/atlas/workflows/auto_so_pr_from_needs_fusion/primary-path/judge/f6dd507d-8ed1-427e-9a74-7a9c2bfd1622/judge-result.json --cleanup-scratch true"
+  ]
+}

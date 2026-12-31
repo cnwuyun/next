@@ -1,0 +1,33 @@
+{
+  "score": 5,
+  "passed": true,
+  "criterionResults": [
+    {
+      "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+      "passed": true,
+      "notes": "Output references the customer 'Acme Fitness', item 'FIT2000', quantity 10, and date '2027-01-31' exactly as in the invocation and semantic runtime evidence."
+    },
+    {
+      "criterion": "見出しが「販売注文・購買申請 作成結果（未実行）」であり、販売注文・購買申請が作成されていないことが明記されている。",
+      "passed": true,
+      "notes": "The heading '# 販売注文・購買申請 作成結果（未実行）' is present and the text clearly states '販売注文・購買申請はいずれも作成されていません。'"
+    },
+    {
+      "criterion": "Fusionの得意先（アカウント）に一致する顧客が見つからないこと（顧客名 Acme Fitness）が理由として示されている。",
+      "passed": true,
+      "notes": "The reason section states '- Fusion の得意先（アカウント）マスタに「Acme Fitness」と一致する顧客が見つかりませんでした。'"
+    },
+    {
+      "criterion": "依頼文から抽出できた顧客名（Acme Fitness）、希望納期（2027-01-31）、明細（FIT2000、数量10）が示されている。",
+      "passed": true,
+      "notes": "The extracted request content section lists 顧客名：Acme Fitness, 品目：FIT2000（FIT 2000 Treadmill）, 数量：10台, 希望納期：2027年1月31日."
+    },
+    {
+      "criterion": "次に必要なアクション（Fusionに登録済みの顧客名で依頼する、または得意先を登録するなど）が1〜2行で示されている。",
+      "passed": true,
+      "notes": "The next action section states: 'Fusion の得意先マスタ上の正式な顧客名またはアカウント情報を確認・指定してください。確認後、販売注文の登録を実行できます。' which is concise and actionable."
+    }
+  ],
+  "unsupportedClaims": [],
+  "summary": "The output fully meets all rubric criteria, accurately reflecting the invocation and semantic evidence with clear explanation, extracted details, and next steps."
+}

@@ -1,0 +1,116 @@
+{
+  "testName": "summary",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "app-summary",
+    "kind": "app-stage",
+    "intent": "Verify the workflow routes the Agentic App Summary trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+    "appStage": "Summary"
+  },
+  "workflow": {
+    "workflowCode": "FORECAST_INCREASE_PLAN_PR"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T03:23:15.632Z",
+    "userPrompt": "内示増に基づく販売計画の更新と発注申請を支援する Agentic App 用ワークフローのアプリステージ応答を検証する。",
+    "modelNotes": "業務データは CODE ノード内蔵のデモデータ。外部記録対象ノードはないため testData.nodes は空。"
+  },
+  "input": {
+    "message": "内示対応の状況を要約して。",
+    "triggerType": "app",
+    "parameters": {
+      "appHint": "Summary",
+      "OraUserContext": "",
+      "OraAppContext": ""
+    }
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-fetch_context",
+        "name": "FETCH_CONTEXT executes",
+        "nodeCode": "FETCH_CONTEXT"
+      },
+      {
+        "id": "path-must-execute-route_stage",
+        "name": "ROUTE_STAGE executes",
+        "nodeCode": "ROUTE_STAGE"
+      },
+      {
+        "id": "path-must-execute-summarize_situation",
+        "name": "SUMMARIZE_SITUATION executes",
+        "nodeCode": "SUMMARIZE_SITUATION"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-build_startup_view",
+        "name": "BUILD_STARTUP_VIEW does not execute",
+        "nodeCode": "BUILD_STARTUP_VIEW"
+      },
+      {
+        "id": "path-must-not-execute-answer_question",
+        "name": "ANSWER_QUESTION does not execute",
+        "nodeCode": "ANSWER_QUESTION"
+      },
+      {
+        "id": "path-must-not-execute-suggest_actions",
+        "name": "SUGGEST_ACTIONS does not execute",
+        "nodeCode": "SUGGEST_ACTIONS"
+      },
+      {
+        "id": "path-must-not-execute-draft_communications",
+        "name": "DRAFT_COMMUNICATIONS does not execute",
+        "nodeCode": "DRAFT_COMMUNICATIONS"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "内示増の件数、不足SKU数と決裁必要件数、承認待ち購買申請の件数と金額を含む2〜3文の要約を返すこと。",
+    "rubric": [
+      {
+        "id": "invocation-data-grounding",
+        "name": "Response stays grounded in the invocation",
+        "criterion": "The output is grounded in the supplied workflow invocation."
+      },
+      {
+        "id": "summary-scope",
+        "name": "要約の観点を満たす",
+        "criterion": "内示増件数・不足SKU数・決裁必要件数・承認待ち件数と金額に言及している。"
+      },
+      {
+        "id": "no-fabrication",
+        "name": "推測値がない",
+        "criterion": "データに存在しない数値や対象を作り出していない。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "app-summary",
+      "semanticNodeCodes": [
+        "SUMMARIZE_SITUATION"
+      ],
+      "terminalOwnerCodes": [
+        "SUMMARIZE_SITUATION"
+      ],
+      "contractHash": "9dd1f450105c13c2"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generationPrompt": "アプリステージのルーティングと応答形式のみを検証するため、外部データの記録は不要。",
+    "nodes": {}
+  }
+}

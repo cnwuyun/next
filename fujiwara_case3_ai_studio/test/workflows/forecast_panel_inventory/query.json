@@ -1,0 +1,116 @@
+{
+  "testName": "query",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "app-query",
+    "kind": "app-stage",
+    "intent": "Verify the workflow routes the Agentic App Query trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+    "appStage": "Query"
+  },
+  "workflow": {
+    "workflowCode": "FORECAST_PANEL_INVENTORY"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T04:06:01.685Z",
+    "userPrompt": "内示管理 Agentic アプリのパネル専用ワークフローのアプリステージ応答を検証する。",
+    "modelNotes": "業務データは CODE ノード内蔵のデモデータ。外部記録対象ノードはない。"
+  },
+  "input": {
+    "message": "不足数量の内訳を教えて。",
+    "triggerType": "app",
+    "parameters": {
+      "appHint": "Query",
+      "OraUserContext": "",
+      "OraAppContext": ""
+    }
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-fetch_context",
+        "name": "FETCH_CONTEXT executes",
+        "nodeCode": "FETCH_CONTEXT"
+      },
+      {
+        "id": "path-must-execute-route_stage",
+        "name": "ROUTE_STAGE executes",
+        "nodeCode": "ROUTE_STAGE"
+      },
+      {
+        "id": "path-must-execute-answer_question",
+        "name": "ANSWER_QUESTION executes",
+        "nodeCode": "ANSWER_QUESTION"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-build_startup_view",
+        "name": "BUILD_STARTUP_VIEW does not execute",
+        "nodeCode": "BUILD_STARTUP_VIEW"
+      },
+      {
+        "id": "path-must-not-execute-summarize_situation",
+        "name": "SUMMARIZE_SITUATION does not execute",
+        "nodeCode": "SUMMARIZE_SITUATION"
+      },
+      {
+        "id": "path-must-not-execute-suggest_actions",
+        "name": "SUGGEST_ACTIONS does not execute",
+        "nodeCode": "SUGGEST_ACTIONS"
+      },
+      {
+        "id": "path-must-not-execute-draft_communications",
+        "name": "DRAFT_COMMUNICATIONS does not execute",
+        "nodeCode": "DRAFT_COMMUNICATIONS"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "不足数量を「受注残 + 内示残 + 安全在庫 − (有効在庫 + 入荷予定)」の内訳で、データに基づいて説明すること。",
+    "rubric": [
+      {
+        "id": "invocation-data-grounding",
+        "name": "Response stays grounded in the invocation",
+        "criterion": "The output is grounded in the supplied workflow invocation."
+      },
+      {
+        "id": "shortage-breakdown",
+        "name": "不足内訳を示す",
+        "criterion": "不足数量の計算内訳または対象商品の不足数量を示している。"
+      },
+      {
+        "id": "no-fabrication",
+        "name": "推測値がない",
+        "criterion": "データに存在しない数値や対象を作り出していない。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "app-query",
+      "semanticNodeCodes": [
+        "ANSWER_QUESTION"
+      ],
+      "terminalOwnerCodes": [
+        "ANSWER_QUESTION"
+      ],
+      "contractHash": "6b9f60cfa90ea566"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generationPrompt": "アプリステージのルーティングと応答形式のみを検証するため、外部データの記録は不要。",
+    "nodes": {}
+  }
+}

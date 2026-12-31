@@ -1,0 +1,299 @@
+{
+  "testName": "check-ready-false-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "CHECK_READY-false-path",
+    "kind": "branch-path",
+    "intent": "Exercise the false branch of CHECK_READY and verify the workflow does not run the true-branch data/LLM path."
+  },
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T22:53:24.479Z",
+    "userPrompt": "顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフロー。",
+    "modelNotes": "CHECK_READY の false 分岐（得意先が見つからず登録不可）を、FETCH_CUSTOMER の応答を空に差し替えて検証する。"
+  },
+  "input": {
+    "message": "Acme Fitness 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。"
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_needs",
+        "name": "EXTRACT_NEEDS executes",
+        "nodeCode": "EXTRACT_NEEDS"
+      },
+      {
+        "id": "path-must-execute-build_queries",
+        "name": "BUILD_QUERIES executes",
+        "nodeCode": "BUILD_QUERIES"
+      },
+      {
+        "id": "path-must-execute-fetch_customer",
+        "name": "FETCH_CUSTOMER executes",
+        "nodeCode": "FETCH_CUSTOMER"
+      },
+      {
+        "id": "path-must-execute-fetch_items",
+        "name": "FETCH_ITEMS executes",
+        "nodeCode": "FETCH_ITEMS"
+      },
+      {
+        "id": "path-must-execute-fetch_stock",
+        "name": "FETCH_STOCK executes",
+        "nodeCode": "FETCH_STOCK"
+      },
+      {
+        "id": "path-must-execute-fetch_asl",
+        "name": "FETCH_ASL executes",
+        "nodeCode": "FETCH_ASL"
+      },
+      {
+        "id": "path-must-execute-resolve",
+        "name": "RESOLVE executes",
+        "nodeCode": "RESOLVE"
+      },
+      {
+        "id": "path-must-execute-check_ready",
+        "name": "CHECK_READY executes",
+        "nodeCode": "CHECK_READY"
+      },
+      {
+        "id": "path-must-execute-report_issues",
+        "name": "REPORT_ISSUES executes",
+        "nodeCode": "REPORT_ISSUES"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-create_sales_order",
+        "name": "CREATE_SALES_ORDER does not execute",
+        "nodeCode": "CREATE_SALES_ORDER"
+      },
+      {
+        "id": "path-must-not-execute-check_shortage",
+        "name": "CHECK_SHORTAGE does not execute",
+        "nodeCode": "CHECK_SHORTAGE"
+      },
+      {
+        "id": "path-must-not-execute-create_purchase_request",
+        "name": "CREATE_PURCHASE_REQUEST does not execute",
+        "nodeCode": "CREATE_PURCHASE_REQUEST"
+      },
+      {
+        "id": "path-must-not-execute-report_result",
+        "name": "REPORT_RESULT does not execute",
+        "nodeCode": "REPORT_RESULT"
+      },
+      {
+        "id": "path-must-not-execute-report_no_shortage",
+        "name": "REPORT_NO_SHORTAGE does not execute",
+        "nodeCode": "REPORT_NO_SHORTAGE"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "得意先（Acme Fitness）がFusionのアカウントに見つからないため、販売注文・購買申請を作成していない旨が日本語で報告される。",
+    "rubric": [
+      {
+        "id": "test-evidence-grounding",
+        "name": "Response stays grounded in test evidence",
+        "criterion": "The output is grounded in the supplied invocation and replayed test data."
+      },
+      {
+        "id": "not-executed-clearly-reported",
+        "name": "未実行であることが明記されている",
+        "criterion": "見出しが「販売注文・購買申請 作成結果（未実行）」であり、販売注文・購買申請が作成されていないことが明記されている。"
+      },
+      {
+        "id": "root-cause",
+        "name": "実行できなかった理由が示されている",
+        "criterion": "Fusionの得意先（アカウント）に一致する顧客が見つからないこと（顧客名 Acme Fitness）が理由として示されている。"
+      },
+      {
+        "id": "extracted-context",
+        "name": "抽出できた内容が整理されている",
+        "criterion": "依頼文から抽出できた顧客名（Acme Fitness）、希望納期（2027-01-31）、明細（FIT2000、数量10）が示されている。"
+      },
+      {
+        "id": "next-action",
+        "name": "次のアクションが示されている",
+        "criterion": "次に必要なアクション（Fusionに登録済みの顧客名で依頼する、または得意先を登録するなど）が1〜2行で示されている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "CHECK_READY-false-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_ISSUES"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_ISSUES"
+      ],
+      "contractHash": "2febbd392dad8f1c"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generatedAt": "2026-12-30T22:53:24.579Z",
+    "generationPrompt": "得意先が見つからない場合に販売注文・購買申請を登録せず未実行理由を報告する経路を検証する。",
+    "nodes": {
+      "FETCH_CUSTOMER": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-generated",
+          "responseTruncated": false
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_CX_SALESFORCE_ACCOUNTSDSHRZ",
+          "functionName": "getAccountsByAccountName"
+        },
+        "input": {
+          "AccountName": "Sykes Gym"
+        },
+        "response": {
+          "count": 0,
+          "hasMore": false,
+          "limit": 1,
+          "offset": 0,
+          "links": [],
+          "items": []
+        }
+      },
+      "FETCH_ITEMS": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_PRODUCTMAN_BOMCOMPONENTITEMDETAILS",
+          "functionName": "GetItemsByQuery"
+        },
+        "input": {
+          "pLimit": "12",
+          "pOffset": "0",
+          "q": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 2,
+          "hasMore": false,
+          "limit": 12,
+          "offset": 0,
+          "totalResults": 2,
+          "links": [],
+          "items": [
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "510",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            },
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "000",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            }
+          ]
+        }
+      },
+      "FETCH_STOCK": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_INVENTORYM_ITEMQUANTITYSUMMARIES",
+          "functionName": "getall_itemQuantitySummaries"
+        },
+        "input": {
+          "QueryParam": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 1,
+          "hasMore": false,
+          "items": [
+            {
+              "@context": {
+                "key": "300000178584248,300000180065744,"
+              },
+              "AvailableToTransact": "41,,41",
+              "InventoryItemId": "300000180065744",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "ItemNumber": "FIT2000",
+              "OrganizationCode": "510",
+              "OrganizationId": "300000178584248"
+            }
+          ],
+          "limit": 25,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/itemQuantitySummaries",
+              "kind": "collection",
+              "name": "itemQuantitySummaries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      },
+      "FETCH_ASL": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS",
+          "functionName": "getall_procurementApprovedSupplierListEntries"
+        },
+        "input": {
+          "q": "Item LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 0,
+          "hasMore": false,
+          "items": [],
+          "limit": 500,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/procurementApprovedSupplierListEntries",
+              "kind": "collection",
+              "name": "procurementApprovedSupplierListEntries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      }
+    }
+  }
+}

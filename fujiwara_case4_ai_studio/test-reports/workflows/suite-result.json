@@ -1,0 +1,1255 @@
+{
+  "status": "passed",
+  "dataSource": "file",
+  "evaluationMode": "hybrid",
+  "startedAt": "2026-12-30T22:54:01.972Z",
+  "finishedAt": "2026-12-30T22:54:49.141Z",
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "needsJudge": 0
+  },
+  "filters": {},
+  "results": [
+    {
+      "testFile": "test/workflows/auto_so_pr_from_needs_fusion/primary-path.json",
+      "testName": "primary-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "primary-path",
+        "kind": "primary-path",
+        "intent": "Record representative environment data once, replay it from the test file, and verify the primary workflow path and final output."
+      },
+      "scenarioId": "primary-path",
+      "scenarioKind": "primary-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 0,
+      "purpose": "顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフロー。",
+      "displayPurpose": "Record representative environment data once, replay it from the test file, and v...",
+      "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+      "workflow": {
+        "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+        "status": "DRAFT",
+        "version": 94603446
+      },
+      "status": "passed",
+      "input": {
+        "message": "Sykes Gym 向けに FIT2000 を 100台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "remote",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+            "passed": true,
+            "notes": "Output matches invocation request for Sykes Gym, FIT2000 100 units, required date 2027-01-31, and uses replayed runtime data including sales order and purchase request details.",
+            "assertionId": "test-evidence-grounding",
+            "assertionName": "Response stays grounded in test evidence"
+          },
+          {
+            "criterion": "Fusionの受注番号（登録応答のOrderNumberやOrderKeyなど）、顧客名（Sykes Gym）、事業単位（Supremo US Business Unit）、通貨（USD）、希望納期（2027-01-31）、明細件数1件、合計数量100、登録ステータスが示されている。",
+            "passed": true,
+            "notes": "Sales order section shows OrderNumber 98566, customer Sykes Gym (22108), business unit Supremo US Business Unit, currency USD, required date 2027-01-31, 1 line item, total quantity 100 Ea, and registration status '登録済み（明細ステータス：NOT_STARTED）'.",
+            "assertionId": "sales-order-registration",
+            "assertionName": "販売注文の登録結果が示されている"
+          },
+          {
+            "criterion": "FIT2000（数量100、品名 FIT 2000 Treadmill、引当可能在庫41、不足59）が表形式で示されている。",
+            "passed": true,
+            "notes": "Sales order line table includes FIT2000, quantity 100, item name 'FIT 2000 Treadmill', available stock 41, shortage 59, all in a table format.",
+            "assertionId": "sales-order-lines",
+            "assertionName": "販売注文明細と在庫照合結果が表で示されている"
+          },
+          {
+            "criterion": "Fusionの購買申請番号（登録応答のRequisitionなどの値）、購買事業単位（Supremo US Business Unit）、明細（FIT2000 不足59、品目定価1800、通貨USD）が示されている。",
+            "passed": true,
+            "notes": "Purchase request section shows Requisition number 381718, preparer Laura Petrova, purchasing BU Supremo US Business Unit, estimated amount 106,200 USD, status Incomplete, and line item FIT2000 shortage 59, price 1800, currency USD, supplier '未設定'.",
+            "assertionId": "purchase-requisition-registration",
+            "assertionName": "購買申請の登録結果が示されている"
+          },
+          {
+            "criterion": "不足数（59）が今回注文数量100と引当可能在庫41の差で算出されたことが説明され、FIT2000はSupremo US Business Unitの購買先（ASL）に登録がないため仕入先未設定で購買申請を作成した旨の注意が示されている。",
+            "passed": true,
+            "notes": "Explanation states shortage 59 calculated as order quantity 100 minus available stock 41. Attention notes mention FIT2000 is not registered in Supremo US Business Unit's ASL, so purchase request created with supplier unset.",
+            "assertionId": "shortage-rationale-and-warnings",
+            "assertionName": "不足数の根拠と仕入先未登録の注意が示されている"
+          },
+          {
+            "criterion": "登録応答から取得できない値は未取得と扱われ、データに無い値を創作しておらず、最後に次のアクションが1〜2行で示されている。",
+            "passed": true,
+            "notes": "No fabricated data detected; all values correspond to registration responses or warnings. Next action is clearly stated in 1-2 lines advising to verify purchase request supplier, contents, and related sales order number.",
+            "assertionId": "no-fabricated-values-and-next-actions",
+            "assertionName": "未取得値の扱いと次のアクションが示されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "The output fully meets all rubric criteria, accurately reflecting invocation input and replayed data with clear tables, explanations, warnings, and next steps.",
+        "attachedAt": "2026-12-30T22:54:21.233Z"
+      },
+      "testData": {
+        "capturePolicy": "record-now",
+        "captureModes": {
+          "FETCH_CUSTOMER": "model-compacted",
+          "FETCH_ITEMS": "model-compacted",
+          "FETCH_STOCK": "raw",
+          "FETCH_ASL": "raw",
+          "CREATE_SALES_ORDER": "model-compacted",
+          "CREATE_PURCHASE_REQUEST": "model-compacted"
+        },
+        "nodes": {
+          "FETCH_CUSTOMER": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 1,
+            "responseBytes": 210
+          },
+          "FETCH_ITEMS": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 2,
+            "responseBytes": 473
+          },
+          "FETCH_STOCK": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "raw",
+            "responseTruncated": false,
+            "itemCount": 1,
+            "responseBytes": 506
+          },
+          "FETCH_ASL": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "raw",
+            "responseTruncated": false,
+            "itemCount": 0,
+            "responseBytes": 297
+          },
+          "CREATE_SALES_ORDER": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "responseBytes": 868
+          },
+          "CREATE_PURCHASE_REQUEST": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "responseBytes": 1171
+          }
+        }
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_needs",
+            "name": "EXTRACT_NEEDS executes",
+            "nodeCode": "EXTRACT_NEEDS"
+          },
+          {
+            "id": "path-must-execute-build_queries",
+            "name": "BUILD_QUERIES executes",
+            "nodeCode": "BUILD_QUERIES"
+          },
+          {
+            "id": "path-must-execute-fetch_customer",
+            "name": "FETCH_CUSTOMER executes",
+            "nodeCode": "FETCH_CUSTOMER"
+          },
+          {
+            "id": "path-must-execute-fetch_items",
+            "name": "FETCH_ITEMS executes",
+            "nodeCode": "FETCH_ITEMS"
+          },
+          {
+            "id": "path-must-execute-fetch_stock",
+            "name": "FETCH_STOCK executes",
+            "nodeCode": "FETCH_STOCK"
+          },
+          {
+            "id": "path-must-execute-fetch_asl",
+            "name": "FETCH_ASL executes",
+            "nodeCode": "FETCH_ASL"
+          },
+          {
+            "id": "path-must-execute-resolve",
+            "name": "RESOLVE executes",
+            "nodeCode": "RESOLVE"
+          },
+          {
+            "id": "path-must-execute-check_ready",
+            "name": "CHECK_READY executes",
+            "nodeCode": "CHECK_READY"
+          },
+          {
+            "id": "path-must-execute-create_sales_order",
+            "name": "CREATE_SALES_ORDER executes",
+            "nodeCode": "CREATE_SALES_ORDER"
+          },
+          {
+            "id": "path-must-execute-check_shortage",
+            "name": "CHECK_SHORTAGE executes",
+            "nodeCode": "CHECK_SHORTAGE"
+          },
+          {
+            "id": "path-must-execute-create_purchase_request",
+            "name": "CREATE_PURCHASE_REQUEST executes",
+            "nodeCode": "CREATE_PURCHASE_REQUEST"
+          },
+          {
+            "id": "path-must-execute-report_result",
+            "name": "REPORT_RESULT executes",
+            "nodeCode": "REPORT_RESULT"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-report_issues",
+            "name": "REPORT_ISSUES does not execute",
+            "nodeCode": "REPORT_ISSUES"
+          },
+          {
+            "id": "path-must-not-execute-report_no_shortage",
+            "name": "REPORT_NO_SHORTAGE does not execute",
+            "nodeCode": "REPORT_NO_SHORTAGE"
+          }
+        ]
+      },
+      "durationMs": 12363,
+      "workflowTimeMs": 9417,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_RESULT"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_RESULT"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 12363,
+        "workflowTimeMs": 9417,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 2450,
+            "outputTokens": 1162,
+            "totalTokens": 3612,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_NEEDS": {
+              "inputTokens": 713,
+              "outputTokens": 266,
+              "totalTokens": 979,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_RESULT": {
+              "inputTokens": 1737,
+              "outputTokens": 896,
+              "totalTokens": 2633,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_NEEDS": {
+            "totalNodeTime": 2713,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 2665,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 713,
+                "outputTokens": 266,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の受注・購買業務を支援する業務アシスタントです。顧客の依頼文から、販売注文と購買申請の作成に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の顧客ニーズの記述から、販売注文の作成に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\nSykes Gym 向けに FIT2000 を 100台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\\n\\n抽出要件:\\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\\n4. items: 注文する商品ごとの配列。\\n   - itemNumber: 依頼文に書かれた品目番号・型番（例: FIT3205、FIT 3205 のような空白入りはそのまま）。記載が無ければ空文字。\\n   - itemName: 依頼文に書かれた商品名をそのまま入れる。商品マスタの名称への変換や補完はしない。\\n   - quantity: 1 以上の数値。\\n5. 商品名・品目番号が読み取れない明細、または数量が読み取れない明細は items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\\n6. 通貨は USD 固定。単価・金額・在庫はこの段階では算出しない。\\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"customerName\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"requiredDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"items\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"properties\\\": {\\n          \\\"itemNumber\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"itemName\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"quantity\\\": {\\n            \\\"type\\\": \\\"number\\\"\\n          }\\n        },\\n        \\\"required\\\": [\\n          \\\"itemName\\\",\\n          \\\"quantity\\\"\\n        ]\\n      }\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"customerName\\\",\\n    \\\"items\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0ccbdbc79f765c49016b358b8d759487d1af979b68fd2f1523\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0ccbdbc79f765c49016b358b8f2f7887d18a170d87eeec32f0\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"customerName\\\":\\\"Sykes Gym\\\",\\\"requiredDate\\\":\\\"2027-01-31\\\",\\\"notes\\\":\\\"在庫が足りない分は購買申請も作成\\\",\\\"items\\\":[{\\\"itemNumber\\\":\\\"FIT2000\\\",\\\"itemName\\\":\\\"FIT2000\\\",\\\"quantity\\\":100}]}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 979,\n    \"input_tokens\" : 713,\n    \"output_tokens\" : 266\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798671245,\n  \"completed_at\" : 1798671247\n}"
+              }
+            ],
+            "llmCallTimeMs": 2665
+          },
+          "FETCH_CUSTOMER": {
+            "totalNodeTime": 13,
+            "details": []
+          },
+          "FETCH_ITEMS": {
+            "totalNodeTime": 12,
+            "details": []
+          },
+          "FETCH_STOCK": {
+            "totalNodeTime": 95,
+            "details": []
+          },
+          "FETCH_ASL": {
+            "totalNodeTime": 19,
+            "details": []
+          },
+          "CREATE_SALES_ORDER": {
+            "totalNodeTime": 14,
+            "details": []
+          },
+          "CREATE_PURCHASE_REQUEST": {
+            "totalNodeTime": 14,
+            "details": []
+          },
+          "REPORT_RESULT": {
+            "totalNodeTime": 6537,
+            "details": [
+              {
+                "index": 21,
+                "timeTaken": 6504,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 1737,
+                "outputTokens": 896,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の販売・購買業務を支援する業務アシスタントです。実行結果を日本語の業務レポートとして簡潔に報告します。与えられたデータに無い値は創作せず「未取得」と書きます。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"次の実行結果を、日本語の業務レポートとしてまとめてください。\\n\\n顧客ニーズの原文:\\nSykes Gym 向けに FIT2000 を 100台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\\n\\nFusion のマスタ・在庫照合結果:\\n{\\\"ready\\\":true,\\\"requestedDateIso\\\":\\\"2027-01-31T00:00:00Z\\\",\\\"salesOrderLines\\\":[{\\\"ProductId\\\":\\\"300000180065744\\\",\\\"OrderedQuantity\\\":100,\\\"OrderedUOMCode\\\":\\\"Ea\\\",\\\"LineKey\\\":\\\"-1\\\"}],\\\"issues\\\":[],\\\"warnings\\\":[\\\"品目 FIT2000 は Supremo US Business Unit の購買先（ASL）に登録がありません。購買申請は仕入先未設定で作成します。\\\"],\\\"customer\\\":{\\\"partyId\\\":100000471905962,\\\"partyNumber\\\":\\\"22108\\\",\\\"organizationName\\\":\\\"Sykes Gym\\\",\\\"salesProfileNumber\\\":\\\"282468\\\",\\\"salesProfileStatus\\\":\\\"ACTIVE\\\",\\\"businessUnitName\\\":\\\"Supremo US Business Unit\\\",\\\"currency\\\":\\\"USD\\\"},\\\"requiredDate\\\":\\\"2027-01-31\\\",\\\"notes\\\":\\\"在庫が足りない分は購買申請も作成\\\",\\\"lines\\\":[{\\\"lineNo\\\":1,\\\"requestedItemNumber\\\":\\\"FIT2000\\\",\\\"itemNumber\\\":\\\"FIT2000\\\",\\\"itemId\\\":\\\"300000180065744\\\",\\\"itemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"itemName\\\":\\\"FIT2000\\\",\\\"uom\\\":\\\"Ea\\\",\\\"listPrice\\\":1800,\\\"lifecycle\\\":\\\"Production\\\",\\\"quantity\\\":100,\\\"available\\\":41,\\\"shortage\\\":59,\\\"organizations\\\":[\\\"510\\\"],\\\"supplier\\\":null,\\\"matched\\\":true}],\\\"hasShortage\\\":true,\\\"salesOrder\\\":{\\\"sourceNumber\\\":\\\"AI4-SO-20261230225407\\\",\\\"orderDate\\\":\\\"2026-12-30\\\",\\\"requestedShipDate\\\":\\\"2027-01-31\\\",\\\"currency\\\":\\\"USD\\\",\\\"businessUnitName\\\":\\\"Supremo US Business Unit\\\",\\\"lineCount\\\":1,\\\"totalQuantity\\\":100},\\\"purchaseRequest\\\":{\\\"preparerName\\\":\\\"Laura Petrova\\\",\\\"requisitioningBU\\\":\\\"Supremo US Business Unit\\\",\\\"currency\\\":\\\"USD\\\",\\\"lineCount\\\":1,\\\"estimatedAmount\\\":106200},\\\"purchaseRequestPayload\\\":\\\"{\\\\\\\"PreparerId\\\\\\\":100000471765125,\\\\\\\"RequisitioningBUId\\\\\\\":300000180010546,\\\\\\\"SourceApplicationCode\\\\\\\":\\\\\\\"PWA\\\\\\\",\\\\\\\"ExternallyManagedFlag\\\\\\\":false,\\\\\\\"Description\\\\\\\":\\\\\\\"在庫不足分の購買申請（販売注文 AI4-SO-20261230225407）\\\\\\\",\\\\\\\"lines\\\\\\\":[{\\\\\\\"RequisitionLineSource\\\\\\\":\\\\\\\"CATALOG\\\\\\\",\\\\\\\"ItemId\\\\\\\":\\\\\\\"300000180065744\\\\\\\",\\\\\\\"ItemDescription\\\\\\\":\\\\\\\"FIT 2000 Treadmill\\\\\\\",\\\\\\\"CategoryId\\\\\\\":300000047292805,\\\\\\\"LineTypeId\\\\\\\":\\\\\\\"1\\\\\\\",\\\\\\\"Quantity\\\\\\\":\\\\\\\"59\\\\\\\",\\\\\\\"Price\\\\\\\":\\\\\\\"1800\\\\\\\",\\\\\\\"CurrencyCode\\\\\\\":\\\\\\\"USD\\\\\\\",\\\\\\\"UOMCode\\\\\\\":\\\\\\\"zzu\\\\\\\",\\\\\\\"DestinationTypeCode\\\\\\\":\\\\\\\"INVENTORY\\\\\\\",\\\\\\\"DestinationOrganizationId\\\\\\\":300000178584248,\\\\\\\"DeliverToLocationId\\\\\\\":300000180010715,\\\\\\\"RequesterId\\\\\\\":100000471765125,\\\\\\\"SourceTypeCode\\\\\\\":\\\\\\\"EXTERNAL\\\\\\\",\\\\\\\"RequestedDeliveryDate\\\\\\\":\\\\\\\"2027-01-31\\\\\\\",\\\\\\\"NoteToSupplier\\\\\\\":\\\\\\\"AI自動生成: 販売注文 AI4-SO-20261230225407 の在庫不足分 / 品目 FIT2000\\\\\\\"}]}\\\"}\\n\\n販売注文の登録結果:\\n{\\\"HeaderId\\\":\\\"300000343980360\\\",\\\"OrderNumber\\\":\\\"98566\\\",\\\"PricingDate\\\":null,\\\"billToCustomer\\\":{\\\"count\\\":1,\\\"hasMore\\\":false,\\\"limit\\\":1,\\\"offset\\\":0,\\\"links\\\":[],\\\"items\\\":[{\\\"CustomerAccountId\\\":\\\"300000180483114\\\",\\\"PartyId\\\":\\\"100000471905962\\\",\\\"SiteUseId\\\":\\\"300000180483118\\\"}]},\\\"shipToCustomer\\\":{\\\"count\\\":1,\\\"hasMore\\\":false,\\\"limit\\\":1,\\\"offset\\\":0,\\\"links\\\":[],\\\"items\\\":[{\\\"PartyId\\\":\\\"100000471905962\\\",\\\"SiteId\\\":\\\"300000180483116\\\",\\\"ContactId\\\":\\\"100000471906855\\\"}]},\\\"lines\\\":{\\\"count\\\":1,\\\"hasMore\\\":false,\\\"limit\\\":1,\\\"offset\\\":0,\\\"links\\\":[],\\\"items\\\":[{\\\"FulfillLineId\\\":\\\"300000343980364\\\",\\\"FulfillLineNumber\\\":\\\"1\\\",\\\"LineId\\\":\\\"300000343980363\\\",\\\"ProductId\\\":\\\"300000180065744\\\",\\\"OrderedQuantity\\\":\\\"100\\\",\\\"OrderedUOMCode\\\":\\\"Ea\\\",\\\"TransactionLineTypeCode\\\":\\\"ORA_BUY\\\",\\\"StatusCode\\\":\\\"NOT_STARTED\\\",\\\"SourceTransactionLineNumber\\\":\\\"1\\\",\\\"SourceTransactionScheduleId\\\":\\\"1\\\",\\\"SourceTransactionSystem\\\":\\\"OPS\\\",\\\"SourceTransactionNumber\\\":\\\"98566\\\"}]}}\\n\\n購買申請の登録結果:\\n{\\\"RequisitionHeaderId\\\":\\\"300000343980407\\\",\\\"Requisition\\\":\\\"381718\\\",\\\"DocumentStatus\\\":\\\"Incomplete\\\",\\\"DocumentStatusCode\\\":\\\"INCOMPLETE\\\",\\\"Preparer\\\":\\\"Laura Petrova\\\",\\\"PreparerId\\\":\\\"100000471765125\\\",\\\"PreparerEmail\\\":\\\"laura.petrova_eqkz-dev20@oraclepdemos.com\\\",\\\"RequisitioningBU\\\":\\\"Supremo US Business Unit\\\",\\\"RequisitioningBUId\\\":\\\"300000180010546\\\",\\\"SourceApplicationCode\\\":\\\"PWA\\\",\\\"Description\\\":\\\"在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）\\\",\\\"CreationDate\\\":\\\"2026-12-30T22:50:46+00:00\\\",\\\"ExternallyManagedFlag\\\":false,\\\"lines\\\":{\\\"count\\\":1,\\\"hasMore\\\":false,\\\"limit\\\":1,\\\"offset\\\":0,\\\"links\\\":[],\\\"items\\\":[{\\\"LineNumber\\\":\\\"1\\\",\\\"Item\\\":\\\"FIT2000\\\",\\\"ItemId\\\":\\\"300000180065744\\\",\\\"ItemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"Quantity\\\":\\\"59\\\",\\\"Price\\\":\\\"1800\\\",\\\"CurrencyCode\\\":\\\"USD\\\",\\\"UOMCode\\\":\\\"zzu\\\",\\\"LineTypeId\\\":\\\"1\\\",\\\"RequisitionLineSource\\\":\\\"CATALOG\\\",\\\"DestinationTypeCode\\\":\\\"INVENTORY\\\",\\\"DestinationOrganizationId\\\":\\\"300000178584248\\\",\\\"CategoryId\\\":\\\"300000047292805\\\",\\\"CategoryName\\\":\\\"Miscellaneous\\\",\\\"RequestedDeliveryDate\\\":\\\"2027-01-31\\\",\\\"DeliverToLocationId\\\":\\\"300000180010715\\\",\\\"LineStatus\\\":\\\"INCOMPLETE\\\",\\\"NoteToSupplier\\\":\\\"AI自動生成: 販売注文 AI4-SO-20261230225044 の在庫不足分 / 品目 FIT2000\\\"}]}}\\n\\nレポート要件:\\n- 見出しは「販売注文・購買申請 作成結果」とする。\\n- 「販売注文」節に、Fusion の受注番号（OrderNumber や OrderKey などの応答値）、顧客名（顧客番号）、事業単位、注文日、希望納期、通貨、明細件数、合計数量、登録ステータスを示す。\\n- 販売注文明細は表形式で、No、品目コード、品名、数量、単位、引当可能在庫、不足数を示す。\\n- 「購買申請」節に、Fusion の申請番号（Requisition などの応答値）、作成者、購買事業単位、明細（品目コード・品名・不足数量・品目定価・通貨・仕入先名）、見積合計金額、ステータスを表形式で示す。\\n- 在庫不足の判定根拠（不足数 = 今回注文数量 − 引当可能在庫）を 1〜2 行で説明する。在庫数そのものは照合結果に含まれないため記載しない。\\n- 照合結果に警告がある場合は「注意事項」として示す。\\n- 登録結果が失敗・エラーを含む場合は、その内容と次のアクションを明記する。\\n- 最後に「次のアクション」を 1〜2 行で示す。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_07c2b4f76181f7a0016b358b903b8487d1a19aa82f8dafff8f\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_07c2b4f76181f7a0016b358b9372cc87d1bc57311532b5b9ac\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 販売注文・購買申請 作成結果\\n\\n## 販売注文\\n\\n| 項目 | 内容 |\\n|---|---|\\n| Fusion受注番号 | 98566 |\\n| 顧客名（顧客番号） | Sykes Gym（22108） |\\n| 事業単位 | Supremo US Business Unit |\\n| 注文日 | 2026-12-30 |\\n| 希望納期 | 2027-01-31 |\\n| 通貨 | USD |\\n| 明細件数 | 1件 |\\n| 合計数量 | 100 Ea |\\n| 登録ステータス | 登録済み（明細ステータス：NOT_STARTED） |\\n\\n### 販売注文明細\\n\\n| No | 品目コード | 品名 | 数量 | 単位 | 引当可能在庫 | 不足数 |\\n|---:|---|---|---:|---|---:|---:|\\n| 1 | FIT2000 | FIT 2000 Treadmill | 100 | Ea | 41 | 59 |\\n\\n不足数は、今回注文数量から引当可能在庫を差し引いて算出しています。\\n\\n## 購買申請\\n\\n| 項目 | 内容 |\\n|---|---|\\n| Fusion申請番号 | 381718 |\\n| 作成者 | Laura Petrova |\\n| 購買事業単位 | Supremo US Business Unit |\\n| 見積合計金額 | 106,200 USD |\\n| ステータス | Incomplete（未完了） |\\n\\n### 購買申請明細\\n\\n| 品目コード | 品名 | 不足数量 | 品目定価 | 通貨 | 仕入先名 |\\n|---|---|---:|---:|---|---|\\n| FIT2000 | FIT 2000 Treadmill | 59 | 1,800 | USD | 未設定 |\\n\\n## 注意事項\\n\\n- 品目 FIT2000 は、Supremo US Business Unit の購買先（ASL）に登録されていないため、仕入先未設定で購買申請を作成しています。\\n- 購買申請は登録されていますが、ステータスは「Incomplete（未完了）」です。また、購買申請の説明に記載された販売注文番号が、登録済み受注番号と一致していません。\\n\\n## 次のアクション\\n\\n購買申請 381718 の仕入先、内容および関連販売注文番号を確認し、申請を完成・承認可能な状態にしてください。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 2633,\n    \"input_tokens\" : 1737,\n    \"output_tokens\" : 896\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798671248,\n  \"completed_at\" : 1798671254\n}"
+              }
+            ],
+            "llmCallTimeMs": 6504
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_NEEDS": 1,
+          "FETCH_CUSTOMER": 1,
+          "FETCH_ITEMS": 1,
+          "FETCH_STOCK": 1,
+          "FETCH_ASL": 1,
+          "CREATE_SALES_ORDER": 1,
+          "CREATE_PURCHASE_REQUEST": 1,
+          "REPORT_RESULT": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 2450,
+            "outputTokenCount": 1162,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            713,
+            1737
+          ],
+          "outputTokens": [
+            266,
+            896
+          ],
+          "inputTokenCount": [
+            2450
+          ],
+          "outputTokenCount": [
+            1162
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 2450,
+              "outputTokenCount": 1162,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 販売注文・購買申請 作成結果\n\n## 販売注文\n\n| 項目 | 内容 |\n|---|---|\n| Fusion受注番号 | 98566 |\n| 顧客名（顧客番号） | Sykes Gym（22108） |\n| 事業単位 | Supremo US Business Unit |\n| 注文日 | 2026-12-30 |\n| 希望納期 | 2027-01-31 |\n| 通貨 | USD |\n| 明細件数 | 1件 |\n| 合計数量 | 100 Ea |\n| 登録ステータス | 登録済み（明細ステータス：NOT_STARTED） |\n\n### 販売注文明細\n\n| No | 品目コード | 品名 | 数量 | 単位 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---:|---:|\n| 1 | FIT2000 | FIT 2000 Treadmill | 100 | Ea | 41 | 59 |\n\n不足数は、今回注文数量から引当可能在庫を差し引いて算出しています。\n\n## 購買申請\n\n| 項目 | 内容 |\n|---|---|\n| Fusion申請番号 | 381718 |\n| 作成者 | Laura Petrova |\n| 購買事業単位 | Supremo US Business Unit |\n| 見積合計金額 | 106,200 USD |\n| ス...",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\primary-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\primary-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\primary-path\\result.html",
+      "startedAt": "2026-12-30T22:54:01.972Z",
+      "finishedAt": "2026-12-30T22:54:14.335Z"
+    },
+    {
+      "testFile": "test/workflows/auto_so_pr_from_needs_fusion/check-ready-false-path.json",
+      "testName": "check-ready-false-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "CHECK_READY-false-path",
+        "kind": "branch-path",
+        "intent": "Exercise the false branch of CHECK_READY and verify the workflow does not run the true-branch data/LLM path."
+      },
+      "scenarioId": "CHECK_READY-false-path",
+      "scenarioKind": "branch-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 8101,
+      "purpose": "顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフロー。",
+      "displayPurpose": "Exercise the false branch of CHECK_READY and verify the workflow does not run th...",
+      "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+      "workflow": {
+        "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+        "status": "DRAFT",
+        "version": 94603446
+      },
+      "status": "passed",
+      "input": {
+        "message": "Acme Fitness 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "remote",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+            "passed": true,
+            "notes": "Output references the customer 'Acme Fitness', item 'FIT2000', quantity 10, and date '2027-01-31' exactly as in the invocation and semantic runtime evidence.",
+            "assertionId": "test-evidence-grounding",
+            "assertionName": "Response stays grounded in test evidence"
+          },
+          {
+            "criterion": "見出しが「販売注文・購買申請 作成結果（未実行）」であり、販売注文・購買申請が作成されていないことが明記されている。",
+            "passed": true,
+            "notes": "The heading '# 販売注文・購買申請 作成結果（未実行）' is present and the text clearly states '販売注文・購買申請はいずれも作成されていません。'",
+            "assertionId": "not-executed-clearly-reported",
+            "assertionName": "未実行であることが明記されている"
+          },
+          {
+            "criterion": "Fusionの得意先（アカウント）に一致する顧客が見つからないこと（顧客名 Acme Fitness）が理由として示されている。",
+            "passed": true,
+            "notes": "The reason section states '- Fusion の得意先（アカウント）マスタに「Acme Fitness」と一致する顧客が見つかりませんでした。'",
+            "assertionId": "root-cause",
+            "assertionName": "実行できなかった理由が示されている"
+          },
+          {
+            "criterion": "依頼文から抽出できた顧客名（Acme Fitness）、希望納期（2027-01-31）、明細（FIT2000、数量10）が示されている。",
+            "passed": true,
+            "notes": "The extracted request content section lists 顧客名：Acme Fitness, 品目：FIT2000（FIT 2000 Treadmill）, 数量：10台, 希望納期：2027年1月31日.",
+            "assertionId": "extracted-context",
+            "assertionName": "抽出できた内容が整理されている"
+          },
+          {
+            "criterion": "次に必要なアクション（Fusionに登録済みの顧客名で依頼する、または得意先を登録するなど）が1〜2行で示されている。",
+            "passed": true,
+            "notes": "The next action section states: 'Fusion の得意先マスタ上の正式な顧客名またはアカウント情報を確認・指定してください。確認後、販売注文の登録を実行できます。' which is concise and actionable.",
+            "assertionId": "next-action",
+            "assertionName": "次のアクションが示されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "The output fully meets all rubric criteria, accurately reflecting the invocation and semantic evidence with clear explanation, extracted details, and next steps.",
+        "attachedAt": "2026-12-30T22:54:33.666Z"
+      },
+      "testData": {
+        "capturePolicy": "model-generated",
+        "captureModes": {
+          "FETCH_CUSTOMER": "model-generated",
+          "FETCH_ITEMS": "model-compacted",
+          "FETCH_STOCK": "raw",
+          "FETCH_ASL": "raw"
+        },
+        "nodes": {
+          "FETCH_CUSTOMER": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-generated",
+            "responseTruncated": false,
+            "itemCount": 0,
+            "responseBytes": 70
+          },
+          "FETCH_ITEMS": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 2,
+            "responseBytes": 473
+          },
+          "FETCH_STOCK": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "raw",
+            "responseTruncated": false,
+            "itemCount": 1,
+            "responseBytes": 506
+          },
+          "FETCH_ASL": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "raw",
+            "responseTruncated": false,
+            "itemCount": 0,
+            "responseBytes": 297
+          }
+        }
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_needs",
+            "name": "EXTRACT_NEEDS executes",
+            "nodeCode": "EXTRACT_NEEDS"
+          },
+          {
+            "id": "path-must-execute-build_queries",
+            "name": "BUILD_QUERIES executes",
+            "nodeCode": "BUILD_QUERIES"
+          },
+          {
+            "id": "path-must-execute-fetch_customer",
+            "name": "FETCH_CUSTOMER executes",
+            "nodeCode": "FETCH_CUSTOMER"
+          },
+          {
+            "id": "path-must-execute-fetch_items",
+            "name": "FETCH_ITEMS executes",
+            "nodeCode": "FETCH_ITEMS"
+          },
+          {
+            "id": "path-must-execute-fetch_stock",
+            "name": "FETCH_STOCK executes",
+            "nodeCode": "FETCH_STOCK"
+          },
+          {
+            "id": "path-must-execute-fetch_asl",
+            "name": "FETCH_ASL executes",
+            "nodeCode": "FETCH_ASL"
+          },
+          {
+            "id": "path-must-execute-resolve",
+            "name": "RESOLVE executes",
+            "nodeCode": "RESOLVE"
+          },
+          {
+            "id": "path-must-execute-check_ready",
+            "name": "CHECK_READY executes",
+            "nodeCode": "CHECK_READY"
+          },
+          {
+            "id": "path-must-execute-report_issues",
+            "name": "REPORT_ISSUES executes",
+            "nodeCode": "REPORT_ISSUES"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-create_sales_order",
+            "name": "CREATE_SALES_ORDER does not execute",
+            "nodeCode": "CREATE_SALES_ORDER"
+          },
+          {
+            "id": "path-must-not-execute-check_shortage",
+            "name": "CHECK_SHORTAGE does not execute",
+            "nodeCode": "CHECK_SHORTAGE"
+          },
+          {
+            "id": "path-must-not-execute-create_purchase_request",
+            "name": "CREATE_PURCHASE_REQUEST does not execute",
+            "nodeCode": "CREATE_PURCHASE_REQUEST"
+          },
+          {
+            "id": "path-must-not-execute-report_result",
+            "name": "REPORT_RESULT does not execute",
+            "nodeCode": "REPORT_RESULT"
+          },
+          {
+            "id": "path-must-not-execute-report_no_shortage",
+            "name": "REPORT_NO_SHORTAGE does not execute",
+            "nodeCode": "REPORT_NO_SHORTAGE"
+          }
+        ]
+      },
+      "durationMs": 7192,
+      "workflowTimeMs": 5669,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_ISSUES"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_ISSUES"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 7192,
+        "workflowTimeMs": 5669,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 1261,
+            "outputTokens": 621,
+            "totalTokens": 1882,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_NEEDS": {
+              "inputTokens": 713,
+              "outputTokens": 309,
+              "totalTokens": 1022,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_ISSUES": {
+              "inputTokens": 548,
+              "outputTokens": 312,
+              "totalTokens": 860,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_NEEDS": {
+            "totalNodeTime": 2944,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 2872,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 713,
+                "outputTokens": 309,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の受注・購買業務を支援する業務アシスタントです。顧客の依頼文から、販売注文と購買申請の作成に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の顧客ニーズの記述から、販売注文の作成に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\nAcme Fitness 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\\n\\n抽出要件:\\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\\n4. items: 注文する商品ごとの配列。\\n   - itemNumber: 依頼文に書かれた品目番号・型番（例: FIT3205、FIT 3205 のような空白入りはそのまま）。記載が無ければ空文字。\\n   - itemName: 依頼文に書かれた商品名をそのまま入れる。商品マスタの名称への変換や補完はしない。\\n   - quantity: 1 以上の数値。\\n5. 商品名・品目番号が読み取れない明細、または数量が読み取れない明細は items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\\n6. 通貨は USD 固定。単価・金額・在庫はこの段階では算出しない。\\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"customerName\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"requiredDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"items\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"properties\\\": {\\n          \\\"itemNumber\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"itemName\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"quantity\\\": {\\n            \\\"type\\\": \\\"number\\\"\\n          }\\n        },\\n        \\\"required\\\": [\\n          \\\"itemName\\\",\\n          \\\"quantity\\\"\\n        ]\\n      }\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"customerName\\\",\\n    \\\"items\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0d7f7541fec61b4c016b358b9f294887d1bead8482604e81ec\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0d7f7541fec61b4c016b358ba16f8c87d1b8780d2b236536c1\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"customerName\\\":\\\"Acme Fitness\\\",\\\"requiredDate\\\":\\\"2027-01-31\\\",\\\"notes\\\":\\\"在庫が足りない分は購買申請も作成してください。\\\",\\\"items\\\":[{\\\"itemNumber\\\":\\\"FIT2000\\\",\\\"itemName\\\":\\\"\\\",\\\"quantity\\\":10}]}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 1022,\n    \"input_tokens\" : 713,\n    \"output_tokens\" : 309\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798671263,\n  \"completed_at\" : 1798671265\n}"
+              }
+            ],
+            "llmCallTimeMs": 2872
+          },
+          "FETCH_CUSTOMER": {
+            "totalNodeTime": 46,
+            "details": []
+          },
+          "FETCH_ITEMS": {
+            "totalNodeTime": 12,
+            "details": []
+          },
+          "FETCH_STOCK": {
+            "totalNodeTime": 11,
+            "details": []
+          },
+          "FETCH_ASL": {
+            "totalNodeTime": 48,
+            "details": []
+          },
+          "REPORT_ISSUES": {
+            "totalNodeTime": 2608,
+            "details": [
+              {
+                "index": 16,
+                "timeTaken": 2575,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 548,
+                "outputTokens": 312,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の受注・購買業務を支援する業務アシスタントです。実行できなかった理由と、次に必要なアクションを日本語で簡潔に報告します。与えられたデータに無い値は創作しません。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"顧客ニーズの依頼文を処理しましたが、Fusion への登録を実行できませんでした。\\n\\n顧客ニーズの原文:\\nAcme Fitness 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\\n\\n抽出・照合結果:\\n{\\\"ready\\\":false,\\\"requestedDateIso\\\":\\\"2027-01-31T00:00:00Z\\\",\\\"salesOrderLines\\\":[],\\\"issues\\\":[\\\"Fusion の得意先（アカウント）に一致する顧客が見つかりません: Acme Fitness\\\"],\\\"warnings\\\":[],\\\"customer\\\":null,\\\"requiredDate\\\":\\\"2027-01-31\\\",\\\"notes\\\":\\\"在庫が足りない分は購買申請も作成してください。\\\",\\\"lines\\\":[{\\\"lineNo\\\":1,\\\"requestedItemNumber\\\":\\\"FIT2000\\\",\\\"itemNumber\\\":\\\"FIT2000\\\",\\\"itemId\\\":\\\"300000180065744\\\",\\\"itemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"itemName\\\":\\\"\\\",\\\"uom\\\":\\\"Ea\\\",\\\"listPrice\\\":1800,\\\"lifecycle\\\":\\\"Production\\\",\\\"quantity\\\":10,\\\"available\\\":41,\\\"shortage\\\":0,\\\"organizations\\\":[\\\"510\\\"],\\\"supplier\\\":null,\\\"matched\\\":true}],\\\"hasShortage\\\":false,\\\"salesOrder\\\":null,\\\"purchaseRequest\\\":null,\\\"purchaseRequestPayload\\\":\\\"\\\"}\\n\\nレポート要件:\\n- 見出しは「販売注文・購買申請 作成結果（未実行）」とする。\\n- 実行できなかった理由を箇条書きで示す（不足している顧客名・品目番号、Fusion の得意先・品目マスタに一致しない内容など）。\\n- 依頼文から抽出できた内容（顧客名、希望納期、明細）が分かる場合は整理して示す。\\n- 次に必要なアクションを 1〜2 行で示す。\\n- 販売注文・購買申請は作成されていないことを明記する。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_08d6a614dd69f47e016b358ba260e887d1a38d5f5c4eca5c02\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_08d6a614dd69f47e016b358ba33e7087d1b70ce1319b295489\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 販売注文・購買申請 作成結果（未実行）\\n\\n## 実行できなかった理由\\n- Fusion の得意先（アカウント）マスタに「Acme Fitness」と一致する顧客が見つかりませんでした。\\n- 品目「FIT2000」は Fusion の品目マスタに一致しています。在庫は41台で、依頼数量10台に対する不足はありません。\\n\\n## 抽出できた依頼内容\\n- 顧客名：Acme Fitness\\n- 品目：FIT2000（FIT 2000 Treadmill）\\n- 数量：10台\\n- 希望納期：2027年1月31日\\n- 在庫不足：なし（購買申請対象なし）\\n\\n## 次に必要なアクション\\nFusion の得意先マスタ上の正式な顧客名またはアカウント情報を確認・指定してください。確認後、販売注文の登録を実行できます。\\n\\n販売注文・購買申請はいずれも作成されていません。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 860,\n    \"input_tokens\" : 548,\n    \"output_tokens\" : 312\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798671266,\n  \"completed_at\" : 1798671268\n}"
+              }
+            ],
+            "llmCallTimeMs": 2575
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_NEEDS": 1,
+          "FETCH_CUSTOMER": 1,
+          "FETCH_ITEMS": 1,
+          "FETCH_STOCK": 1,
+          "FETCH_ASL": 1,
+          "REPORT_ISSUES": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 1261,
+            "outputTokenCount": 621,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            713,
+            548
+          ],
+          "outputTokens": [
+            309,
+            312
+          ],
+          "inputTokenCount": [
+            1261
+          ],
+          "outputTokenCount": [
+            621
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 1261,
+              "outputTokenCount": 621,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 販売注文・購買申請 作成結果（未実行）\n\n## 実行できなかった理由\n- Fusion の得意先（アカウント）マスタに「Acme Fitness」と一致する顧客が見つかりませんでした。\n- 品目「FIT2000」は Fusion の品目マスタに一致しています。在庫は41台で、依頼数量10台に対する不足はありません。\n\n## 抽出できた依頼内容\n- 顧客名：Acme Fitness\n- 品目：FIT2000（FIT 2000 Treadmill）\n- 数量：10台\n- 希望納期：2027年1月31日\n- 在庫不足：なし（購買申請対象なし）\n\n## 次に必要なアクション\nFusion の得意先マスタ上の正式な顧客名またはアカウント情報を確認・指定してください。確認後、販売注文の登録を実行できます。\n\n販売注文・購買申請はいずれも作成されていません。",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\check-ready-false-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\check-ready-false-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\check-ready-false-path\\result.html",
+      "startedAt": "2026-12-30T22:54:21.295Z",
+      "finishedAt": "2026-12-30T22:54:28.487Z"
+    },
+    {
+      "testFile": "test/workflows/auto_so_pr_from_needs_fusion/check-shortage-false-path.json",
+      "testName": "check-shortage-false-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "CHECK_SHORTAGE-false-path",
+        "kind": "branch-path",
+        "intent": "Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run the true-branch data/LLM path."
+      },
+      "scenarioId": "CHECK_SHORTAGE-false-path",
+      "scenarioKind": "branch-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 10101,
+      "purpose": "顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフロー。",
+      "displayPurpose": "Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run...",
+      "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+      "workflow": {
+        "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+        "status": "DRAFT",
+        "version": 94603446
+      },
+      "status": "passed",
+      "input": {
+        "message": "Sykes Gym 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "remote",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+            "passed": true,
+            "notes": "Output matches invocation request for Sykes Gym, FIT2000 10 units, 2027-01-31, and uses replayed data such as order number 98566 and stock availability.",
+            "assertionId": "test-evidence-grounding",
+            "assertionName": "Response stays grounded in test evidence"
+          },
+          {
+            "criterion": "見出しが「販売注文 作成結果」で、Fusionの受注番号（98566などの登録応答値）、顧客名（Sykes Gym）、事業単位（Supremo US Business Unit）、通貨（USD）、希望納期（2027-01-31）、明細件数1件、合計数量10、登録ステータスが示されている。",
+            "passed": true,
+            "notes": "The heading is '販売注文 作成結果'; Fusion受注番号 98566, 顧客名 Sykes Gym（22108）, 事業単位 Supremo US Business Unit, 通貨 USD, 希望納期 2027-01-31, 明細件数 1件, 合計数量 10台 (noted discrepancy), 登録ステータス 登録済み／フルフィルメント未開始 (NOT_STARTED) are all present.",
+            "assertionId": "sales-order-registration",
+            "assertionName": "販売注文の登録結果が示されている"
+          },
+          {
+            "criterion": "FIT2000（数量10、品名 FIT 2000 Treadmill、引当可能在庫500、不足0）が表形式で示されている。",
+            "passed": true,
+            "notes": "販売注文明細表に No 1, 品目コード FIT2000, 品名 FIT 2000 Treadmill, 数量 10, 単位 Ea, 引当可能在庫 充足, 不足数 0 が表形式で示されている.",
+            "assertionId": "sales-order-lines",
+            "assertionName": "販売注文明細と在庫照合結果が表で示されている"
+          },
+          {
+            "criterion": "在庫は全明細で足りているため購買申請は作成していないことが1〜2行で説明されている。",
+            "passed": true,
+            "notes": "本文に「在庫は必要数量を満たしているため、購買申請は作成していません。なお、購買申請対象となる不足はありません。」と1〜2行で明確に説明されている.",
+            "assertionId": "no-purchase-requisition",
+            "assertionName": "購買申請を作成していないことが説明されている"
+          },
+          {
+            "criterion": "登録応答から取得できない値は未取得と扱われ、データに無い値を創作しておらず、最後に次のアクションが1〜2行で示されている。",
+            "passed": true,
+            "notes": "注意事項で登録結果の明細数量が依頼数量と異なることを指摘し、創作はしていない。最後に『次のアクション』として受注数量確認と修正、出荷処理の進行が1〜2行で示されている.",
+            "assertionId": "no-fabricated-values-and-next-actions",
+            "assertionName": "未取得値の扱いと次のアクションが示されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "The output fully meets all rubric criteria, accurately reflecting invocation and replayed data, presenting all required fields and explanations in correct format without unsupported claims.",
+        "attachedAt": "2026-12-30T22:54:48.916Z"
+      },
+      "testData": {
+        "capturePolicy": "model-generated",
+        "captureModes": {
+          "FETCH_CUSTOMER": "model-compacted",
+          "FETCH_ITEMS": "model-compacted",
+          "FETCH_STOCK": "model-generated",
+          "FETCH_ASL": "raw",
+          "CREATE_SALES_ORDER": "model-compacted"
+        },
+        "nodes": {
+          "FETCH_CUSTOMER": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 1,
+            "responseBytes": 210
+          },
+          "FETCH_ITEMS": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "itemCount": 2,
+            "responseBytes": 473
+          },
+          "FETCH_STOCK": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-generated",
+            "responseTruncated": false,
+            "itemCount": 1,
+            "responseBytes": 263
+          },
+          "FETCH_ASL": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "raw",
+            "responseTruncated": false,
+            "itemCount": 0,
+            "responseBytes": 297
+          },
+          "CREATE_SALES_ORDER": {
+            "nodeType": "BO_FUNCTION",
+            "captureMode": "model-compacted",
+            "responseTruncated": true,
+            "responseBytes": 868
+          }
+        }
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_needs",
+            "name": "EXTRACT_NEEDS executes",
+            "nodeCode": "EXTRACT_NEEDS"
+          },
+          {
+            "id": "path-must-execute-build_queries",
+            "name": "BUILD_QUERIES executes",
+            "nodeCode": "BUILD_QUERIES"
+          },
+          {
+            "id": "path-must-execute-fetch_customer",
+            "name": "FETCH_CUSTOMER executes",
+            "nodeCode": "FETCH_CUSTOMER"
+          },
+          {
+            "id": "path-must-execute-fetch_items",
+            "name": "FETCH_ITEMS executes",
+            "nodeCode": "FETCH_ITEMS"
+          },
+          {
+            "id": "path-must-execute-fetch_stock",
+            "name": "FETCH_STOCK executes",
+            "nodeCode": "FETCH_STOCK"
+          },
+          {
+            "id": "path-must-execute-fetch_asl",
+            "name": "FETCH_ASL executes",
+            "nodeCode": "FETCH_ASL"
+          },
+          {
+            "id": "path-must-execute-resolve",
+            "name": "RESOLVE executes",
+            "nodeCode": "RESOLVE"
+          },
+          {
+            "id": "path-must-execute-check_ready",
+            "name": "CHECK_READY executes",
+            "nodeCode": "CHECK_READY"
+          },
+          {
+            "id": "path-must-execute-create_sales_order",
+            "name": "CREATE_SALES_ORDER executes",
+            "nodeCode": "CREATE_SALES_ORDER"
+          },
+          {
+            "id": "path-must-execute-check_shortage",
+            "name": "CHECK_SHORTAGE executes",
+            "nodeCode": "CHECK_SHORTAGE"
+          },
+          {
+            "id": "path-must-execute-report_no_shortage",
+            "name": "REPORT_NO_SHORTAGE executes",
+            "nodeCode": "REPORT_NO_SHORTAGE"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-report_issues",
+            "name": "REPORT_ISSUES does not execute",
+            "nodeCode": "REPORT_ISSUES"
+          },
+          {
+            "id": "path-must-not-execute-create_purchase_request",
+            "name": "CREATE_PURCHASE_REQUEST does not execute",
+            "nodeCode": "CREATE_PURCHASE_REQUEST"
+          },
+          {
+            "id": "path-must-not-execute-report_result",
+            "name": "REPORT_RESULT does not execute",
+            "nodeCode": "REPORT_RESULT"
+          }
+        ]
+      },
+      "durationMs": 9315,
+      "workflowTimeMs": 8174,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_NO_SHORTAGE"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_NO_SHORTAGE"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 9315,
+        "workflowTimeMs": 8174,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 1717,
+            "outputTokens": 958,
+            "totalTokens": 2675,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_NEEDS": {
+              "inputTokens": 713,
+              "outputTokens": 156,
+              "totalTokens": 869,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_NO_SHORTAGE": {
+              "inputTokens": 1004,
+              "outputTokens": 802,
+              "totalTokens": 1806,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_NEEDS": {
+            "totalNodeTime": 1760,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 1727,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 713,
+                "outputTokens": 156,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の受注・購買業務を支援する業務アシスタントです。顧客の依頼文から、販売注文と購買申請の作成に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の顧客ニーズの記述から、販売注文の作成に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\nSykes Gym 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\\n\\n抽出要件:\\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\\n4. items: 注文する商品ごとの配列。\\n   - itemNumber: 依頼文に書かれた品目番号・型番（例: FIT3205、FIT 3205 のような空白入りはそのまま）。記載が無ければ空文字。\\n   - itemName: 依頼文に書かれた商品名をそのまま入れる。商品マスタの名称への変換や補完はしない。\\n   - quantity: 1 以上の数値。\\n5. 商品名・品目番号が読み取れない明細、または数量が読み取れない明細は items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\\n6. 通貨は USD 固定。単価・金額・在庫はこの段階では算出しない。\\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"customerName\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"requiredDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"items\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"properties\\\": {\\n          \\\"itemNumber\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"itemName\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"quantity\\\": {\\n            \\\"type\\\": \\\"number\\\"\\n          }\\n        },\\n        \\\"required\\\": [\\n          \\\"itemName\\\",\\n          \\\"quantity\\\"\\n        ]\\n      }\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"customerName\\\",\\n    \\\"items\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_078efe6d63b571a5016b358bab4fc087d192a416eb78eec24c\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_078efe6d63b571a5016b358bac54e487d1a5429b054d253ffd\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"customerName\\\":\\\"Sykes Gym\\\",\\\"requiredDate\\\":\\\"2027-01-31\\\",\\\"notes\\\":\\\"在庫が足りない分は購買申請も作成する\\\",\\\"items\\\":[{\\\"itemNumber\\\":\\\"FIT2000\\\",\\\"itemName\\\":\\\"\\\",\\\"quantity\\\":10}]}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 869,\n    \"input_tokens\" : 713,\n    \"output_tokens\" : 156\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798671275,\n  \"completed_at\" : 1798671276\n}"
+              }
+            ],
+            "llmCallTimeMs": 1727
+          },
+          "FETCH_CUSTOMER": {
+            "totalNodeTime": 15,
+            "details": []
+          },
+          "FETCH_ITEMS": {
+            "totalNodeTime": 15,
+            "details": []
+          },
+          "FETCH_STOCK": {
+            "totalNodeTime": 14,
+            "details": []
+          },
+          "FETCH_ASL": {
+            "totalNodeTime": 14,
+            "details": []
+          },
+          "CREATE_SALES_ORDER": {
+            "totalNodeTime": 14,
+            "details": []
+          },
+          "REPORT_NO_SHORTAGE": {
+            "totalNodeTime": 6342,
+            "details": [
+              {
+                "index": 19,
+                "timeTaken": 6308,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 1004,
+                "outputTokens": 802,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはオラクルFusion（SCM）の販売・購買業務を支援する業務アシスタントです。実行結果を日本語の業務レポートとして簡潔に報告します。与えられたデータに無い値は創作せず「未取得」と書きます。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"次の実行結果を、日本語の業務レポートとしてまとめてください。\\n\\n顧客ニーズの原文:\\nSykes Gym 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\\n\\nFusion のマスタ・在庫照合結果:\\n{\\\"ready\\\":true,\\\"requestedDateIso\\\":\\\"2027-01-31T00:00:00Z\\\",\\\"salesOrderLines\\\":[{\\\"ProductId\\\":\\\"300000180065744\\\",\\\"OrderedQuantity\\\":10,\\\"OrderedUOMCode\\\":\\\"Ea\\\",\\\"LineKey\\\":\\\"-1\\\"}],\\\"issues\\\":[],\\\"warnings\\\":[],\\\"customer\\\":{\\\"partyId\\\":100000471905962,\\\"partyNumber\\\":\\\"22108\\\",\\\"organizationName\\\":\\\"Sykes Gym\\\",\\\"salesProfileNumber\\\":\\\"282468\\\",\\\"salesProfileStatus\\\":\\\"ACTIVE\\\",\\\"businessUnitName\\\":\\\"Supremo US Business Unit\\\",\\\"currency\\\":\\\"USD\\\"},\\\"requiredDate\\\":\\\"2027-01-31\\\",\\\"notes\\\":\\\"在庫が足りない分は購買申請も作成する\\\",\\\"lines\\\":[{\\\"lineNo\\\":1,\\\"requestedItemNumber\\\":\\\"FIT2000\\\",\\\"itemNumber\\\":\\\"FIT2000\\\",\\\"itemId\\\":\\\"300000180065744\\\",\\\"itemDescription\\\":\\\"FIT 2000 Treadmill\\\",\\\"itemName\\\":\\\"\\\",\\\"uom\\\":\\\"Ea\\\",\\\"listPrice\\\":1800,\\\"lifecycle\\\":\\\"Production\\\",\\\"quantity\\\":10,\\\"available\\\":500,\\\"shortage\\\":0,\\\"organizations\\\":[\\\"510\\\"],\\\"supplier\\\":null,\\\"matched\\\":true}],\\\"hasShortage\\\":false,\\\"salesOrder\\\":{\\\"sourceNumber\\\":\\\"AI4-SO-20261230225436\\\",\\\"orderDate\\\":\\\"2026-12-30\\\",\\\"requestedShipDate\\\":\\\"2027-01-31\\\",\\\"currency\\\":\\\"USD\\\",\\\"businessUnitName\\\":\\\"Supremo US Business Unit\\\",\\\"lineCount\\\":1,\\\"totalQuantity\\\":10},\\\"purchaseRequest\\\":null,\\\"purchaseRequestPayload\\\":\\\"\\\"}\\n\\n販売注文の登録結果:\\n{\\\"HeaderId\\\":\\\"300000343980360\\\",\\\"OrderNumber\\\":\\\"98566\\\",\\\"PricingDate\\\":null,\\\"billToCustomer\\\":{\\\"count\\\":1,\\\"hasMore\\\":false,\\\"limit\\\":1,\\\"offset\\\":0,\\\"links\\\":[],\\\"items\\\":[{\\\"CustomerAccountId\\\":\\\"300000180483114\\\",\\\"PartyId\\\":\\\"100000471905962\\\",\\\"SiteUseId\\\":\\\"300000180483118\\\"}]},\\\"shipToCustomer\\\":{\\\"count\\\":1,\\\"hasMore\\\":false,\\\"limit\\\":1,\\\"offset\\\":0,\\\"links\\\":[],\\\"items\\\":[{\\\"PartyId\\\":\\\"100000471905962\\\",\\\"SiteId\\\":\\\"300000180483116\\\",\\\"ContactId\\\":\\\"100000471906855\\\"}]},\\\"lines\\\":{\\\"count\\\":1,\\\"hasMore\\\":false,\\\"limit\\\":1,\\\"offset\\\":0,\\\"links\\\":[],\\\"items\\\":[{\\\"FulfillLineId\\\":\\\"300000343980364\\\",\\\"FulfillLineNumber\\\":\\\"1\\\",\\\"LineId\\\":\\\"300000343980363\\\",\\\"ProductId\\\":\\\"300000180065744\\\",\\\"OrderedQuantity\\\":\\\"100\\\",\\\"OrderedUOMCode\\\":\\\"Ea\\\",\\\"TransactionLineTypeCode\\\":\\\"ORA_BUY\\\",\\\"StatusCode\\\":\\\"NOT_STARTED\\\",\\\"SourceTransactionLineNumber\\\":\\\"1\\\",\\\"SourceTransactionScheduleId\\\":\\\"1\\\",\\\"SourceTransactionSystem\\\":\\\"OPS\\\",\\\"SourceTransactionNumber\\\":\\\"98566\\\"}]}}\\n\\nレポート要件:\\n- 見出しは「販売注文 作成結果」とする。\\n- 「販売注文」節に、Fusion の受注番号（OrderNumber や OrderKey などの応答値）、顧客名（顧客番号）、事業単位、注文日、希望納期、通貨、明細件数、合計数量、登録ステータスを示す。\\n- 販売注文明細は表形式で、No、品目コード、品名、数量、単位、引当可能在庫、不足数を示す。\\n- 在庫は全明細で足りているため購買申請は作成していないことを 1〜2 行で説明する。在庫数そのものは照合結果に含まれないため記載しない。\\n- 照合結果に警告がある場合は「注意事項」として示す。\\n- 登録結果が失敗・エラーを含む場合は、その内容と次のアクションを明記する。\\n- 最後に「次のアクション」を 1〜2 行で示す。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0db82ef9acf630dd016b358bad483c87d198549adeef59931e\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0db82ef9acf630dd016b358bb0ec3487d1887d5c3e111eb795\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 販売注文 作成結果\\n\\n## 販売注文\\n\\n| 項目 | 内容 |\\n|---|---|\\n| Fusion受注番号 | 98566 |\\n| 顧客名（顧客番号） | Sykes Gym（22108） |\\n| 事業単位 | Supremo US Business Unit |\\n| 注文日 | 2026-12-30 |\\n| 希望納期 | 2027-01-31 |\\n| 通貨 | USD |\\n| 明細件数 | 1件 |\\n| 合計数量 | 10台（ただし、登録結果の明細数量は100台となっており不一致） |\\n| 登録ステータス | 登録済み／フルフィルメント未開始（NOT_STARTED） |\\n\\n## 販売注文明細\\n\\n| No | 品目コード | 品名 | 数量 | 単位 | 引当可能在庫 | 不足数 |\\n|---:|---|---|---:|---|---|---:|\\n| 1 | FIT2000 | FIT 2000 Treadmill | 10 | Ea | 充足 | 0 |\\n\\n在庫は必要数量を満たしているため、購買申請は作成していません。  \\nなお、購買申請対象となる不足はありません。\\n\\n## 注意事項\\n\\n登録結果の明細数量が依頼数量の10台ではなく、100台として返されています。受注番号98566の登録数量を確認し、必要に応じて修正してください。\\n\\n## 次のアクション\\n\\n受注番号98566の明細数量を確認し、10台でない場合は受注修正を実施してください。  \\n数量確認後、納期に向けた出荷処理を進めてください。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 1806,\n    \"input_tokens\" : 1004,\n    \"output_tokens\" : 802\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798671277,\n  \"completed_at\" : 1798671283\n}"
+              }
+            ],
+            "llmCallTimeMs": 6308
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_NEEDS": 1,
+          "FETCH_CUSTOMER": 1,
+          "FETCH_ITEMS": 1,
+          "FETCH_STOCK": 1,
+          "FETCH_ASL": 1,
+          "CREATE_SALES_ORDER": 1,
+          "REPORT_NO_SHORTAGE": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 1717,
+            "outputTokenCount": 958,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            713,
+            1004
+          ],
+          "outputTokens": [
+            156,
+            802
+          ],
+          "inputTokenCount": [
+            1717
+          ],
+          "outputTokenCount": [
+            958
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 1717,
+              "outputTokenCount": 958,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 販売注文 作成結果\n\n## 販売注文\n\n| 項目 | 内容 |\n|---|---|\n| Fusion受注番号 | 98566 |\n| 顧客名（顧客番号） | Sykes Gym（22108） |\n| 事業単位 | Supremo US Business Unit |\n| 注文日 | 2026-12-30 |\n| 希望納期 | 2027-01-31 |\n| 通貨 | USD |\n| 明細件数 | 1件 |\n| 合計数量 | 10台（ただし、登録結果の明細数量は100台となっており不一致） |\n| 登録ステータス | 登録済み／フルフィルメント未開始（NOT_STARTED） |\n\n## 販売注文明細\n\n| No | 品目コード | 品名 | 数量 | 単位 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---|---:|\n| 1 | FIT2000 | FIT 2000 Treadmill | 10 | Ea | 充足 | 0 |\n\n在庫は必要数量を満たしているため、購買申請は作成していません。  \nなお、購買申請対象となる不足はありません。\n\n## 注意事項\n\n登録結果の明細数量が依頼数量の10台ではなく、100台として返されています。受注番号98566の登録数量を確認し、必要に応じて修正してください。\n\n## 次のアクション\n\n受注番号985...",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\check-shortage-false-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\check-shortage-false-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs_fusion\\check-shortage-false-path\\result.html",
+      "startedAt": "2026-12-30T22:54:33.731Z",
+      "finishedAt": "2026-12-30T22:54:43.046Z"
+    }
+  ],
+  "summaryText": "Workflow test suite passed: 3/3 passed, 0 failed, 0 needs judge.\n\n**Reports:**\n- Workflow suite report: [suite-result.html](C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\suite-result.html)\n\n**Metrics:**\n- AI units: 15 total (3 token units, 3/3 cases computed).\n- Latency: total workflow time 23.3s across 3/3 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 3 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\nTests:\n1. primary-path | passed | Record representative environment data once, replay it from the test file, and v...\n2. check-ready-false-path | passed | Exercise the false branch of CHECK_READY and verify the workflow does not run th...\n3. check-shortage-false-path | passed | Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run...",
+  "tokenUsageSummary": {
+    "observedCases": 3,
+    "totalCases": 3,
+    "aggregate": {
+      "inputTokens": 5428,
+      "outputTokens": 2741,
+      "totalTokens": 8169,
+      "modelName": "oci-agent/openai.gpt-5.6-luna",
+      "sourceFields": [
+        "computed:inputTokens+outputTokens",
+        "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+        "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+        "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+      ]
+    }
+  },
+  "aiUnitsSummary": {
+    "status": "computed",
+    "totalAiUnits": 15,
+    "totalTokenUnits": 3,
+    "computedCases": 3,
+    "totalCases": 3
+  },
+  "optimization": {
+    "available": true,
+    "status": "available",
+    "reason": "3 passing tests exercise model-backed nodes.",
+    "defaultMode": "node-level",
+    "requiresApprovalBeforeApply": true
+  },
+  "nextActions": [
+    {
+      "type": "model-optimization-sweep",
+      "label": "Run node-level model optimization sweep",
+      "userPrompt": "Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.",
+      "description": "Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.",
+      "requiresApprovalBeforeApply": true
+    },
+    {
+      "type": "workflow-level-model-sweep",
+      "label": "Run workflow-level model comparison",
+      "userPrompt": "Run a workflow-level model optimization sweep.",
+      "description": "Compares applying each candidate model across the whole workflow."
+    }
+  ],
+  "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\suite-result.json",
+  "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\suite-result.md",
+  "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case4_ai_studio\\test-reports\\workflows\\suite-result.html",
+  "generatedAt": "2026-12-30T22:54:49.142Z"
+}

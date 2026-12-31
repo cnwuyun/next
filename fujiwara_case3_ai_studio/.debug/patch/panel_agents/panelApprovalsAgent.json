@@ -1,0 +1,1 @@
+{"agentKey": "panelApprovalsAgent", "agentCode": "FORECAST_PANEL_PENDING_APPROVALS", "config": {"name": "購買申請決裁 アドバイザー", "includeInSummary": true, "includeInActions": true, "includeInCommunications": true, "useDraftWorkflowWhileDeveloping": true, "displayWidgetList": ["ORA_LAYOUT_MULTIRECORD"]}}

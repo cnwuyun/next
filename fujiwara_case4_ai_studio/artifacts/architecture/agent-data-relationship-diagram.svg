@@ -1,0 +1,447 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2140" height="1438" viewBox="0 0 2140 1438" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/></marker><filter id="shadow" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity="0.12"/></filter></defs>
+<rect x="0" y="0" width="2140" height="1438" fill="#F8FAFC"/>
+<text x="30" y="40" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="26" font-weight="700" fill="#0F172A">受注・購買申請自動生成（Fusion実データ）｜データ関連図</text>
+<text x="30" y="66" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="12.5" fill="#475569">Workflow: AUTO_SO_PR_FROM_NEEDS_FUSION ／ 環境: eqkz-dev20（Supremo US Business Unit・USD）／ AI Studio の Business Object ノードで Fusion を参照・登録</text>
+<rect x="1370" y="14" width="740" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="1384" y="24" width="13" height="13" rx="3" fill="#2563EB"/>
+<text x="1402" y="35" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11" fill="#1F2937">入力・LLM</text>
+<rect x="1506" y="24" width="13" height="13" rx="3" fill="#D97706"/>
+<text x="1524" y="35" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11" fill="#1F2937">CODE・条件</text>
+<rect x="1628" y="24" width="13" height="13" rx="3" fill="#0F766E"/>
+<text x="1646" y="35" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11" fill="#1F2937">Fusion 読取（BO）</text>
+<rect x="1750" y="24" width="13" height="13" rx="3" fill="#7C3AED"/>
+<text x="1768" y="35" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11" fill="#1F2937">Fusion 書込（BO）</text>
+<rect x="1872" y="24" width="13" height="13" rx="3" fill="#475569"/>
+<text x="1890" y="35" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11" fill="#1F2937">LLM レポート</text>
+<rect x="2000" y="24" width="13" height="13" rx="3" fill="#0E7490"/>
+<text x="2018" y="35" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11" fill="#1F2937">成果物出力</text>
+<rect x="30" y="92" width="230" height="30" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+<text x="145.0" y="112" text-anchor="middle" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#2563EB">① 入力・抽出</text>
+<rect x="300" y="92" width="195" height="30" rx="6" fill="#FFF7ED" stroke="#FED7AA"/>
+<text x="397.5" y="112" text-anchor="middle" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#D97706">② 検索条件の生成</text>
+<rect x="545" y="92" width="425" height="30" rx="6" fill="#ECFDF5" stroke="#99F6E4"/>
+<text x="757.5" y="112" text-anchor="middle" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#0F766E">③ Fusion 参照データ（BO 読取）</text>
+<rect x="1030" y="92" width="270" height="30" rx="6" fill="#FFF7ED" stroke="#FED7AA"/>
+<text x="1165.0" y="112" text-anchor="middle" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#D97706">④ 照合・判定</text>
+<rect x="1380" y="92" width="260" height="30" rx="6" fill="#F5F3FF" stroke="#DDD6FE"/>
+<text x="1510.0" y="112" text-anchor="middle" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#7C3AED">⑤ Fusion 登録（BO 書込）</text>
+<rect x="1690" y="92" width="190" height="30" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="1785.0" y="112" text-anchor="middle" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#475569">⑥ LLM レポート</text>
+<rect x="1920" y="92" width="190" height="30" rx="6" fill="#ECFEFF" stroke="#A5F3FC"/>
+<text x="2015.0" y="112" text-anchor="middle" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#0E7490">⑦ 出力</text>
+<g>
+<rect x="40" y="160" width="210" height="117" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+<rect x="40" y="160" width="210" height="28" rx="8" fill="#2563EB"/>
+<rect x="40" y="180" width="210" height="8" fill="#2563EB"/>
+<text x="50" y="179" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">依頼メッセージ</text>
+<text x="50" y="203" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="50" dy="0">$inputMessage（自由文）</tspan>
+<tspan x="50" dy="15">・顧客名（例: Sykes Gym）</tspan>
+<tspan x="50" dy="15">・品目番号／型番（例: FIT2000）</tspan>
+<tspan x="50" dy="15">・数量（例: 100台）</tspan>
+<tspan x="50" dy="15">・希望納期（任意・YYYY-MM-DD）</tspan>
+</text></g>
+<g>
+<rect x="40" y="325" width="210" height="222" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+<rect x="40" y="325" width="210" height="28" rx="8" fill="#2563EB"/>
+<rect x="40" y="345" width="210" height="8" fill="#2563EB"/>
+<text x="50" y="344" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">EXTRACT_NEEDS（LLM）</text>
+<text x="50" y="368" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="50" dy="0">抽出結果（JSON）:</tspan>
+<tspan x="50" dy="15">・customerName</tspan>
+<tspan x="50" dy="15">・requiredDate</tspan>
+<tspan x="50" dy="15">・notes</tspan>
+<tspan x="50" dy="15">・items[{ itemNumber,</tspan>
+<tspan x="50" dy="15">    itemName, quantity }]</tspan>
+<tspan x="50" dy="15">例:</tspan>
+<tspan x="50" dy="15"> customerName="Sykes Gym"</tspan>
+<tspan x="50" dy="15"> requiredDate="2027-01-31"</tspan>
+<tspan x="50" dy="15"> items=[{ itemNumber:"FIT2000",</tspan>
+<tspan x="50" dy="15">          itemName:"FIT2000",</tspan>
+<tspan x="50" dy="15">          quantity:100 }]</tspan>
+</text></g>
+<g>
+<rect x="300" y="300" width="195" height="252" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+<rect x="300" y="300" width="195" height="28" rx="8" fill="#D97706"/>
+<rect x="300" y="320" width="195" height="8" fill="#D97706"/>
+<text x="310" y="319" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">BUILD_QUERIES（CODE）</text>
+<text x="310" y="343" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="310" dy="0">入力: EXTRACT_NEEDS 抽出JSON</tspan>
+<tspan x="310" dy="15">出力:</tspan>
+<tspan x="310" dy="15">・customerName</tspan>
+<tspan x="310" dy="15">・itemPrefix（品目番号の共通接頭辞）</tspan>
+<tspan x="310" dy="15">・itemsQuery =</tspan>
+<tspan x="310" dy="15">   ItemNumber LIKE</tspan>
+<tspan x="310" dy="15">   'FIT2000%'</tspan>
+<tspan x="310" dy="15">・stockFilter = 同上</tspan>
+<tspan x="310" dy="15">・aslQuery =</tspan>
+<tspan x="310" dy="15">   Item LIKE</tspan>
+<tspan x="310" dy="15">   'FIT2000%'</tspan>
+<tspan x="310" dy="15">・items[]（正規化済み明細）</tspan>
+<tspan x="310" dy="15">・issues[]（顧客名・品目番号の不足）</tspan>
+<tspan x="310" dy="15">例: FIT2000 → 接頭辞 FIT2000</tspan>
+</text></g>
+<g>
+<rect x="545" y="160" width="425" height="132" rx="8" fill="#ECFDF5" stroke="#99F6E4" stroke-width="1.5"/>
+<rect x="545" y="160" width="425" height="28" rx="8" fill="#0F766E"/>
+<rect x="545" y="180" width="425" height="8" fill="#0F766E"/>
+<text x="555" y="179" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">得意先（Accounts）</text>
+<text x="555" y="203" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="555" dy="0">BO: ORA_CX_SALESFORCE_ACCOUNTSDSHRZ</tspan>
+<tspan x="555" dy="15">    / getAccountsByAccountName</tspan>
+<tspan x="555" dy="15">条件: OrganizationName ≒ customerName</tspan>
+<tspan x="555" dy="15">項目: PartyId, PartyNumber, OrganizationName,</tspan>
+<tspan x="555" dy="15">      SalesProfileNumber, SalesProfileStatus</tspan>
+<tspan x="555" dy="15">例: Sykes Gym ｜ PartyId 100000471905962 ｜ PartyNumber 22108</tspan>
+</text></g>
+<g>
+<rect x="545" y="320" width="425" height="132" rx="8" fill="#ECFDF5" stroke="#99F6E4" stroke-width="1.5"/>
+<rect x="545" y="320" width="425" height="28" rx="8" fill="#0F766E"/>
+<rect x="545" y="340" width="425" height="8" fill="#0F766E"/>
+<text x="555" y="339" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">品目マスタ（itemsV2）</text>
+<text x="555" y="363" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="555" dy="0">BO: ORA_SCM_PRODUCTMAN_BOMCOMPONENTITEMDETAILS</tspan>
+<tspan x="555" dy="15">    / GetItemsByQuery（q=ItemNumber LIKE '…%', pLimit=12）</tspan>
+<tspan x="555" dy="15">項目: ItemId, ItemNumber, ItemDescription,</tspan>
+<tspan x="555" dy="15">      PrimaryUOMValue, ListPrice, OrganizationCode</tspan>
+<tspan x="555" dy="15">例: FIT2000 ｜ ItemId 300000180065744</tspan>
+<tspan x="555" dy="15">    名称 FIT 2000 Treadmill ｜ 定価 1800 ｜ 単位 Ea</tspan>
+</text></g>
+<g>
+<rect x="545" y="497" width="425" height="132" rx="8" fill="#ECFDF5" stroke="#99F6E4" stroke-width="1.5"/>
+<rect x="545" y="497" width="425" height="28" rx="8" fill="#0F766E"/>
+<rect x="545" y="517" width="425" height="8" fill="#0F766E"/>
+<text x="555" y="516" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">在庫サマリ（itemQuantitySummaries）</text>
+<text x="555" y="540" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="555" dy="0">BO: ORA_SCM_INVENTORYM_ITEMQUANTITYSUMMARIES</tspan>
+<tspan x="555" dy="15">    / getall_itemQuantitySummaries</tspan>
+<tspan x="555" dy="15">条件: QueryParam = ItemNumber LIKE '…%'</tspan>
+<tspan x="555" dy="15">項目: InventoryItemId, ItemNumber, OrganizationCode,</tspan>
+<tspan x="555" dy="15">      AvailableToTransact（例 "41,,41"）</tspan>
+<tspan x="555" dy="15">例: FIT2000（org 510）→ 引当可能在庫 41</tspan>
+</text></g>
+<g>
+<rect x="545" y="674" width="425" height="162" rx="8" fill="#ECFDF5" stroke="#99F6E4" stroke-width="1.5"/>
+<rect x="545" y="674" width="425" height="28" rx="8" fill="#0F766E"/>
+<rect x="545" y="694" width="425" height="8" fill="#0F766E"/>
+<text x="555" y="693" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">購買先リスト（ASL）</text>
+<text x="555" y="717" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="555" dy="0">BO: ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS</tspan>
+<tspan x="555" dy="15">    / getall_procurementApprovedSupplierListEntries</tspan>
+<tspan x="555" dy="15">条件: q=Item LIKE '…%'</tspan>
+<tspan x="555" dy="15">項目: ItemId, SupplierId, Supplier, SupplierSiteId,</tspan>
+<tspan x="555" dy="15">      SupplierSite, ProcurementBU, Status</tspan>
+<tspan x="555" dy="15">絞込: ProcurementBU='Supremo US Business Unit'</tspan>
+<tspan x="555" dy="15">     かつ Status='Approved' かつ ItemId 一致</tspan>
+<tspan x="555" dy="15">例: FIT2000 → 該当なし（ASL未登録→注意）</tspan>
+</text></g>
+<g>
+<rect x="1030" y="160" width="270" height="342" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+<rect x="1030" y="160" width="270" height="28" rx="8" fill="#D97706"/>
+<rect x="1030" y="180" width="270" height="8" fill="#D97706"/>
+<text x="1040" y="179" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">RESOLVE（CODE）</text>
+<text x="1040" y="203" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10" fill="#1F2937">
+<tspan x="1040" dy="0">① 得意先照合</tspan>
+<tspan x="1040" dy="15">  OrganizationName = customerName</tspan>
+<tspan x="1040" dy="15">  → 顧客プロファイル:</tspan>
+<tspan x="1040" dy="15">   BU 300000180010546</tspan>
+<tspan x="1040" dy="15">   BillTo Acct 300000180483114</tspan>
+<tspan x="1040" dy="15">        SiteUse 300000180483118</tspan>
+<tspan x="1040" dy="15">   ShipTo Site 300000180483116</tspan>
+<tspan x="1040" dy="15">   Pricing 300000180482864（SPFC1）</tspan>
+<tspan x="1040" dy="15">   通貨 USD ／ 現状 Sykes Gym のみ</tspan>
+<tspan x="1040" dy="15">② 品目照合: ItemNumber 一致</tspan>
+<tspan x="1040" dy="15">③ 在庫照合: InventoryItemId = ItemId</tspan>
+<tspan x="1040" dy="15">   → 引当可能在庫（品目単位で合算）</tspan>
+<tspan x="1040" dy="15">④ 購買先照合: ItemId＋BU＋Approved</tspan>
+<tspan x="1040" dy="15">⑤ 不足数 = max(0, 注文数量 − 引当可能在庫)</tspan>
+<tspan x="1040" dy="15">   例: FIT2000 100 − 41 = 不足 59</tspan>
+<tspan x="1040" dy="15">出力:</tspan>
+<tspan x="1040" dy="15">  ready / issues[] / warnings[]</tspan>
+<tspan x="1040" dy="15">  lines[]（数量・引当可能・不足・仕入先）</tspan>
+<tspan x="1040" dy="15">  hasShortage ／ salesOrderLines[]</tspan>
+<tspan x="1040" dy="15">  purchaseRequestPayload</tspan>
+</text></g>
+<g>
+<rect x="1030" y="560" width="270" height="52" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+<rect x="1030" y="560" width="270" height="24" rx="8" fill="#B45309"/>
+<rect x="1030" y="576" width="270" height="8" fill="#B45309"/>
+<text x="1040" y="579" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">CHECK_READY（CONDITION）</text>
+<text x="1040" y="599" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11" fill="#1F2937">
+<tspan x="1040" dy="0">ready === true ?</tspan>
+</text></g>
+<g>
+<rect x="1030" y="650" width="270" height="52" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+<rect x="1030" y="650" width="270" height="24" rx="8" fill="#B45309"/>
+<rect x="1030" y="666" width="270" height="8" fill="#B45309"/>
+<text x="1040" y="669" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">CHECK_SHORTAGE（CONDITION）</text>
+<text x="1040" y="689" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11" fill="#1F2937">
+<tspan x="1040" dy="0">hasShortage === true ?</tspan>
+</text></g>
+<g>
+<rect x="1380" y="160" width="260" height="342" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+<rect x="1380" y="160" width="260" height="28" rx="8" fill="#7C3AED"/>
+<rect x="1380" y="180" width="260" height="8" fill="#7C3AED"/>
+<text x="1390" y="179" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">CREATE_SALES_ORDER（BO）</text>
+<text x="1390" y="203" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10" fill="#1F2937">
+<tspan x="1390" dy="0">BO: ORA_SCM_ORDERMANAG_CREATEORDERHEAD</tspan>
+<tspan x="1390" dy="15">    / Create_NewSalesOrder_DSPREP</tspan>
+<tspan x="1390" dy="15">POST /fscmRestApi/.../omSalesOrders</tspan>
+<tspan x="1390" dy="15">入力:</tspan>
+<tspan x="1390" dy="15"> pBusinessUnitId 300000180010546</tspan>
+<tspan x="1390" dy="15"> pBuyingPartyId 100000471905962</tspan>
+<tspan x="1390" dy="15"> pTxnCurrencyCode USD</tspan>
+<tspan x="1390" dy="15"> pAppliedCurrencyCode USD</tspan>
+<tspan x="1390" dy="15"> pRequestedDate 2027-01-31T00:00:00Z</tspan>
+<tspan x="1390" dy="15"> pBillToAccountId 300000180483114</tspan>
+<tspan x="1390" dy="15"> pBillToAccountSiteUseId 300000180483118</tspan>
+<tspan x="1390" dy="15"> pShipToPartyId 100000471905962</tspan>
+<tspan x="1390" dy="15"> pShipToPartySiteId 300000180483116</tspan>
+<tspan x="1390" dy="15"> pShipToContactId 100000471906855</tspan>
+<tspan x="1390" dy="15"> pLines ← salesOrderLines</tspan>
+<tspan x="1390" dy="15">   [{ProductId, OrderedQuantity,</tspan>
+<tspan x="1390" dy="15">     OrderedUOMCode, LineKey}]</tspan>
+<tspan x="1390" dy="15">結果例: OrderNumber 98566</tspan>
+<tspan x="1390" dy="15"> HeaderId 300000343980360</tspan>
+<tspan x="1390" dy="15"> ProductId 300000180065744 ×100 Ea</tspan>
+</text></g>
+<g>
+<rect x="1380" y="535" width="260" height="387" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+<rect x="1380" y="535" width="260" height="28" rx="8" fill="#7C3AED"/>
+<rect x="1380" y="555" width="260" height="8" fill="#7C3AED"/>
+<text x="1390" y="554" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">CREATE_PURCHASE_REQUEST（BO）</text>
+<text x="1390" y="578" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10" fill="#1F2937">
+<tspan x="1390" dy="0">BO: ORA_PRC_SSP_PURCHASEREQUISI</tspan>
+<tspan x="1390" dy="15">    / create_purchase_requisition</tspan>
+<tspan x="1390" dy="15">POST /fscmRestApi/.../purchaseRequisitions</tspan>
+<tspan x="1390" dy="15">入力（payload_body）:</tspan>
+<tspan x="1390" dy="15"> PreparerId / RequesterId</tspan>
+<tspan x="1390" dy="15">   100000471765125（Laura Petrova）</tspan>
+<tspan x="1390" dy="15"> RequisitioningBUId 300000180010546</tspan>
+<tspan x="1390" dy="15"> SourceApplicationCode PWA</tspan>
+<tspan x="1390" dy="15"> ExternallyManagedFlag false</tspan>
+<tspan x="1390" dy="15"> lines[] ← 不足明細（shortage &gt; 0）:</tspan>
+<tspan x="1390" dy="15">  ItemId / Quantity=不足数</tspan>
+<tspan x="1390" dy="15">  Price=ListPrice / CurrencyCode USD</tspan>
+<tspan x="1390" dy="15">  UOMCode zzu / LineTypeId 1</tspan>
+<tspan x="1390" dy="15">  RequisitionLineSource CATALOG</tspan>
+<tspan x="1390" dy="15">  DestinationTypeCode INVENTORY</tspan>
+<tspan x="1390" dy="15">  DestinationOrganizationId 300000178584248</tspan>
+<tspan x="1390" dy="15">  DeliverToLocationId 300000180010715</tspan>
+<tspan x="1390" dy="15">  CategoryId 300000047292805</tspan>
+<tspan x="1390" dy="15">  RequestedDeliveryDate /</tspan>
+<tspan x="1390" dy="15">  SupplierId・SupplierSiteId（ASL時のみ）</tspan>
+<tspan x="1390" dy="15">結果例: Requisition 381718</tspan>
+<tspan x="1390" dy="15"> HeaderId 300000343980407 / Incomplete</tspan>
+<tspan x="1390" dy="15"> FIT2000 ×59 @1800 USD</tspan>
+</text></g>
+<g>
+<rect x="1690" y="160" width="190" height="117" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="1690" y="160" width="190" height="28" rx="8" fill="#475569"/>
+<rect x="1690" y="180" width="190" height="8" fill="#475569"/>
+<text x="1700" y="179" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">REPORT_RESULT（LLM）</text>
+<text x="1700" y="203" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10" fill="#1F2937">
+<tspan x="1700" dy="0">販売注文・購買申請</tspan>
+<tspan x="1700" dy="15"> 作成結果レポート</tspan>
+<tspan x="1700" dy="15">入力: 依頼文 / RESOLVE結果 /</tspan>
+<tspan x="1700" dy="15">  CREATE_SALES_ORDER応答 /</tspan>
+<tspan x="1700" dy="15">  CREATE_PURCHASE_REQUEST応答</tspan>
+</text></g>
+<g>
+<rect x="1690" y="322" width="190" height="102" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="1690" y="322" width="190" height="28" rx="8" fill="#475569"/>
+<rect x="1690" y="342" width="190" height="8" fill="#475569"/>
+<text x="1700" y="341" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">REPORT_NO_SHORTAGE</text>
+<text x="1700" y="365" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1700" dy="0">（LLM）販売注文 作成結果</tspan>
+<tspan x="1700" dy="15">（在庫十分・購買申請なし）</tspan>
+<tspan x="1700" dy="15">入力: 依頼文 / RESOLVE結果 /</tspan>
+<tspan x="1700" dy="15">  CREATE_SALES_ORDER応答</tspan>
+</text></g>
+<g>
+<rect x="1690" y="860" width="190" height="117" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="1690" y="860" width="190" height="28" rx="8" fill="#475569"/>
+<rect x="1690" y="880" width="190" height="8" fill="#475569"/>
+<text x="1700" y="879" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">REPORT_ISSUES（LLM）</text>
+<text x="1700" y="903" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10" fill="#1F2937">
+<tspan x="1700" dy="0">販売注文・購買申請</tspan>
+<tspan x="1700" dy="15"> 作成結果（未実行）</tspan>
+<tspan x="1700" dy="15">入力: 依頼文 / RESOLVE結果</tspan>
+<tspan x="1700" dy="15">出力: 理由・抽出内容・</tspan>
+<tspan x="1700" dy="15">  次のアクション</tspan>
+</text></g>
+<g>
+<rect x="1920" y="300" width="190" height="207" rx="8" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.5"/>
+<rect x="1920" y="300" width="190" height="28" rx="8" fill="#0E7490"/>
+<rect x="1920" y="320" width="190" height="8" fill="#0E7490"/>
+<text x="1930" y="319" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">業務レポート（日本語）</text>
+<text x="1930" y="343" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10" fill="#1F2937">
+<tspan x="1930" dy="0">・販売注文: 受注番号・顧客・BU・</tspan>
+<tspan x="1930" dy="15">  通貨・希望納期・明細表</tspan>
+<tspan x="1930" dy="15">  （数量/引当可能在庫/不足数）</tspan>
+<tspan x="1930" dy="15">・購買申請: 申請番号・作成者・BU・</tspan>
+<tspan x="1930" dy="15">  明細表（不足数/定価/仕入先）・</tspan>
+<tspan x="1930" dy="15">  ステータス</tspan>
+<tspan x="1930" dy="15">・不足根拠: 不足数 = 注文数量 −</tspan>
+<tspan x="1930" dy="15">  引当可能在庫</tspan>
+<tspan x="1930" dy="15">・注意事項（ASL未登録 等）</tspan>
+<tspan x="1930" dy="15">・登録失敗時の内容</tspan>
+<tspan x="1930" dy="15">・次のアクション</tspan>
+</text></g>
+<path d="M145.0,277 V325" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M250,430 H300" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M495,345 H508 V226.0 H545" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="497" y="338" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">customerName</text>
+<path d="M495,390 H518 V386.0 H545" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="497" y="383" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">itemsQuery</text>
+<path d="M495,455 H528 V563.0 H545" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="497" y="448" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">stockFilter</text>
+<path d="M495,515 H538 V755.0 H545" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="497" y="508" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">aslQuery</text>
+<path d="M970,230 H985 V245 H1030" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M970,400 H995 V320 H1030" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M970,577 H1005 V400 H1030" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M970,769 H1015 V480 H1030" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1165.0,502 V560" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1300,580 H1312 V300 H1380" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1316" y="572" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">true</text>
+<path d="M1380,470 H1335 V676.0 H1300" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1300,670 H1352 V733 H1380" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1316" y="662" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">true</text>
+<path d="M1300,594 H1372 V950 H1690" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1318" y="612" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">false</text>
+<path d="M1165.0,702 V965 H1662 V373.0 H1690" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1173.0" y="720" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">false</text>
+<path d="M1640,240 H1690" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1642" y="232" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">受注応答</text>
+<path d="M1640,400 H1690" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1642" y="392" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="9.5" fill="#334155" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">受注応答</text>
+<path d="M1640,620 H1668 V310 H1690" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1880,218 H1888 V380 H1920" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1880,373 H1894 V440 H1920" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1880,918 H1900 V480 H1920" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="30" y="1090" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="15" font-weight="700" fill="#0F172A">データ対応・結合キー一覧（Join / マッピング）</text>
+<rect x="30" y="1100" width="2085" height="28" fill="#1E293B"/>
+<text x="45" y="1119" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">データ</text>
+<text x="250" y="1119" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">取得先 BO / 関数</text>
+<text x="760" y="1119" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">結合キー・条件</text>
+<text x="1250" y="1119" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">主な項目</text>
+<text x="1815" y="1119" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">利用先</text>
+<rect x="30" y="1128" width="2085" height="42" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="45" y="1144" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="45" dy="0">得意先（Accounts）</tspan>
+</text>
+<text x="250" y="1144" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="250" dy="0">BO: ORA_CX_SALESFORCE_ACCOUNTSDSHRZ</tspan>
+<tspan x="250" dy="14">     / getAccountsByAccountName</tspan>
+</text>
+<text x="760" y="1144" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="760" dy="0">OrganizationName = customerName（完全一致優先）</tspan>
+</text>
+<text x="1250" y="1144" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1250" dy="0">PartyId, PartyNumber, OrganizationName,</tspan>
+<tspan x="1250" dy="14">SalesProfileNumber, SalesProfileStatus</tspan>
+</text>
+<text x="1815" y="1144" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1815" dy="0">RESOLVE → 顧客プロファイル</tspan>
+<tspan x="1815" dy="14">（BillTo / ShipTo / Pricing）</tspan>
+</text>
+<rect x="30" y="1170" width="2085" height="42" fill="#F1F5F9" stroke="#E2E8F0"/>
+<text x="45" y="1186" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="45" dy="0">品目マスタ（itemsV2）</tspan>
+</text>
+<text x="250" y="1186" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="250" dy="0">BO: ORA_SCM_PRODUCTMAN_BOMCOMPONENTITEMDETAILS</tspan>
+<tspan x="250" dy="14">     / GetItemsByQuery</tspan>
+</text>
+<text x="760" y="1186" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="760" dy="0">ItemNumber LIKE '接頭辞%'（pLimit=12 親品目）</tspan>
+</text>
+<text x="1250" y="1186" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1250" dy="0">ItemId, ItemNumber, ItemDescription,</tspan>
+<tspan x="1250" dy="14">PrimaryUOMValue, ListPrice, OrganizationCode</tspan>
+</text>
+<text x="1815" y="1186" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1815" dy="0">RESOLVE → 明細照合・不足判定</tspan>
+</text>
+<rect x="30" y="1212" width="2085" height="42" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="45" y="1228" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="45" dy="0">在庫サマリ</tspan>
+<tspan x="45" dy="14">（itemQuantitySummaries）</tspan>
+</text>
+<text x="250" y="1228" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="250" dy="0">BO: ORA_SCM_INVENTORYM_ITEMQUANTITYSUMMARIES</tspan>
+<tspan x="250" dy="14">     / getall_itemQuantitySummaries</tspan>
+</text>
+<text x="760" y="1228" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="760" dy="0">InventoryItemId = ItemId（品目ごとに合算）</tspan>
+</text>
+<text x="1250" y="1228" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1250" dy="0">AvailableToTransact（先頭数値）,</tspan>
+<tspan x="1250" dy="14">OrganizationCode, ItemNumber</tspan>
+</text>
+<text x="1815" y="1228" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1815" dy="0">RESOLVE → 引当可能在庫・不足数</tspan>
+</text>
+<rect x="30" y="1254" width="2085" height="42" fill="#F1F5F9" stroke="#E2E8F0"/>
+<text x="45" y="1270" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="45" dy="0">購買先リスト（ASL）</tspan>
+</text>
+<text x="250" y="1270" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="250" dy="0">BO: ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS</tspan>
+<tspan x="250" dy="14">     / getall_procurementApprovedSupplierListEntries</tspan>
+</text>
+<text x="760" y="1270" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="760" dy="0">ItemId 一致 ＋ ProcurementBU='Supremo US Business Unit'</tspan>
+<tspan x="760" dy="14">＋ Status='Approved'</tspan>
+</text>
+<text x="1250" y="1270" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1250" dy="0">SupplierId, Supplier, SupplierSiteId,</tspan>
+<tspan x="1250" dy="14">SupplierSite, ProcurementBU, Status</tspan>
+</text>
+<text x="1815" y="1270" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1815" dy="0">RESOLVE → 購買申請明細の仕入先</tspan>
+<tspan x="1815" dy="14">・ASL未登録の注意</tspan>
+</text>
+<rect x="30" y="1296" width="2085" height="42" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="45" y="1312" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="45" dy="0">販売注文（omSalesOrders）</tspan>
+</text>
+<text x="250" y="1312" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="250" dy="0">BO: ORA_SCM_ORDERMANAG_CREATEORDERHEAD</tspan>
+<tspan x="250" dy="14">     / Create_NewSalesOrder_DSPREP</tspan>
+</text>
+<text x="760" y="1312" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="760" dy="0">lines.ProductId ← ItemId / OrderedQuantity ← 数量 /</tspan>
+<tspan x="760" dy="14">OrderedUOMCode ← 主単位（PrimaryUOMValue）</tspan>
+</text>
+<text x="1250" y="1312" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1250" dy="0">OrderNumber, HeaderId, LineId, FulfillLineId,</tspan>
+<tspan x="1250" dy="14">lines[]（OrderedQuantity, StatusCode 等）</tspan>
+</text>
+<text x="1815" y="1312" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1815" dy="0">REPORT_RESULT /</tspan>
+<tspan x="1815" dy="14">REPORT_NO_SHORTAGE</tspan>
+</text>
+<rect x="30" y="1338" width="2085" height="42" fill="#F1F5F9" stroke="#E2E8F0"/>
+<text x="45" y="1354" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="45" dy="0">購買申請（purchaseRequisitions）</tspan>
+</text>
+<text x="250" y="1354" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="250" dy="0">BO: ORA_PRC_SSP_PURCHASEREQUISI</tspan>
+<tspan x="250" dy="14">     / create_purchase_requisition</tspan>
+</text>
+<text x="760" y="1354" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="760" dy="0">lines[shortage&gt;0]: ItemId, Quantity ← 不足数,</tspan>
+<tspan x="760" dy="14">Price ← ListPrice, CurrencyCode USD</tspan>
+</text>
+<text x="1250" y="1354" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1250" dy="0">Requisition, RequisitionHeaderId,</tspan>
+<tspan x="1250" dy="14">DocumentStatus, lines[]</tspan>
+</text>
+<text x="1815" y="1354" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#1F2937">
+<tspan x="1815" dy="0">REPORT_RESULT</tspan>
+</text>
+<text x="30" y="1408" font-family="Meiryo, 'Yu Gothic UI', 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="10.5" fill="#475569">注: BO 呼び出しは AI Studio の Fusion 接続を利用。不足数 = max(0, 注文数量 − 引当可能在庫)。得意先プロファイル未登録・品目未一致などは CHECK_READY=false → REPORT_ISSUES（未実行報告）。</text>
+</svg>

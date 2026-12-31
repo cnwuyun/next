@@ -1,0 +1,55 @@
+{
+  "kind": "workflow-test-focused-sync-plan",
+  "workflowFile": "src/workflows/auto_so_pr_from_needs.wf",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+    "status": "DRAFT",
+    "version": 94533519,
+    "name": "受注・購買申請自動生成",
+    "description": "顧客ニーズから販売注文ドラフトを生成し、在庫状況に基づいて購買申請ドラフトを仕入先ごとに生成するワークフロー。",
+    "family": "COMMON",
+    "product": "OTHER"
+  },
+  "view": {
+    "mode": "recommended-batch",
+    "totalActionsBeforeFilter": 0
+  },
+  "summary": {
+    "totalActions": 0,
+    "definitionActionsRemaining": 0,
+    "definitionsSynchronized": true,
+    "coverageComplete": true,
+    "expectedScenarioCount": 3,
+    "coveredScenarioCount": 3,
+    "deferred": 0
+  },
+  "syncLoopState": "validation-required",
+  "finalSummaryAllowed": false,
+  "finalValidation": {
+    "status": "suite-run-required",
+    "expectedTestCount": 3,
+    "currentTestCount": 2,
+    "missingTests": [],
+    "staleTests": [
+      {
+        "testName": "primary-path",
+        "testFile": "test/workflows/auto_so_pr_from_needs/primary-path.json",
+        "reason": "The canonical report used data source live, but the test default is file."
+      }
+    ],
+    "needsJudgeTests": [],
+    "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code AUTO_SO_PR_FROM_NEEDS",
+    "userPrompt": "Run the complete canonical workflow test suite for AUTO_SO_PR_FROM_NEEDS, complete local judging when required, and regenerate all reports."
+  },
+  "requiredContinuation": {
+    "type": "run-canonical-suite",
+    "blocking": true,
+    "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code AUTO_SO_PR_FROM_NEEDS",
+    "userPrompt": "Run the complete canonical workflow test suite for AUTO_SO_PR_FROM_NEEDS, complete local judging when required, and regenerate all reports.",
+    "reason": "Test definitions are synchronized, but canonical execution results and reports are missing or stale."
+  },
+  "guidance": {
+    "mode": "automatic",
+    "nextStep": "**Action Required: Test Validation Incomplete** Test definitions are synchronized, but 1 canonical result are missing or stale. Run node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code AUTO_SO_PR_FROM_NEEDS exactly once without --run-label. If it returns local judge requests, complete and attach them once, then refresh this focused sync plan. Suggested natural-language prompt: \"Run the complete canonical workflow test suite for AUTO_SO_PR_FROM_NEEDS, complete local judging when required, and regenerate all reports.\" Do not call get-workflow-test-final-summary yet."
+  }
+}

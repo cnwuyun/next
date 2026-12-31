@@ -1,0 +1,116 @@
+{
+  "testName": "init-actions",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "app-init-actions",
+    "kind": "app-stage",
+    "intent": "Verify the workflow routes the Agentic App InitActions trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+    "appStage": "InitActions"
+  },
+  "workflow": {
+    "workflowCode": "FORECAST_PANEL_FORECAST_HISTORY"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T04:06:00.389Z",
+    "userPrompt": "内示管理 Agentic アプリのパネル専用ワークフローのアプリステージ応答を検証する。",
+    "modelNotes": "業務データは CODE ノード内蔵のデモデータ。外部記録対象ノードはない。"
+  },
+  "input": {
+    "message": "",
+    "triggerType": "app",
+    "parameters": {
+      "appHint": "InitActions",
+      "OraUserContext": "",
+      "OraAppContext": ""
+    }
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-fetch_context",
+        "name": "FETCH_CONTEXT executes",
+        "nodeCode": "FETCH_CONTEXT"
+      },
+      {
+        "id": "path-must-execute-route_stage",
+        "name": "ROUTE_STAGE executes",
+        "nodeCode": "ROUTE_STAGE"
+      },
+      {
+        "id": "path-must-execute-suggest_actions",
+        "name": "SUGGEST_ACTIONS executes",
+        "nodeCode": "SUGGEST_ACTIONS"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-build_startup_view",
+        "name": "BUILD_STARTUP_VIEW does not execute",
+        "nodeCode": "BUILD_STARTUP_VIEW"
+      },
+      {
+        "id": "path-must-not-execute-answer_question",
+        "name": "ANSWER_QUESTION does not execute",
+        "nodeCode": "ANSWER_QUESTION"
+      },
+      {
+        "id": "path-must-not-execute-summarize_situation",
+        "name": "SUMMARIZE_SITUATION does not execute",
+        "nodeCode": "SUMMARIZE_SITUATION"
+      },
+      {
+        "id": "path-must-not-execute-draft_communications",
+        "name": "DRAFT_COMMUNICATIONS does not execute",
+        "nodeCode": "DRAFT_COMMUNICATIONS"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "実データに紐づくアクションを oraInsight として最大3件提案し、対象を含むこと。",
+    "rubric": [
+      {
+        "id": "invocation-data-grounding",
+        "name": "Response stays grounded in the invocation",
+        "criterion": "The output is grounded in the supplied workflow invocation."
+      },
+      {
+        "id": "action-shape",
+        "name": "アクション形式が正しい",
+        "criterion": "oraInsight 要素として title と shortDescription が出力されている。"
+      },
+      {
+        "id": "concrete-target",
+        "name": "対象が具体的",
+        "criterion": "商品コードまたは申請番号などの具体的な対象が含まれている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "app-init-actions",
+      "semanticNodeCodes": [
+        "SUGGEST_ACTIONS"
+      ],
+      "terminalOwnerCodes": [
+        "SUGGEST_ACTIONS"
+      ],
+      "contractHash": "5f4052da50e8a959"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generationPrompt": "アプリステージのルーティングと応答形式のみを検証するため、外部データの記録は不要。",
+    "nodes": {}
+  }
+}

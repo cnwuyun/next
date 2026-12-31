@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "customerName": {
+      "type": "string"
+    },
+    "requiredDate": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "itemName": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "itemName",
+          "quantity"
+        ]
+      }
+    }
+  },
+  "required": [
+    "customerName",
+    "items"
+  ]
+}

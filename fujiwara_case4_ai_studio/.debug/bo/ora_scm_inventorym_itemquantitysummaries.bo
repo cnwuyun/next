@@ -1,0 +1,46 @@
+{
+  "supportedObjectId": "300000326918530",
+  "$context": {
+    "etag": "1"
+  },
+  "name": "Item Quantity Summaries - Inventory Warehouse Operations Workspace",
+  "description": "Get onhand item quantity summaries.",
+  "objectCode": "ORA_SCM_INVENTORYM_ITEMQUANTITYSUMMARIES",
+  "family": "SCM",
+  "product": "INVENTORY_MANAGEMENT",
+  "objectSource": "ADF_BC",
+  "restResourcePath": "/fscmRestApi/resources/11.13.18.05/itemQuantitySummaries",
+  "restResourceIdentifier": "-1",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "getall_itemQuantitySummaries",
+        "description": "Get all item summaries",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/itemQuantitySummaries?onlyData=true&limit=25&offset=0&fields=OrganizationId,OrganizationCode,InventoryItemId,ItemNumber,ItemDescription,AvailableToTransact&q={QueryParam}",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "QueryParam",
+            "dataType": "string",
+            "description": "Query Param",
+            "id": 2,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      }
+    ]
+  }
+}

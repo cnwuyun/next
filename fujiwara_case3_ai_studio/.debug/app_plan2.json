@@ -1,0 +1,4175 @@
+{
+  "appFile": "src/apps/forecast_increase_management.app",
+  "app": {
+    "appCode": "FORECAST_INCREASE_MANAGEMENT",
+    "status": "DRAFT",
+    "version": 94534254,
+    "title": "内示管理 Agentic アプリ"
+  },
+  "warnings": [],
+  "backingWorkflowSyncPlans": [
+    {
+      "workflowFile": "src/workflows/forecast_increase_plan_pr.wf",
+      "workflow": {
+        "workflowCode": "FORECAST_INCREASE_PLAN_PR",
+        "status": "DRAFT",
+        "version": 94537070,
+        "name": "内示増対応 販売計画更新・購買申請",
+        "description": "顧客の内示増を検知し、需要・受注・在庫を突き合わせて不足数量を確定し、販売計画の更新と購買申請（高額は決裁）までを支援する Agentic App 用ワークフロー。",
+        "family": "COMMON",
+        "product": "OTHER"
+      },
+      "view": {
+        "mode": "full"
+      },
+      "summary": {
+        "totalActions": 0,
+        "definitionActionsRemaining": 0,
+        "definitionsSynchronized": true,
+        "coverageComplete": true,
+        "expectedScenarioCount": 5,
+        "coveredScenarioCount": 5,
+        "missing": 0,
+        "outOfSync": 0,
+        "needsReview": 0,
+        "upToDate": 5,
+        "pendingNoAttempt": 0,
+        "deferred": 0
+      },
+      "actions": [],
+      "scenarioInventory": [
+        {
+          "status": "up_to_date",
+          "testName": "init-display",
+          "testFile": "test/workflows/forecast_increase_plan_pr/init-display.json",
+          "scenarioId": "app-init-display",
+          "scenarioKind": "app-stage",
+          "displayOrder": 100,
+          "title": "Agentic App Init Display Path",
+          "purpose": "Verify the workflow routes the Agentic App InitDisplay trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitDisplay",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitDisplay",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "query",
+          "testFile": "test/workflows/forecast_increase_plan_pr/query.json",
+          "scenarioId": "app-query",
+          "scenarioKind": "app-stage",
+          "displayOrder": 101,
+          "title": "Agentic App Query Path",
+          "purpose": "Verify the workflow routes the Agentic App Query trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Query",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "ANSWER_QUESTION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Query",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "summary",
+          "testFile": "test/workflows/forecast_increase_plan_pr/summary.json",
+          "scenarioId": "app-summary",
+          "scenarioKind": "app-stage",
+          "displayOrder": 102,
+          "title": "Agentic App Summary Path",
+          "purpose": "Verify the workflow routes the Agentic App Summary trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Summary",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUMMARIZE_SITUATION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Summary",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-actions",
+          "testFile": "test/workflows/forecast_increase_plan_pr/init-actions.json",
+          "scenarioId": "app-init-actions",
+          "scenarioKind": "app-stage",
+          "displayOrder": 103,
+          "title": "Agentic App Init Actions Path",
+          "purpose": "Verify the workflow routes the Agentic App InitActions trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitActions",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUGGEST_ACTIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitActions",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-communications",
+          "testFile": "test/workflows/forecast_increase_plan_pr/init-communications.json",
+          "scenarioId": "app-init-communications",
+          "scenarioKind": "app-stage",
+          "displayOrder": 104,
+          "title": "Agentic App Init Communications Path",
+          "purpose": "Verify the workflow routes the Agentic App InitCommunications trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitCommunications",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "DRAFT_COMMUNICATIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitCommunications",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        }
+      ],
+      "finalValidation": {
+        "status": "suite-run-required",
+        "expectedTestCount": 5,
+        "currentTestCount": 0,
+        "missingTests": [],
+        "staleTests": [
+          {
+            "testName": "init-display",
+            "testFile": "test/workflows/forecast_increase_plan_pr/init-display.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "query",
+            "testFile": "test/workflows/forecast_increase_plan_pr/query.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "summary",
+            "testFile": "test/workflows/forecast_increase_plan_pr/summary.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-actions",
+            "testFile": "test/workflows/forecast_increase_plan_pr/init-actions.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-communications",
+            "testFile": "test/workflows/forecast_increase_plan_pr/init-communications.json",
+            "reason": "The report was produced from an older workflow definition."
+          }
+        ],
+        "needsJudgeTests": [],
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_INCREASE_PLAN_PR",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_INCREASE_PLAN_PR, complete local judging when required, and regenerate all reports."
+      },
+      "requiredContinuation": {
+        "type": "run-canonical-suite",
+        "blocking": true,
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_INCREASE_PLAN_PR",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_INCREASE_PLAN_PR, complete local judging when required, and regenerate all reports.",
+        "reason": "Test definitions are synchronized, but canonical execution results and reports are missing or stale."
+      },
+      "finalSummaryAllowed": false,
+      "syncLoopState": "validation-required",
+      "changeImpact": {
+        "status": "current",
+        "counts": {
+          "missing": 0,
+          "outOfSync": 0,
+          "needsReview": 0,
+          "upToDate": 5
+        },
+        "affectedGeneratedTests": [],
+        "reviewTests": []
+      },
+      "appContract": {
+        "appBacked": true,
+        "aiAppsCompatibleFlag": true,
+        "implementedStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "requiredStages": [
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "warnings": [],
+        "topologyDiagnostics": []
+      },
+      "guidance": {
+        "mode": "automatic",
+        "nextStep": "**Action Required: Test Validation Incomplete** Test definitions are synchronized, but 5 canonical results are missing or stale. Run node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_INCREASE_PLAN_PR exactly once without --run-label. If it returns local judge requests, complete and attach them once, then refresh this focused sync plan. Suggested natural-language prompt: \"Run the complete canonical workflow test suite for FORECAST_INCREASE_PLAN_PR, complete local judging when required, and regenerate all reports.\" Do not call get-workflow-test-final-summary yet.",
+        "notes": [
+          "Do not delete review tests automatically; they may be intentionally custom.",
+          "Use record-now for representative create actions that can observe real environment data.",
+          "For app-stage baseline-replay actions whose baseTestFile points to another planned action, create/record that representative record-now test before invoking the replay action.",
+          "Use --base-test-file with testDataOverrides for model-generated alternate-path actions when a ready recorded baseline exists.",
+          "Judge contract review is available for: init-display, query, summary, init-actions. Do not update those existing judge contracts unless the user explicitly asks for judge review or repair.",
+          "Ask the user only for external blockers such as remote overwrite conflicts, missing required environment data, or secrets."
+        ]
+      }
+    },
+    {
+      "workflowFile": "src/workflows/forecast_panel_forecast_history.wf",
+      "workflow": {
+        "workflowCode": "FORECAST_PANEL_FORECAST_HISTORY",
+        "status": "DRAFT",
+        "version": 94537000,
+        "name": "内示＆履歴 パネル（内示管理）",
+        "description": "内示管理 Agentic アプリの「内示＆履歴」パネル専用ワークフロー。内蔵データから当該パネルの一覧を表示し、質問応答・要約・アクション・メール下書きも提供する。",
+        "family": "COMMON",
+        "product": "OTHER"
+      },
+      "view": {
+        "mode": "full"
+      },
+      "summary": {
+        "totalActions": 0,
+        "definitionActionsRemaining": 0,
+        "definitionsSynchronized": true,
+        "coverageComplete": true,
+        "expectedScenarioCount": 5,
+        "coveredScenarioCount": 5,
+        "missing": 0,
+        "outOfSync": 0,
+        "needsReview": 0,
+        "upToDate": 5,
+        "pendingNoAttempt": 0,
+        "deferred": 0
+      },
+      "actions": [],
+      "scenarioInventory": [
+        {
+          "status": "up_to_date",
+          "testName": "init-display",
+          "testFile": "test/workflows/forecast_panel_forecast_history/init-display.json",
+          "scenarioId": "app-init-display",
+          "scenarioKind": "app-stage",
+          "displayOrder": 100,
+          "title": "Agentic App Init Display Path",
+          "purpose": "Verify the workflow routes the Agentic App InitDisplay trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitDisplay",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitDisplay",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "query",
+          "testFile": "test/workflows/forecast_panel_forecast_history/query.json",
+          "scenarioId": "app-query",
+          "scenarioKind": "app-stage",
+          "displayOrder": 101,
+          "title": "Agentic App Query Path",
+          "purpose": "Verify the workflow routes the Agentic App Query trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Query",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "ANSWER_QUESTION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Query",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "summary",
+          "testFile": "test/workflows/forecast_panel_forecast_history/summary.json",
+          "scenarioId": "app-summary",
+          "scenarioKind": "app-stage",
+          "displayOrder": 102,
+          "title": "Agentic App Summary Path",
+          "purpose": "Verify the workflow routes the Agentic App Summary trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Summary",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUMMARIZE_SITUATION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Summary",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-actions",
+          "testFile": "test/workflows/forecast_panel_forecast_history/init-actions.json",
+          "scenarioId": "app-init-actions",
+          "scenarioKind": "app-stage",
+          "displayOrder": 103,
+          "title": "Agentic App Init Actions Path",
+          "purpose": "Verify the workflow routes the Agentic App InitActions trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitActions",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUGGEST_ACTIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitActions",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-communications",
+          "testFile": "test/workflows/forecast_panel_forecast_history/init-communications.json",
+          "scenarioId": "app-init-communications",
+          "scenarioKind": "app-stage",
+          "displayOrder": 104,
+          "title": "Agentic App Init Communications Path",
+          "purpose": "Verify the workflow routes the Agentic App InitCommunications trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitCommunications",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "DRAFT_COMMUNICATIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitCommunications",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        }
+      ],
+      "finalValidation": {
+        "status": "suite-run-required",
+        "expectedTestCount": 5,
+        "currentTestCount": 0,
+        "missingTests": [],
+        "staleTests": [
+          {
+            "testName": "init-display",
+            "testFile": "test/workflows/forecast_panel_forecast_history/init-display.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "query",
+            "testFile": "test/workflows/forecast_panel_forecast_history/query.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "summary",
+            "testFile": "test/workflows/forecast_panel_forecast_history/summary.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-actions",
+            "testFile": "test/workflows/forecast_panel_forecast_history/init-actions.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-communications",
+            "testFile": "test/workflows/forecast_panel_forecast_history/init-communications.json",
+            "reason": "The report was produced from an older workflow definition."
+          }
+        ],
+        "needsJudgeTests": [],
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_FORECAST_HISTORY",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_FORECAST_HISTORY, complete local judging when required, and regenerate all reports."
+      },
+      "requiredContinuation": {
+        "type": "run-canonical-suite",
+        "blocking": true,
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_FORECAST_HISTORY",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_FORECAST_HISTORY, complete local judging when required, and regenerate all reports.",
+        "reason": "Test definitions are synchronized, but canonical execution results and reports are missing or stale."
+      },
+      "finalSummaryAllowed": false,
+      "syncLoopState": "validation-required",
+      "changeImpact": {
+        "status": "current",
+        "counts": {
+          "missing": 0,
+          "outOfSync": 0,
+          "needsReview": 0,
+          "upToDate": 5
+        },
+        "affectedGeneratedTests": [],
+        "reviewTests": []
+      },
+      "appContract": {
+        "appBacked": true,
+        "aiAppsCompatibleFlag": true,
+        "implementedStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "requiredStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "warnings": [],
+        "topologyDiagnostics": []
+      },
+      "guidance": {
+        "mode": "automatic",
+        "nextStep": "**Action Required: Test Validation Incomplete** Test definitions are synchronized, but 5 canonical results are missing or stale. Run node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_FORECAST_HISTORY exactly once without --run-label. If it returns local judge requests, complete and attach them once, then refresh this focused sync plan. Suggested natural-language prompt: \"Run the complete canonical workflow test suite for FORECAST_PANEL_FORECAST_HISTORY, complete local judging when required, and regenerate all reports.\" Do not call get-workflow-test-final-summary yet.",
+        "notes": [
+          "Do not delete review tests automatically; they may be intentionally custom.",
+          "Use record-now for representative create actions that can observe real environment data.",
+          "For app-stage baseline-replay actions whose baseTestFile points to another planned action, create/record that representative record-now test before invoking the replay action.",
+          "Use --base-test-file with testDataOverrides for model-generated alternate-path actions when a ready recorded baseline exists.",
+          "Judge contract review is available for: init-display. Do not update those existing judge contracts unless the user explicitly asks for judge review or repair.",
+          "Ask the user only for external blockers such as remote overwrite conflicts, missing required environment data, or secrets."
+        ]
+      }
+    },
+    {
+      "workflowFile": "src/workflows/forecast_panel_inventory.wf",
+      "workflow": {
+        "workflowCode": "FORECAST_PANEL_INVENTORY",
+        "status": "DRAFT",
+        "version": 94537009,
+        "name": "在庫 パネル（内示管理）",
+        "description": "内示管理 Agentic アプリの「在庫」パネル専用ワークフロー。内蔵データから当該パネルの一覧を表示し、質問応答・要約・アクション・メール下書きも提供する。",
+        "family": "COMMON",
+        "product": "OTHER"
+      },
+      "view": {
+        "mode": "full"
+      },
+      "summary": {
+        "totalActions": 0,
+        "definitionActionsRemaining": 0,
+        "definitionsSynchronized": true,
+        "coverageComplete": true,
+        "expectedScenarioCount": 5,
+        "coveredScenarioCount": 5,
+        "missing": 0,
+        "outOfSync": 0,
+        "needsReview": 0,
+        "upToDate": 5,
+        "pendingNoAttempt": 0,
+        "deferred": 0
+      },
+      "actions": [],
+      "scenarioInventory": [
+        {
+          "status": "up_to_date",
+          "testName": "init-display",
+          "testFile": "test/workflows/forecast_panel_inventory/init-display.json",
+          "scenarioId": "app-init-display",
+          "scenarioKind": "app-stage",
+          "displayOrder": 100,
+          "title": "Agentic App Init Display Path",
+          "purpose": "Verify the workflow routes the Agentic App InitDisplay trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitDisplay",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitDisplay",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "query",
+          "testFile": "test/workflows/forecast_panel_inventory/query.json",
+          "scenarioId": "app-query",
+          "scenarioKind": "app-stage",
+          "displayOrder": 101,
+          "title": "Agentic App Query Path",
+          "purpose": "Verify the workflow routes the Agentic App Query trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Query",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "ANSWER_QUESTION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Query",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "summary",
+          "testFile": "test/workflows/forecast_panel_inventory/summary.json",
+          "scenarioId": "app-summary",
+          "scenarioKind": "app-stage",
+          "displayOrder": 102,
+          "title": "Agentic App Summary Path",
+          "purpose": "Verify the workflow routes the Agentic App Summary trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Summary",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUMMARIZE_SITUATION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Summary",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-actions",
+          "testFile": "test/workflows/forecast_panel_inventory/init-actions.json",
+          "scenarioId": "app-init-actions",
+          "scenarioKind": "app-stage",
+          "displayOrder": 103,
+          "title": "Agentic App Init Actions Path",
+          "purpose": "Verify the workflow routes the Agentic App InitActions trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitActions",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUGGEST_ACTIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitActions",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-communications",
+          "testFile": "test/workflows/forecast_panel_inventory/init-communications.json",
+          "scenarioId": "app-init-communications",
+          "scenarioKind": "app-stage",
+          "displayOrder": 104,
+          "title": "Agentic App Init Communications Path",
+          "purpose": "Verify the workflow routes the Agentic App InitCommunications trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitCommunications",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "DRAFT_COMMUNICATIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitCommunications",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        }
+      ],
+      "finalValidation": {
+        "status": "suite-run-required",
+        "expectedTestCount": 5,
+        "currentTestCount": 0,
+        "missingTests": [],
+        "staleTests": [
+          {
+            "testName": "init-display",
+            "testFile": "test/workflows/forecast_panel_inventory/init-display.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "query",
+            "testFile": "test/workflows/forecast_panel_inventory/query.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "summary",
+            "testFile": "test/workflows/forecast_panel_inventory/summary.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-actions",
+            "testFile": "test/workflows/forecast_panel_inventory/init-actions.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-communications",
+            "testFile": "test/workflows/forecast_panel_inventory/init-communications.json",
+            "reason": "The report was produced from an older workflow definition."
+          }
+        ],
+        "needsJudgeTests": [],
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_INVENTORY",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_INVENTORY, complete local judging when required, and regenerate all reports."
+      },
+      "requiredContinuation": {
+        "type": "run-canonical-suite",
+        "blocking": true,
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_INVENTORY",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_INVENTORY, complete local judging when required, and regenerate all reports.",
+        "reason": "Test definitions are synchronized, but canonical execution results and reports are missing or stale."
+      },
+      "finalSummaryAllowed": false,
+      "syncLoopState": "validation-required",
+      "changeImpact": {
+        "status": "current",
+        "counts": {
+          "missing": 0,
+          "outOfSync": 0,
+          "needsReview": 0,
+          "upToDate": 5
+        },
+        "affectedGeneratedTests": [],
+        "reviewTests": []
+      },
+      "appContract": {
+        "appBacked": true,
+        "aiAppsCompatibleFlag": true,
+        "implementedStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "requiredStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "warnings": [],
+        "topologyDiagnostics": []
+      },
+      "guidance": {
+        "mode": "automatic",
+        "nextStep": "**Action Required: Test Validation Incomplete** Test definitions are synchronized, but 5 canonical results are missing or stale. Run node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_INVENTORY exactly once without --run-label. If it returns local judge requests, complete and attach them once, then refresh this focused sync plan. Suggested natural-language prompt: \"Run the complete canonical workflow test suite for FORECAST_PANEL_INVENTORY, complete local judging when required, and regenerate all reports.\" Do not call get-workflow-test-final-summary yet.",
+        "notes": [
+          "Do not delete review tests automatically; they may be intentionally custom.",
+          "Use record-now for representative create actions that can observe real environment data.",
+          "For app-stage baseline-replay actions whose baseTestFile points to another planned action, create/record that representative record-now test before invoking the replay action.",
+          "Use --base-test-file with testDataOverrides for model-generated alternate-path actions when a ready recorded baseline exists.",
+          "Judge contract review is available for: init-display. Do not update those existing judge contracts unless the user explicitly asks for judge review or repair.",
+          "Ask the user only for external blockers such as remote overwrite conflicts, missing required environment data, or secrets."
+        ]
+      }
+    },
+    {
+      "workflowFile": "src/workflows/forecast_panel_pending_approvals.wf",
+      "workflow": {
+        "workflowCode": "FORECAST_PANEL_PENDING_APPROVALS",
+        "status": "DRAFT",
+        "version": 94537019,
+        "name": "購買申請承認待ち パネル（内示管理）",
+        "description": "内示管理 Agentic アプリの「購買申請承認待ち」パネル専用ワークフロー。内蔵データから当該パネルの一覧を表示し、質問応答・要約・アクション・メール下書きも提供する。",
+        "family": "COMMON",
+        "product": "OTHER"
+      },
+      "view": {
+        "mode": "full"
+      },
+      "summary": {
+        "totalActions": 0,
+        "definitionActionsRemaining": 0,
+        "definitionsSynchronized": true,
+        "coverageComplete": true,
+        "expectedScenarioCount": 5,
+        "coveredScenarioCount": 5,
+        "missing": 0,
+        "outOfSync": 0,
+        "needsReview": 0,
+        "upToDate": 5,
+        "pendingNoAttempt": 0,
+        "deferred": 0
+      },
+      "actions": [],
+      "scenarioInventory": [
+        {
+          "status": "up_to_date",
+          "testName": "init-display",
+          "testFile": "test/workflows/forecast_panel_pending_approvals/init-display.json",
+          "scenarioId": "app-init-display",
+          "scenarioKind": "app-stage",
+          "displayOrder": 100,
+          "title": "Agentic App Init Display Path",
+          "purpose": "Verify the workflow routes the Agentic App InitDisplay trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitDisplay",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitDisplay",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "query",
+          "testFile": "test/workflows/forecast_panel_pending_approvals/query.json",
+          "scenarioId": "app-query",
+          "scenarioKind": "app-stage",
+          "displayOrder": 101,
+          "title": "Agentic App Query Path",
+          "purpose": "Verify the workflow routes the Agentic App Query trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Query",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "ANSWER_QUESTION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Query",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "summary",
+          "testFile": "test/workflows/forecast_panel_pending_approvals/summary.json",
+          "scenarioId": "app-summary",
+          "scenarioKind": "app-stage",
+          "displayOrder": 102,
+          "title": "Agentic App Summary Path",
+          "purpose": "Verify the workflow routes the Agentic App Summary trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Summary",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUMMARIZE_SITUATION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Summary",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-actions",
+          "testFile": "test/workflows/forecast_panel_pending_approvals/init-actions.json",
+          "scenarioId": "app-init-actions",
+          "scenarioKind": "app-stage",
+          "displayOrder": 103,
+          "title": "Agentic App Init Actions Path",
+          "purpose": "Verify the workflow routes the Agentic App InitActions trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitActions",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUGGEST_ACTIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitActions",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-communications",
+          "testFile": "test/workflows/forecast_panel_pending_approvals/init-communications.json",
+          "scenarioId": "app-init-communications",
+          "scenarioKind": "app-stage",
+          "displayOrder": 104,
+          "title": "Agentic App Init Communications Path",
+          "purpose": "Verify the workflow routes the Agentic App InitCommunications trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitCommunications",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "DRAFT_COMMUNICATIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitCommunications",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        }
+      ],
+      "finalValidation": {
+        "status": "suite-run-required",
+        "expectedTestCount": 5,
+        "currentTestCount": 0,
+        "missingTests": [],
+        "staleTests": [
+          {
+            "testName": "init-display",
+            "testFile": "test/workflows/forecast_panel_pending_approvals/init-display.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "query",
+            "testFile": "test/workflows/forecast_panel_pending_approvals/query.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "summary",
+            "testFile": "test/workflows/forecast_panel_pending_approvals/summary.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-actions",
+            "testFile": "test/workflows/forecast_panel_pending_approvals/init-actions.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-communications",
+            "testFile": "test/workflows/forecast_panel_pending_approvals/init-communications.json",
+            "reason": "The report was produced from an older workflow definition."
+          }
+        ],
+        "needsJudgeTests": [],
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_PENDING_APPROVALS",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_PENDING_APPROVALS, complete local judging when required, and regenerate all reports."
+      },
+      "requiredContinuation": {
+        "type": "run-canonical-suite",
+        "blocking": true,
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_PENDING_APPROVALS",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_PENDING_APPROVALS, complete local judging when required, and regenerate all reports.",
+        "reason": "Test definitions are synchronized, but canonical execution results and reports are missing or stale."
+      },
+      "finalSummaryAllowed": false,
+      "syncLoopState": "validation-required",
+      "changeImpact": {
+        "status": "current",
+        "counts": {
+          "missing": 0,
+          "outOfSync": 0,
+          "needsReview": 0,
+          "upToDate": 5
+        },
+        "affectedGeneratedTests": [],
+        "reviewTests": []
+      },
+      "appContract": {
+        "appBacked": true,
+        "aiAppsCompatibleFlag": true,
+        "implementedStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "requiredStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "warnings": [],
+        "topologyDiagnostics": []
+      },
+      "guidance": {
+        "mode": "automatic",
+        "nextStep": "**Action Required: Test Validation Incomplete** Test definitions are synchronized, but 5 canonical results are missing or stale. Run node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_PENDING_APPROVALS exactly once without --run-label. If it returns local judge requests, complete and attach them once, then refresh this focused sync plan. Suggested natural-language prompt: \"Run the complete canonical workflow test suite for FORECAST_PANEL_PENDING_APPROVALS, complete local judging when required, and regenerate all reports.\" Do not call get-workflow-test-final-summary yet.",
+        "notes": [
+          "Do not delete review tests automatically; they may be intentionally custom.",
+          "Use record-now for representative create actions that can observe real environment data.",
+          "For app-stage baseline-replay actions whose baseTestFile points to another planned action, create/record that representative record-now test before invoking the replay action.",
+          "Use --base-test-file with testDataOverrides for model-generated alternate-path actions when a ready recorded baseline exists.",
+          "Judge contract review is available for: init-display. Do not update those existing judge contracts unless the user explicitly asks for judge review or repair.",
+          "Ask the user only for external blockers such as remote overwrite conflicts, missing required environment data, or secrets."
+        ]
+      }
+    },
+    {
+      "workflowFile": "src/workflows/forecast_panel_purchase_requests.wf",
+      "workflow": {
+        "workflowCode": "FORECAST_PANEL_PURCHASE_REQUESTS",
+        "status": "DRAFT",
+        "version": 94537028,
+        "name": "購買申請 パネル（内示管理）",
+        "description": "内示管理 Agentic アプリの「購買申請」パネル専用ワークフロー。内蔵データから当該パネルの一覧を表示し、質問応答・要約・アクション・メール下書きも提供する。",
+        "family": "COMMON",
+        "product": "OTHER"
+      },
+      "view": {
+        "mode": "full"
+      },
+      "summary": {
+        "totalActions": 0,
+        "definitionActionsRemaining": 0,
+        "definitionsSynchronized": true,
+        "coverageComplete": true,
+        "expectedScenarioCount": 5,
+        "coveredScenarioCount": 5,
+        "missing": 0,
+        "outOfSync": 0,
+        "needsReview": 0,
+        "upToDate": 5,
+        "pendingNoAttempt": 0,
+        "deferred": 0
+      },
+      "actions": [],
+      "scenarioInventory": [
+        {
+          "status": "up_to_date",
+          "testName": "init-display",
+          "testFile": "test/workflows/forecast_panel_purchase_requests/init-display.json",
+          "scenarioId": "app-init-display",
+          "scenarioKind": "app-stage",
+          "displayOrder": 100,
+          "title": "Agentic App Init Display Path",
+          "purpose": "Verify the workflow routes the Agentic App InitDisplay trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitDisplay",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitDisplay",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "query",
+          "testFile": "test/workflows/forecast_panel_purchase_requests/query.json",
+          "scenarioId": "app-query",
+          "scenarioKind": "app-stage",
+          "displayOrder": 101,
+          "title": "Agentic App Query Path",
+          "purpose": "Verify the workflow routes the Agentic App Query trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Query",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "ANSWER_QUESTION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Query",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "summary",
+          "testFile": "test/workflows/forecast_panel_purchase_requests/summary.json",
+          "scenarioId": "app-summary",
+          "scenarioKind": "app-stage",
+          "displayOrder": 102,
+          "title": "Agentic App Summary Path",
+          "purpose": "Verify the workflow routes the Agentic App Summary trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Summary",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUMMARIZE_SITUATION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Summary",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-actions",
+          "testFile": "test/workflows/forecast_panel_purchase_requests/init-actions.json",
+          "scenarioId": "app-init-actions",
+          "scenarioKind": "app-stage",
+          "displayOrder": 103,
+          "title": "Agentic App Init Actions Path",
+          "purpose": "Verify the workflow routes the Agentic App InitActions trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitActions",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUGGEST_ACTIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitActions",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-communications",
+          "testFile": "test/workflows/forecast_panel_purchase_requests/init-communications.json",
+          "scenarioId": "app-init-communications",
+          "scenarioKind": "app-stage",
+          "displayOrder": 104,
+          "title": "Agentic App Init Communications Path",
+          "purpose": "Verify the workflow routes the Agentic App InitCommunications trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitCommunications",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "DRAFT_COMMUNICATIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitCommunications",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        }
+      ],
+      "finalValidation": {
+        "status": "suite-run-required",
+        "expectedTestCount": 5,
+        "currentTestCount": 0,
+        "missingTests": [],
+        "staleTests": [
+          {
+            "testName": "init-display",
+            "testFile": "test/workflows/forecast_panel_purchase_requests/init-display.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "query",
+            "testFile": "test/workflows/forecast_panel_purchase_requests/query.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "summary",
+            "testFile": "test/workflows/forecast_panel_purchase_requests/summary.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-actions",
+            "testFile": "test/workflows/forecast_panel_purchase_requests/init-actions.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-communications",
+            "testFile": "test/workflows/forecast_panel_purchase_requests/init-communications.json",
+            "reason": "The report was produced from an older workflow definition."
+          }
+        ],
+        "needsJudgeTests": [],
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_PURCHASE_REQUESTS",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_PURCHASE_REQUESTS, complete local judging when required, and regenerate all reports."
+      },
+      "requiredContinuation": {
+        "type": "run-canonical-suite",
+        "blocking": true,
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_PURCHASE_REQUESTS",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_PURCHASE_REQUESTS, complete local judging when required, and regenerate all reports.",
+        "reason": "Test definitions are synchronized, but canonical execution results and reports are missing or stale."
+      },
+      "finalSummaryAllowed": false,
+      "syncLoopState": "validation-required",
+      "changeImpact": {
+        "status": "current",
+        "counts": {
+          "missing": 0,
+          "outOfSync": 0,
+          "needsReview": 0,
+          "upToDate": 5
+        },
+        "affectedGeneratedTests": [],
+        "reviewTests": []
+      },
+      "appContract": {
+        "appBacked": true,
+        "aiAppsCompatibleFlag": true,
+        "implementedStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "requiredStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "warnings": [],
+        "topologyDiagnostics": []
+      },
+      "guidance": {
+        "mode": "automatic",
+        "nextStep": "**Action Required: Test Validation Incomplete** Test definitions are synchronized, but 5 canonical results are missing or stale. Run node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_PURCHASE_REQUESTS exactly once without --run-label. If it returns local judge requests, complete and attach them once, then refresh this focused sync plan. Suggested natural-language prompt: \"Run the complete canonical workflow test suite for FORECAST_PANEL_PURCHASE_REQUESTS, complete local judging when required, and regenerate all reports.\" Do not call get-workflow-test-final-summary yet.",
+        "notes": [
+          "Do not delete review tests automatically; they may be intentionally custom.",
+          "Use record-now for representative create actions that can observe real environment data.",
+          "For app-stage baseline-replay actions whose baseTestFile points to another planned action, create/record that representative record-now test before invoking the replay action.",
+          "Use --base-test-file with testDataOverrides for model-generated alternate-path actions when a ready recorded baseline exists.",
+          "Judge contract review is available for: init-display. Do not update those existing judge contracts unless the user explicitly asks for judge review or repair.",
+          "Ask the user only for external blockers such as remote overwrite conflicts, missing required environment data, or secrets."
+        ]
+      }
+    },
+    {
+      "workflowFile": "src/workflows/forecast_panel_sales_orders.wf",
+      "workflow": {
+        "workflowCode": "FORECAST_PANEL_SALES_ORDERS",
+        "status": "DRAFT",
+        "version": 94537038,
+        "name": "販売注文 パネル（内示管理）",
+        "description": "内示管理 Agentic アプリの「販売注文」パネル専用ワークフロー。内蔵データから当該パネルの一覧を表示し、質問応答・要約・アクション・メール下書きも提供する。",
+        "family": "COMMON",
+        "product": "OTHER"
+      },
+      "view": {
+        "mode": "full"
+      },
+      "summary": {
+        "totalActions": 0,
+        "definitionActionsRemaining": 0,
+        "definitionsSynchronized": true,
+        "coverageComplete": true,
+        "expectedScenarioCount": 5,
+        "coveredScenarioCount": 5,
+        "missing": 0,
+        "outOfSync": 0,
+        "needsReview": 0,
+        "upToDate": 5,
+        "pendingNoAttempt": 0,
+        "deferred": 0
+      },
+      "actions": [],
+      "scenarioInventory": [
+        {
+          "status": "up_to_date",
+          "testName": "init-display",
+          "testFile": "test/workflows/forecast_panel_sales_orders/init-display.json",
+          "scenarioId": "app-init-display",
+          "scenarioKind": "app-stage",
+          "displayOrder": 100,
+          "title": "Agentic App Init Display Path",
+          "purpose": "Verify the workflow routes the Agentic App InitDisplay trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitDisplay",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitDisplay",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "query",
+          "testFile": "test/workflows/forecast_panel_sales_orders/query.json",
+          "scenarioId": "app-query",
+          "scenarioKind": "app-stage",
+          "displayOrder": 101,
+          "title": "Agentic App Query Path",
+          "purpose": "Verify the workflow routes the Agentic App Query trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Query",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "ANSWER_QUESTION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Query",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "summary",
+          "testFile": "test/workflows/forecast_panel_sales_orders/summary.json",
+          "scenarioId": "app-summary",
+          "scenarioKind": "app-stage",
+          "displayOrder": 102,
+          "title": "Agentic App Summary Path",
+          "purpose": "Verify the workflow routes the Agentic App Summary trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Summary",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUMMARIZE_SITUATION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Summary",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-actions",
+          "testFile": "test/workflows/forecast_panel_sales_orders/init-actions.json",
+          "scenarioId": "app-init-actions",
+          "scenarioKind": "app-stage",
+          "displayOrder": 103,
+          "title": "Agentic App Init Actions Path",
+          "purpose": "Verify the workflow routes the Agentic App InitActions trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitActions",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUGGEST_ACTIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitActions",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-communications",
+          "testFile": "test/workflows/forecast_panel_sales_orders/init-communications.json",
+          "scenarioId": "app-init-communications",
+          "scenarioKind": "app-stage",
+          "displayOrder": 104,
+          "title": "Agentic App Init Communications Path",
+          "purpose": "Verify the workflow routes the Agentic App InitCommunications trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitCommunications",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "DRAFT_COMMUNICATIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitCommunications",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        }
+      ],
+      "finalValidation": {
+        "status": "suite-run-required",
+        "expectedTestCount": 5,
+        "currentTestCount": 0,
+        "missingTests": [],
+        "staleTests": [
+          {
+            "testName": "init-display",
+            "testFile": "test/workflows/forecast_panel_sales_orders/init-display.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "query",
+            "testFile": "test/workflows/forecast_panel_sales_orders/query.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "summary",
+            "testFile": "test/workflows/forecast_panel_sales_orders/summary.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-actions",
+            "testFile": "test/workflows/forecast_panel_sales_orders/init-actions.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-communications",
+            "testFile": "test/workflows/forecast_panel_sales_orders/init-communications.json",
+            "reason": "The report was produced from an older workflow definition."
+          }
+        ],
+        "needsJudgeTests": [],
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_SALES_ORDERS",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_SALES_ORDERS, complete local judging when required, and regenerate all reports."
+      },
+      "requiredContinuation": {
+        "type": "run-canonical-suite",
+        "blocking": true,
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_SALES_ORDERS",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_SALES_ORDERS, complete local judging when required, and regenerate all reports.",
+        "reason": "Test definitions are synchronized, but canonical execution results and reports are missing or stale."
+      },
+      "finalSummaryAllowed": false,
+      "syncLoopState": "validation-required",
+      "changeImpact": {
+        "status": "current",
+        "counts": {
+          "missing": 0,
+          "outOfSync": 0,
+          "needsReview": 0,
+          "upToDate": 5
+        },
+        "affectedGeneratedTests": [],
+        "reviewTests": []
+      },
+      "appContract": {
+        "appBacked": true,
+        "aiAppsCompatibleFlag": true,
+        "implementedStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "requiredStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "warnings": [],
+        "topologyDiagnostics": []
+      },
+      "guidance": {
+        "mode": "automatic",
+        "nextStep": "**Action Required: Test Validation Incomplete** Test definitions are synchronized, but 5 canonical results are missing or stale. Run node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_SALES_ORDERS exactly once without --run-label. If it returns local judge requests, complete and attach them once, then refresh this focused sync plan. Suggested natural-language prompt: \"Run the complete canonical workflow test suite for FORECAST_PANEL_SALES_ORDERS, complete local judging when required, and regenerate all reports.\" Do not call get-workflow-test-final-summary yet.",
+        "notes": [
+          "Do not delete review tests automatically; they may be intentionally custom.",
+          "Use record-now for representative create actions that can observe real environment data.",
+          "For app-stage baseline-replay actions whose baseTestFile points to another planned action, create/record that representative record-now test before invoking the replay action.",
+          "Use --base-test-file with testDataOverrides for model-generated alternate-path actions when a ready recorded baseline exists.",
+          "Judge contract review is available for: init-display. Do not update those existing judge contracts unless the user explicitly asks for judge review or repair.",
+          "Ask the user only for external blockers such as remote overwrite conflicts, missing required environment data, or secrets."
+        ]
+      }
+    },
+    {
+      "workflowFile": "src/workflows/forecast_panel_shortage_alerts.wf",
+      "workflow": {
+        "workflowCode": "FORECAST_PANEL_SHORTAGE_ALERTS",
+        "status": "DRAFT",
+        "version": 94537095,
+        "name": "在庫不足アラート パネル（内示管理）",
+        "description": "内示管理 Agentic アプリの「在庫不足アラート」パネル専用ワークフロー。内蔵データから当該パネルの一覧を表示し、質問応答・要約・アクション・メール下書きも提供する。",
+        "family": "COMMON",
+        "product": "OTHER"
+      },
+      "view": {
+        "mode": "full"
+      },
+      "summary": {
+        "totalActions": 0,
+        "definitionActionsRemaining": 0,
+        "definitionsSynchronized": true,
+        "coverageComplete": true,
+        "expectedScenarioCount": 5,
+        "coveredScenarioCount": 5,
+        "missing": 0,
+        "outOfSync": 0,
+        "needsReview": 0,
+        "upToDate": 5,
+        "pendingNoAttempt": 0,
+        "deferred": 0
+      },
+      "actions": [],
+      "scenarioInventory": [
+        {
+          "status": "up_to_date",
+          "testName": "init-display",
+          "testFile": "test/workflows/forecast_panel_shortage_alerts/init-display.json",
+          "scenarioId": "app-init-display",
+          "scenarioKind": "app-stage",
+          "displayOrder": 100,
+          "title": "Agentic App Init Display Path",
+          "purpose": "Verify the workflow routes the Agentic App InitDisplay trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitDisplay",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitDisplay",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "query",
+          "testFile": "test/workflows/forecast_panel_shortage_alerts/query.json",
+          "scenarioId": "app-query",
+          "scenarioKind": "app-stage",
+          "displayOrder": 101,
+          "title": "Agentic App Query Path",
+          "purpose": "Verify the workflow routes the Agentic App Query trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Query",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "ANSWER_QUESTION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Query",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "summary",
+          "testFile": "test/workflows/forecast_panel_shortage_alerts/summary.json",
+          "scenarioId": "app-summary",
+          "scenarioKind": "app-stage",
+          "displayOrder": 102,
+          "title": "Agentic App Summary Path",
+          "purpose": "Verify the workflow routes the Agentic App Summary trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Summary",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUMMARIZE_SITUATION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Summary",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-actions",
+          "testFile": "test/workflows/forecast_panel_shortage_alerts/init-actions.json",
+          "scenarioId": "app-init-actions",
+          "scenarioKind": "app-stage",
+          "displayOrder": 103,
+          "title": "Agentic App Init Actions Path",
+          "purpose": "Verify the workflow routes the Agentic App InitActions trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitActions",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUGGEST_ACTIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitActions",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-communications",
+          "testFile": "test/workflows/forecast_panel_shortage_alerts/init-communications.json",
+          "scenarioId": "app-init-communications",
+          "scenarioKind": "app-stage",
+          "displayOrder": 104,
+          "title": "Agentic App Init Communications Path",
+          "purpose": "Verify the workflow routes the Agentic App InitCommunications trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitCommunications",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "DRAFT_COMMUNICATIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitCommunications",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        }
+      ],
+      "finalValidation": {
+        "status": "suite-run-required",
+        "expectedTestCount": 5,
+        "currentTestCount": 0,
+        "missingTests": [],
+        "staleTests": [
+          {
+            "testName": "init-display",
+            "testFile": "test/workflows/forecast_panel_shortage_alerts/init-display.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "query",
+            "testFile": "test/workflows/forecast_panel_shortage_alerts/query.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "summary",
+            "testFile": "test/workflows/forecast_panel_shortage_alerts/summary.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-actions",
+            "testFile": "test/workflows/forecast_panel_shortage_alerts/init-actions.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-communications",
+            "testFile": "test/workflows/forecast_panel_shortage_alerts/init-communications.json",
+            "reason": "The report was produced from an older workflow definition."
+          }
+        ],
+        "needsJudgeTests": [],
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_SHORTAGE_ALERTS",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_SHORTAGE_ALERTS, complete local judging when required, and regenerate all reports."
+      },
+      "requiredContinuation": {
+        "type": "run-canonical-suite",
+        "blocking": true,
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_SHORTAGE_ALERTS",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_SHORTAGE_ALERTS, complete local judging when required, and regenerate all reports.",
+        "reason": "Test definitions are synchronized, but canonical execution results and reports are missing or stale."
+      },
+      "finalSummaryAllowed": false,
+      "syncLoopState": "validation-required",
+      "changeImpact": {
+        "status": "current",
+        "counts": {
+          "missing": 0,
+          "outOfSync": 0,
+          "needsReview": 0,
+          "upToDate": 5
+        },
+        "affectedGeneratedTests": [],
+        "reviewTests": []
+      },
+      "appContract": {
+        "appBacked": true,
+        "aiAppsCompatibleFlag": true,
+        "implementedStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "requiredStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "warnings": [],
+        "topologyDiagnostics": []
+      },
+      "guidance": {
+        "mode": "automatic",
+        "nextStep": "**Action Required: Test Validation Incomplete** Test definitions are synchronized, but 5 canonical results are missing or stale. Run node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_SHORTAGE_ALERTS exactly once without --run-label. If it returns local judge requests, complete and attach them once, then refresh this focused sync plan. Suggested natural-language prompt: \"Run the complete canonical workflow test suite for FORECAST_PANEL_SHORTAGE_ALERTS, complete local judging when required, and regenerate all reports.\" Do not call get-workflow-test-final-summary yet.",
+        "notes": [
+          "Do not delete review tests automatically; they may be intentionally custom.",
+          "Use record-now for representative create actions that can observe real environment data.",
+          "For app-stage baseline-replay actions whose baseTestFile points to another planned action, create/record that representative record-now test before invoking the replay action.",
+          "Use --base-test-file with testDataOverrides for model-generated alternate-path actions when a ready recorded baseline exists.",
+          "Judge contract review is available for: init-display. Do not update those existing judge contracts unless the user explicitly asks for judge review or repair.",
+          "Ask the user only for external blockers such as remote overwrite conflicts, missing required environment data, or secrets."
+        ]
+      }
+    },
+    {
+      "workflowFile": "src/workflows/forecast_panel_supplier_responses.wf",
+      "workflow": {
+        "workflowCode": "FORECAST_PANEL_SUPPLIER_RESPONSES",
+        "status": "DRAFT",
+        "version": 94537060,
+        "name": "サプライヤー回答 パネル（内示管理）",
+        "description": "内示管理 Agentic アプリの「サプライヤー回答」パネル専用ワークフロー。内蔵データから当該パネルの一覧を表示し、質問応答・要約・アクション・メール下書きも提供する。",
+        "family": "COMMON",
+        "product": "OTHER"
+      },
+      "view": {
+        "mode": "full"
+      },
+      "summary": {
+        "totalActions": 0,
+        "definitionActionsRemaining": 0,
+        "definitionsSynchronized": true,
+        "coverageComplete": true,
+        "expectedScenarioCount": 5,
+        "coveredScenarioCount": 5,
+        "missing": 0,
+        "outOfSync": 0,
+        "needsReview": 0,
+        "upToDate": 5,
+        "pendingNoAttempt": 0,
+        "deferred": 0
+      },
+      "actions": [],
+      "scenarioInventory": [
+        {
+          "status": "up_to_date",
+          "testName": "init-display",
+          "testFile": "test/workflows/forecast_panel_supplier_responses/init-display.json",
+          "scenarioId": "app-init-display",
+          "scenarioKind": "app-stage",
+          "displayOrder": 100,
+          "title": "Agentic App Init Display Path",
+          "purpose": "Verify the workflow routes the Agentic App InitDisplay trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitDisplay",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitDisplay",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "changed",
+          "judgeContractReviewReason": "The workflow semantic output contract changed since this judge was explicitly authored. The existing judge remains unchanged until the user requests a review."
+        },
+        {
+          "status": "up_to_date",
+          "testName": "query",
+          "testFile": "test/workflows/forecast_panel_supplier_responses/query.json",
+          "scenarioId": "app-query",
+          "scenarioKind": "app-stage",
+          "displayOrder": 101,
+          "title": "Agentic App Query Path",
+          "purpose": "Verify the workflow routes the Agentic App Query trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Query",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "ANSWER_QUESTION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Query",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "summary",
+          "testFile": "test/workflows/forecast_panel_supplier_responses/summary.json",
+          "scenarioId": "app-summary",
+          "scenarioKind": "app-stage",
+          "displayOrder": 102,
+          "title": "Agentic App Summary Path",
+          "purpose": "Verify the workflow routes the Agentic App Summary trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "Summary",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUMMARIZE_SITUATION"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "Summary",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-actions",
+          "testFile": "test/workflows/forecast_panel_supplier_responses/init-actions.json",
+          "scenarioId": "app-init-actions",
+          "scenarioKind": "app-stage",
+          "displayOrder": 103,
+          "title": "Agentic App Init Actions Path",
+          "purpose": "Verify the workflow routes the Agentic App InitActions trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitActions",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "SUGGEST_ACTIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitActions",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        },
+        {
+          "status": "up_to_date",
+          "testName": "init-communications",
+          "testFile": "test/workflows/forecast_panel_supplier_responses/init-communications.json",
+          "scenarioId": "app-init-communications",
+          "scenarioKind": "app-stage",
+          "displayOrder": 104,
+          "title": "Agentic App Init Communications Path",
+          "purpose": "Verify the workflow routes the Agentic App InitCommunications trigger context through its dedicated app-stage path and returns the expected app-stage output.",
+          "dataCapturePolicy": "model-generated",
+          "appStage": "InitCommunications",
+          "recordablePath": [],
+          "dataPathSignature": "",
+          "expectedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "DRAFT_COMMUNICATIONS"
+            ],
+            "mustNotExecute": [
+              "BUILD_STARTUP_VIEW",
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS"
+            ]
+          },
+          "predictedPath": {
+            "mustExecute": [
+              "FETCH_CONTEXT",
+              "ROUTE_STAGE",
+              "BUILD_STARTUP_VIEW"
+            ],
+            "mustNotExecute": [
+              "ANSWER_QUESTION",
+              "SUMMARIZE_SITUATION",
+              "SUGGEST_ACTIONS",
+              "DRAFT_COMMUNICATIONS"
+            ]
+          },
+          "pathSource": "predicted",
+          "inputSource": "default",
+          "routingDecisionContext": [
+            {
+              "nodeCode": "ROUTE_STAGE",
+              "nodeType": "SWITCH",
+              "expectedOutcome": "InitCommunications",
+              "expression": "{{$context.$app.$OraMessageHint}}"
+            }
+          ],
+          "requiresRuntimePathValidation": false,
+          "primaryClass": true,
+          "judgeContractState": "current"
+        }
+      ],
+      "finalValidation": {
+        "status": "suite-run-required",
+        "expectedTestCount": 5,
+        "currentTestCount": 0,
+        "missingTests": [],
+        "staleTests": [
+          {
+            "testName": "init-display",
+            "testFile": "test/workflows/forecast_panel_supplier_responses/init-display.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "query",
+            "testFile": "test/workflows/forecast_panel_supplier_responses/query.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "summary",
+            "testFile": "test/workflows/forecast_panel_supplier_responses/summary.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-actions",
+            "testFile": "test/workflows/forecast_panel_supplier_responses/init-actions.json",
+            "reason": "The report was produced from an older workflow definition."
+          },
+          {
+            "testName": "init-communications",
+            "testFile": "test/workflows/forecast_panel_supplier_responses/init-communications.json",
+            "reason": "The report was produced from an older workflow definition."
+          }
+        ],
+        "needsJudgeTests": [],
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_SUPPLIER_RESPONSES",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_SUPPLIER_RESPONSES, complete local judging when required, and regenerate all reports."
+      },
+      "requiredContinuation": {
+        "type": "run-canonical-suite",
+        "blocking": true,
+        "command": "node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_SUPPLIER_RESPONSES",
+        "userPrompt": "Run the complete canonical workflow test suite for FORECAST_PANEL_SUPPLIER_RESPONSES, complete local judging when required, and regenerate all reports.",
+        "reason": "Test definitions are synchronized, but canonical execution results and reports are missing or stale."
+      },
+      "finalSummaryAllowed": false,
+      "syncLoopState": "validation-required",
+      "changeImpact": {
+        "status": "current",
+        "counts": {
+          "missing": 0,
+          "outOfSync": 0,
+          "needsReview": 0,
+          "upToDate": 5
+        },
+        "affectedGeneratedTests": [],
+        "reviewTests": []
+      },
+      "appContract": {
+        "appBacked": true,
+        "aiAppsCompatibleFlag": true,
+        "implementedStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "requiredStages": [
+          "Query",
+          "Summary",
+          "InitDisplay",
+          "InitActions",
+          "InitCommunications"
+        ],
+        "warnings": [],
+        "topologyDiagnostics": []
+      },
+      "guidance": {
+        "mode": "automatic",
+        "nextStep": "**Action Required: Test Validation Incomplete** Test definitions are synchronized, but 5 canonical results are missing or stale. Run node .agents/skills/aistudio/scripts/aistudio.js run-workflow-tests --workflow-code FORECAST_PANEL_SUPPLIER_RESPONSES exactly once without --run-label. If it returns local judge requests, complete and attach them once, then refresh this focused sync plan. Suggested natural-language prompt: \"Run the complete canonical workflow test suite for FORECAST_PANEL_SUPPLIER_RESPONSES, complete local judging when required, and regenerate all reports.\" Do not call get-workflow-test-final-summary yet.",
+        "notes": [
+          "Do not delete review tests automatically; they may be intentionally custom.",
+          "Use record-now for representative create actions that can observe real environment data.",
+          "For app-stage baseline-replay actions whose baseTestFile points to another planned action, create/record that representative record-now test before invoking the replay action.",
+          "Use --base-test-file with testDataOverrides for model-generated alternate-path actions when a ready recorded baseline exists.",
+          "Judge contract review is available for: init-display. Do not update those existing judge contracts unless the user explicitly asks for judge review or repair.",
+          "Ask the user only for external blockers such as remote overwrite conflicts, missing required environment data, or secrets."
+        ]
+      }
+    }
+  ],
+  "appReferencedWorkflowCoverage": [
+    {
+      "workflowCode": "FORECAST_INCREASE_PLAN_PR",
+      "workflowFile": "src/workflows/forecast_increase_plan_pr.wf",
+      "reason": "App agent configuration references this workflow."
+    },
+    {
+      "workflowCode": "FORECAST_PANEL_FORECAST_HISTORY",
+      "workflowFile": "src/workflows/forecast_panel_forecast_history.wf",
+      "reason": "App agent configuration references this workflow."
+    },
+    {
+      "workflowCode": "FORECAST_PANEL_INVENTORY",
+      "workflowFile": "src/workflows/forecast_panel_inventory.wf",
+      "reason": "App agent configuration references this workflow."
+    },
+    {
+      "workflowCode": "FORECAST_PANEL_PENDING_APPROVALS",
+      "workflowFile": "src/workflows/forecast_panel_pending_approvals.wf",
+      "reason": "App agent configuration references this workflow."
+    },
+    {
+      "workflowCode": "FORECAST_PANEL_PURCHASE_REQUESTS",
+      "workflowFile": "src/workflows/forecast_panel_purchase_requests.wf",
+      "reason": "App agent configuration references this workflow."
+    },
+    {
+      "workflowCode": "FORECAST_PANEL_SALES_ORDERS",
+      "workflowFile": "src/workflows/forecast_panel_sales_orders.wf",
+      "reason": "App agent configuration references this workflow."
+    },
+    {
+      "workflowCode": "FORECAST_PANEL_SHORTAGE_ALERTS",
+      "workflowFile": "src/workflows/forecast_panel_shortage_alerts.wf",
+      "reason": "App agent configuration references this workflow."
+    },
+    {
+      "workflowCode": "FORECAST_PANEL_SUPPLIER_RESPONSES",
+      "workflowFile": "src/workflows/forecast_panel_supplier_responses.wf",
+      "reason": "App agent configuration references this workflow."
+    }
+  ],
+  "panelSyncStatuses": [
+    {
+      "status": "ready",
+      "panelSegment": "panel__gealerts",
+      "testName": "init_display_panel__gealerts",
+      "workflowCode": "FORECAST_PANEL_SHORTAGE_ALERTS",
+      "workflowFile": "src/workflows/forecast_panel_shortage_alerts.wf",
+      "reason": "App panel test generation is independent of backing workflow test readiness. Run normal workflow test sync separately for this workflow."
+    },
+    {
+      "status": "ready",
+      "panelSegment": "panel__pprovals",
+      "testName": "init_display_panel__pprovals",
+      "workflowCode": "FORECAST_PANEL_PENDING_APPROVALS",
+      "workflowFile": "src/workflows/forecast_panel_pending_approvals.wf",
+      "reason": "App panel test generation is independent of backing workflow test readiness. Run normal workflow test sync separately for this workflow."
+    },
+    {
+      "status": "ready",
+      "panelSegment": "panel__esponses",
+      "testName": "init_display_panel__esponses",
+      "workflowCode": "FORECAST_PANEL_SUPPLIER_RESPONSES",
+      "workflowFile": "src/workflows/forecast_panel_supplier_responses.wf",
+      "reason": "App panel test generation is independent of backing workflow test readiness. Run normal workflow test sync separately for this workflow."
+    },
+    {
+      "status": "ready",
+      "panelSegment": "panel__thistory",
+      "testName": "init_display_panel__thistory",
+      "workflowCode": "FORECAST_PANEL_FORECAST_HISTORY",
+      "workflowFile": "src/workflows/forecast_panel_forecast_history.wf",
+      "reason": "App panel test generation is independent of backing workflow test readiness. Run normal workflow test sync separately for this workflow."
+    },
+    {
+      "status": "ready",
+      "panelSegment": "panel__esorders",
+      "testName": "init_display_panel__esorders",
+      "workflowCode": "FORECAST_PANEL_SALES_ORDERS",
+      "workflowFile": "src/workflows/forecast_panel_sales_orders.wf",
+      "reason": "App panel test generation is independent of backing workflow test readiness. Run normal workflow test sync separately for this workflow."
+    },
+    {
+      "status": "ready",
+      "panelSegment": "panel__nventory",
+      "testName": "init_display_panel__nventory",
+      "workflowCode": "FORECAST_PANEL_INVENTORY",
+      "workflowFile": "src/workflows/forecast_panel_inventory.wf",
+      "reason": "App panel test generation is independent of backing workflow test readiness. Run normal workflow test sync separately for this workflow."
+    },
+    {
+      "status": "ready",
+      "panelSegment": "panel__requests",
+      "testName": "init_display_panel__requests",
+      "workflowCode": "FORECAST_PANEL_PURCHASE_REQUESTS",
+      "workflowFile": "src/workflows/forecast_panel_purchase_requests.wf",
+      "reason": "App panel test generation is independent of backing workflow test readiness. Run normal workflow test sync separately for this workflow."
+    }
+  ],
+  "skippedPanels": [],
+  "summary": {
+    "totalActions": 7,
+    "missing": 0,
+    "outOfSync": 7,
+    "needsReview": 0,
+    "upToDate": 0,
+    "readyPanels": 7,
+    "blockedPanels": 0,
+    "skippedPanels": 0,
+    "backingWorkflowActions": 0,
+    "backingWorkflowContinuations": 8,
+    "backingWorkflowMissing": 0,
+    "backingWorkflowOutOfSync": 0,
+    "backingWorkflowBlocked": 0
+  },
+  "actions": [
+    {
+      "action": "update",
+      "status": "out_of_sync",
+      "synchronizationKind": "contract-update",
+      "driftCodes": [
+        "workflow-definition-changed",
+        "workflow-identity-changed"
+      ],
+      "testName": "init_display_panel__gealerts",
+      "testFile": "test/apps/forecast_increase_management/init_display_panel__gealerts.json",
+      "panelSegment": "panel__gealerts",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "FORECAST_INCREASE_MANAGEMENT:container-shortage-alerts:InitDisplay",
+        "kind": "app-panel",
+        "intent": "Verify the 在庫不足アラート アドバイザー panel InitDisplay response and widget contract.",
+        "appStage": "InitDisplay"
+      },
+      "displayOrder": 0,
+      "title": "InitDisplay 在庫不足アラート アドバイザー",
+      "purpose": "Verify the 在庫不足アラート アドバイザー panel InitDisplay response and widget contract.",
+      "dataCapturePolicy": "record-later",
+      "suggestedInput": {
+        "message": "",
+        "triggerType": "app",
+        "parameters": {
+          "appHint": "InitDisplay",
+          "OraUserContext": "",
+          "OraAppContext": ""
+        }
+      },
+      "routingDecisionContext": [
+        {
+          "nodeCode": "ROUTE_STAGE",
+          "nodeType": "SWITCH",
+          "expectedOutcome": "InitDisplay",
+          "expression": "{{$context.$app.$OraMessageHint}}"
+        }
+      ],
+      "expectedPath": {
+        "mustExecute": [
+          "FETCH_CONTEXT",
+          "ROUTE_STAGE",
+          "BUILD_STARTUP_VIEW"
+        ],
+        "mustNotExecute": [
+          "ANSWER_QUESTION",
+          "SUMMARIZE_SITUATION",
+          "SUGGEST_ACTIONS",
+          "DRAFT_COMMUNICATIONS"
+        ]
+      },
+      "widgetExpectations": {
+        "source": "panel-widget-list",
+        "allowedLayoutIds": [
+          "ORA_LAYOUT_MULTIRECORD"
+        ],
+        "allowedPatternIds": [
+          "multiRecordWidget"
+        ],
+        "requiredPatternIds": [
+          "multiRecordWidget"
+        ],
+        "forbiddenPatternIds": []
+      },
+      "judgeAuthoringContext": {
+        "scenario": {
+          "id": "FORECAST_INCREASE_MANAGEMENT:container-shortage-alerts:InitDisplay",
+          "kind": "app-panel",
+          "intent": "Verify the 在庫不足アラート アドバイザー panel InitDisplay response and widget contract.",
+          "appStage": "InitDisplay"
+        },
+        "panel": {
+          "title": "在庫不足アラート アドバイザー",
+          "displayPrompt": "PANEL_SHORTAGE_ALERTS の在庫不足アラートを multiRecordWidget で表示し、決裁が必要な明細を先頭で強調してください。",
+          "displayPromptHash": "895ebfec3316657b5cb62936a2e3b1d69b7f40bdef342967dd4af021f63a111d",
+          "widgetAssertions": {
+            "source": "panel-widget-list",
+            "allowedLayoutIds": [
+              "ORA_LAYOUT_MULTIRECORD"
+            ],
+            "allowedPatternIds": [
+              "multiRecordWidget"
+            ],
+            "requiredPatternIds": [
+              "multiRecordWidget"
+            ],
+            "forbiddenPatternIds": []
+          }
+        },
+        "path": {
+          "orderedNodeCodes": [
+            "FETCH_CONTEXT",
+            "ROUTE_STAGE",
+            "BUILD_STARTUP_VIEW"
+          ],
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ]
+        },
+        "ownership": {
+          "status": "proven-semantic",
+          "terminalNodeCode": "BUILD_STARTUP_VIEW",
+          "terminalNodeType": "LLM",
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "candidateSemanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "downstreamTransformationNodeCodes": [],
+          "dependencyPaths": {
+            "BUILD_STARTUP_VIEW": [
+              "BUILD_STARTUP_VIEW"
+            ]
+          },
+          "containerMediatedDependencyPaths": {}
+        },
+        "grounding": {
+          "requiredRecordableNodeCodes": []
+        },
+        "contractHash": "ff4e3eb773d6c222"
+      },
+      "reason": "path evidence is stale for the current workflow definition; workflow identity changed"
+    },
+    {
+      "action": "update",
+      "status": "out_of_sync",
+      "synchronizationKind": "contract-update",
+      "driftCodes": [
+        "workflow-definition-changed",
+        "workflow-identity-changed",
+        "panel-title-changed",
+        "scenario-intent-changed"
+      ],
+      "testName": "init_display_panel__pprovals",
+      "testFile": "test/apps/forecast_increase_management/init_display_panel__pprovals.json",
+      "panelSegment": "panel__pprovals",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "FORECAST_INCREASE_MANAGEMENT:container-pending-approvals:InitDisplay",
+        "kind": "app-panel",
+        "intent": "Verify the 購買申請決裁 アドバイザー panel InitDisplay response and widget contract.",
+        "appStage": "InitDisplay"
+      },
+      "displayOrder": 1,
+      "title": "InitDisplay 購買申請決裁 アドバイザー",
+      "purpose": "Verify the 購買申請決裁 アドバイザー panel InitDisplay response and widget contract.",
+      "dataCapturePolicy": "record-later",
+      "suggestedInput": {
+        "message": "",
+        "triggerType": "app",
+        "parameters": {
+          "appHint": "InitDisplay",
+          "OraUserContext": "",
+          "OraAppContext": ""
+        }
+      },
+      "routingDecisionContext": [
+        {
+          "nodeCode": "ROUTE_STAGE",
+          "nodeType": "SWITCH",
+          "expectedOutcome": "InitDisplay",
+          "expression": "{{$context.$app.$OraMessageHint}}"
+        }
+      ],
+      "expectedPath": {
+        "mustExecute": [
+          "FETCH_CONTEXT",
+          "ROUTE_STAGE",
+          "BUILD_STARTUP_VIEW"
+        ],
+        "mustNotExecute": [
+          "ANSWER_QUESTION",
+          "SUMMARIZE_SITUATION",
+          "SUGGEST_ACTIONS",
+          "DRAFT_COMMUNICATIONS"
+        ]
+      },
+      "widgetExpectations": {
+        "source": "panel-widget-list",
+        "allowedLayoutIds": [
+          "ORA_LAYOUT_MULTIRECORD"
+        ],
+        "allowedPatternIds": [
+          "multiRecordWidget"
+        ],
+        "requiredPatternIds": [
+          "multiRecordWidget"
+        ],
+        "forbiddenPatternIds": []
+      },
+      "judgeAuthoringContext": {
+        "scenario": {
+          "id": "FORECAST_INCREASE_MANAGEMENT:container-pending-approvals:InitDisplay",
+          "kind": "app-panel",
+          "intent": "Verify the 購買申請決裁 アドバイザー panel InitDisplay response and widget contract.",
+          "appStage": "InitDisplay"
+        },
+        "panel": {
+          "title": "購買申請決裁 アドバイザー",
+          "displayPrompt": "PANEL_PENDING_APPROVALS の承認待ち購買申請を multiRecordWidget で表示し、承認可否の判断に必要な金額と必要日を示してください。",
+          "displayPromptHash": "958cddc5d9bfd1a7386eb3c3f259d7f56a931c4cf6d585eceb381b2caff96962",
+          "widgetAssertions": {
+            "source": "panel-widget-list",
+            "allowedLayoutIds": [
+              "ORA_LAYOUT_MULTIRECORD"
+            ],
+            "allowedPatternIds": [
+              "multiRecordWidget"
+            ],
+            "requiredPatternIds": [
+              "multiRecordWidget"
+            ],
+            "forbiddenPatternIds": []
+          }
+        },
+        "path": {
+          "orderedNodeCodes": [
+            "FETCH_CONTEXT",
+            "ROUTE_STAGE",
+            "BUILD_STARTUP_VIEW"
+          ],
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ]
+        },
+        "ownership": {
+          "status": "proven-semantic",
+          "terminalNodeCode": "BUILD_STARTUP_VIEW",
+          "terminalNodeType": "LLM",
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "candidateSemanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "downstreamTransformationNodeCodes": [],
+          "dependencyPaths": {
+            "BUILD_STARTUP_VIEW": [
+              "BUILD_STARTUP_VIEW"
+            ]
+          },
+          "containerMediatedDependencyPaths": {}
+        },
+        "grounding": {
+          "requiredRecordableNodeCodes": []
+        },
+        "contractHash": "80ff5c5513181980"
+      },
+      "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed"
+    },
+    {
+      "action": "update",
+      "status": "out_of_sync",
+      "synchronizationKind": "contract-update",
+      "driftCodes": [
+        "workflow-definition-changed",
+        "workflow-identity-changed",
+        "panel-title-changed",
+        "scenario-intent-changed"
+      ],
+      "testName": "init_display_panel__esponses",
+      "testFile": "test/apps/forecast_increase_management/init_display_panel__esponses.json",
+      "panelSegment": "panel__esponses",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "FORECAST_INCREASE_MANAGEMENT:container-supplier-responses:InitDisplay",
+        "kind": "app-panel",
+        "intent": "Verify the サプライヤー回答 アドバイザー panel InitDisplay response and widget contract.",
+        "appStage": "InitDisplay"
+      },
+      "displayOrder": 2,
+      "title": "InitDisplay サプライヤー回答 アドバイザー",
+      "purpose": "Verify the サプライヤー回答 アドバイザー panel InitDisplay response and widget contract.",
+      "dataCapturePolicy": "record-later",
+      "suggestedInput": {
+        "message": "",
+        "triggerType": "app",
+        "parameters": {
+          "appHint": "InitDisplay",
+          "OraUserContext": "",
+          "OraAppContext": ""
+        }
+      },
+      "routingDecisionContext": [
+        {
+          "nodeCode": "ROUTE_STAGE",
+          "nodeType": "SWITCH",
+          "expectedOutcome": "InitDisplay",
+          "expression": "{{$context.$app.$OraMessageHint}}"
+        }
+      ],
+      "expectedPath": {
+        "mustExecute": [
+          "FETCH_CONTEXT",
+          "ROUTE_STAGE",
+          "BUILD_STARTUP_VIEW"
+        ],
+        "mustNotExecute": [
+          "ANSWER_QUESTION",
+          "SUMMARIZE_SITUATION",
+          "SUGGEST_ACTIONS",
+          "DRAFT_COMMUNICATIONS"
+        ]
+      },
+      "widgetExpectations": {
+        "source": "panel-widget-list",
+        "allowedLayoutIds": [
+          "ORA_LAYOUT_MULTIRECORD"
+        ],
+        "allowedPatternIds": [
+          "multiRecordWidget"
+        ],
+        "requiredPatternIds": [
+          "multiRecordWidget"
+        ],
+        "forbiddenPatternIds": []
+      },
+      "judgeAuthoringContext": {
+        "scenario": {
+          "id": "FORECAST_INCREASE_MANAGEMENT:container-supplier-responses:InitDisplay",
+          "kind": "app-panel",
+          "intent": "Verify the サプライヤー回答 アドバイザー panel InitDisplay response and widget contract.",
+          "appStage": "InitDisplay"
+        },
+        "panel": {
+          "title": "サプライヤー回答 アドバイザー",
+          "displayPrompt": "PANEL_SUPPLIER_RESPONSES のサプライヤー回答状況を multiRecordWidget で表示し、回答待ちを先頭に示してください。",
+          "displayPromptHash": "d05274e816d099d1019ba5e0f620219bce7df58902169bf83d3227ac0e8f9352",
+          "widgetAssertions": {
+            "source": "panel-widget-list",
+            "allowedLayoutIds": [
+              "ORA_LAYOUT_MULTIRECORD"
+            ],
+            "allowedPatternIds": [
+              "multiRecordWidget"
+            ],
+            "requiredPatternIds": [
+              "multiRecordWidget"
+            ],
+            "forbiddenPatternIds": []
+          }
+        },
+        "path": {
+          "orderedNodeCodes": [
+            "FETCH_CONTEXT",
+            "ROUTE_STAGE",
+            "BUILD_STARTUP_VIEW"
+          ],
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ]
+        },
+        "ownership": {
+          "status": "proven-semantic",
+          "terminalNodeCode": "BUILD_STARTUP_VIEW",
+          "terminalNodeType": "LLM",
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "candidateSemanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "downstreamTransformationNodeCodes": [],
+          "dependencyPaths": {
+            "BUILD_STARTUP_VIEW": [
+              "BUILD_STARTUP_VIEW"
+            ]
+          },
+          "containerMediatedDependencyPaths": {}
+        },
+        "grounding": {
+          "requiredRecordableNodeCodes": []
+        },
+        "contractHash": "99d79c45fc5d614c"
+      },
+      "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed"
+    },
+    {
+      "action": "update",
+      "status": "out_of_sync",
+      "synchronizationKind": "contract-update",
+      "driftCodes": [
+        "workflow-definition-changed",
+        "workflow-identity-changed",
+        "panel-title-changed",
+        "scenario-intent-changed"
+      ],
+      "testName": "init_display_panel__thistory",
+      "testFile": "test/apps/forecast_increase_management/init_display_panel__thistory.json",
+      "panelSegment": "panel__thistory",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "FORECAST_INCREASE_MANAGEMENT:container-forecast-history:InitDisplay",
+        "kind": "app-panel",
+        "intent": "Verify the 内示＆履歴 アドバイザー panel InitDisplay response and widget contract.",
+        "appStage": "InitDisplay"
+      },
+      "displayOrder": 3,
+      "title": "InitDisplay 内示＆履歴 アドバイザー",
+      "purpose": "Verify the 内示＆履歴 アドバイザー panel InitDisplay response and widget contract.",
+      "dataCapturePolicy": "record-later",
+      "suggestedInput": {
+        "message": "",
+        "triggerType": "app",
+        "parameters": {
+          "appHint": "InitDisplay",
+          "OraUserContext": "",
+          "OraAppContext": ""
+        }
+      },
+      "routingDecisionContext": [
+        {
+          "nodeCode": "ROUTE_STAGE",
+          "nodeType": "SWITCH",
+          "expectedOutcome": "InitDisplay",
+          "expression": "{{$context.$app.$OraMessageHint}}"
+        }
+      ],
+      "expectedPath": {
+        "mustExecute": [
+          "FETCH_CONTEXT",
+          "ROUTE_STAGE",
+          "BUILD_STARTUP_VIEW"
+        ],
+        "mustNotExecute": [
+          "ANSWER_QUESTION",
+          "SUMMARIZE_SITUATION",
+          "SUGGEST_ACTIONS",
+          "DRAFT_COMMUNICATIONS"
+        ]
+      },
+      "widgetExpectations": {
+        "source": "panel-widget-list",
+        "allowedLayoutIds": [
+          "ORA_LAYOUT_MULTIRECORD"
+        ],
+        "allowedPatternIds": [
+          "multiRecordWidget"
+        ],
+        "requiredPatternIds": [
+          "multiRecordWidget"
+        ],
+        "forbiddenPatternIds": []
+      },
+      "judgeAuthoringContext": {
+        "scenario": {
+          "id": "FORECAST_INCREASE_MANAGEMENT:container-forecast-history:InitDisplay",
+          "kind": "app-panel",
+          "intent": "Verify the 内示＆履歴 アドバイザー panel InitDisplay response and widget contract.",
+          "appStage": "InitDisplay"
+        },
+        "panel": {
+          "title": "内示＆履歴 アドバイザー",
+          "displayPrompt": "PANEL_FORECAST_HISTORY の内示と版履歴を multiRecordWidget で表示し、増加した明細を上位に示してください。",
+          "displayPromptHash": "3170269a2c634e55deec6db75ca85f71fbaeab45f244be42647cfa5e2cf71d6c",
+          "widgetAssertions": {
+            "source": "panel-widget-list",
+            "allowedLayoutIds": [
+              "ORA_LAYOUT_MULTIRECORD"
+            ],
+            "allowedPatternIds": [
+              "multiRecordWidget"
+            ],
+            "requiredPatternIds": [
+              "multiRecordWidget"
+            ],
+            "forbiddenPatternIds": []
+          }
+        },
+        "path": {
+          "orderedNodeCodes": [
+            "FETCH_CONTEXT",
+            "ROUTE_STAGE",
+            "BUILD_STARTUP_VIEW"
+          ],
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ]
+        },
+        "ownership": {
+          "status": "proven-semantic",
+          "terminalNodeCode": "BUILD_STARTUP_VIEW",
+          "terminalNodeType": "LLM",
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "candidateSemanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "downstreamTransformationNodeCodes": [],
+          "dependencyPaths": {
+            "BUILD_STARTUP_VIEW": [
+              "BUILD_STARTUP_VIEW"
+            ]
+          },
+          "containerMediatedDependencyPaths": {}
+        },
+        "grounding": {
+          "requiredRecordableNodeCodes": []
+        },
+        "contractHash": "591d1380d1591c26"
+      },
+      "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed"
+    },
+    {
+      "action": "update",
+      "status": "out_of_sync",
+      "synchronizationKind": "contract-update",
+      "driftCodes": [
+        "workflow-definition-changed",
+        "workflow-identity-changed",
+        "panel-title-changed",
+        "scenario-intent-changed"
+      ],
+      "testName": "init_display_panel__esorders",
+      "testFile": "test/apps/forecast_increase_management/init_display_panel__esorders.json",
+      "panelSegment": "panel__esorders",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "FORECAST_INCREASE_MANAGEMENT:container-sales-orders:InitDisplay",
+        "kind": "app-panel",
+        "intent": "Verify the 販売注文 アドバイザー panel InitDisplay response and widget contract.",
+        "appStage": "InitDisplay"
+      },
+      "displayOrder": 4,
+      "title": "InitDisplay 販売注文 アドバイザー",
+      "purpose": "Verify the 販売注文 アドバイザー panel InitDisplay response and widget contract.",
+      "dataCapturePolicy": "record-later",
+      "suggestedInput": {
+        "message": "",
+        "triggerType": "app",
+        "parameters": {
+          "appHint": "InitDisplay",
+          "OraUserContext": "",
+          "OraAppContext": ""
+        }
+      },
+      "routingDecisionContext": [
+        {
+          "nodeCode": "ROUTE_STAGE",
+          "nodeType": "SWITCH",
+          "expectedOutcome": "InitDisplay",
+          "expression": "{{$context.$app.$OraMessageHint}}"
+        }
+      ],
+      "expectedPath": {
+        "mustExecute": [
+          "FETCH_CONTEXT",
+          "ROUTE_STAGE",
+          "BUILD_STARTUP_VIEW"
+        ],
+        "mustNotExecute": [
+          "ANSWER_QUESTION",
+          "SUMMARIZE_SITUATION",
+          "SUGGEST_ACTIONS",
+          "DRAFT_COMMUNICATIONS"
+        ]
+      },
+      "widgetExpectations": {
+        "source": "panel-widget-list",
+        "allowedLayoutIds": [
+          "ORA_LAYOUT_MULTIRECORD"
+        ],
+        "allowedPatternIds": [
+          "multiRecordWidget"
+        ],
+        "requiredPatternIds": [
+          "multiRecordWidget"
+        ],
+        "forbiddenPatternIds": []
+      },
+      "judgeAuthoringContext": {
+        "scenario": {
+          "id": "FORECAST_INCREASE_MANAGEMENT:container-sales-orders:InitDisplay",
+          "kind": "app-panel",
+          "intent": "Verify the 販売注文 アドバイザー panel InitDisplay response and widget contract.",
+          "appStage": "InitDisplay"
+        },
+        "panel": {
+          "title": "販売注文 アドバイザー",
+          "displayPrompt": "PANEL_SALES_ORDERS の販売注文と受注残を multiRecordWidget で表示してください。",
+          "displayPromptHash": "1d68793f9ed8fc2cd90679b0d7149b547d5617a99b98458799e5f9e9f7a2c849",
+          "widgetAssertions": {
+            "source": "panel-widget-list",
+            "allowedLayoutIds": [
+              "ORA_LAYOUT_MULTIRECORD"
+            ],
+            "allowedPatternIds": [
+              "multiRecordWidget"
+            ],
+            "requiredPatternIds": [
+              "multiRecordWidget"
+            ],
+            "forbiddenPatternIds": []
+          }
+        },
+        "path": {
+          "orderedNodeCodes": [
+            "FETCH_CONTEXT",
+            "ROUTE_STAGE",
+            "BUILD_STARTUP_VIEW"
+          ],
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ]
+        },
+        "ownership": {
+          "status": "proven-semantic",
+          "terminalNodeCode": "BUILD_STARTUP_VIEW",
+          "terminalNodeType": "LLM",
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "candidateSemanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "downstreamTransformationNodeCodes": [],
+          "dependencyPaths": {
+            "BUILD_STARTUP_VIEW": [
+              "BUILD_STARTUP_VIEW"
+            ]
+          },
+          "containerMediatedDependencyPaths": {}
+        },
+        "grounding": {
+          "requiredRecordableNodeCodes": []
+        },
+        "contractHash": "da46b14283c7d8fb"
+      },
+      "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed"
+    },
+    {
+      "action": "update",
+      "status": "out_of_sync",
+      "synchronizationKind": "contract-update",
+      "driftCodes": [
+        "workflow-definition-changed",
+        "workflow-identity-changed",
+        "panel-title-changed",
+        "scenario-intent-changed"
+      ],
+      "testName": "init_display_panel__nventory",
+      "testFile": "test/apps/forecast_increase_management/init_display_panel__nventory.json",
+      "panelSegment": "panel__nventory",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "FORECAST_INCREASE_MANAGEMENT:container-inventory:InitDisplay",
+        "kind": "app-panel",
+        "intent": "Verify the 在庫 アドバイザー panel InitDisplay response and widget contract.",
+        "appStage": "InitDisplay"
+      },
+      "displayOrder": 5,
+      "title": "InitDisplay 在庫 アドバイザー",
+      "purpose": "Verify the 在庫 アドバイザー panel InitDisplay response and widget contract.",
+      "dataCapturePolicy": "record-later",
+      "suggestedInput": {
+        "message": "",
+        "triggerType": "app",
+        "parameters": {
+          "appHint": "InitDisplay",
+          "OraUserContext": "",
+          "OraAppContext": ""
+        }
+      },
+      "routingDecisionContext": [
+        {
+          "nodeCode": "ROUTE_STAGE",
+          "nodeType": "SWITCH",
+          "expectedOutcome": "InitDisplay",
+          "expression": "{{$context.$app.$OraMessageHint}}"
+        }
+      ],
+      "expectedPath": {
+        "mustExecute": [
+          "FETCH_CONTEXT",
+          "ROUTE_STAGE",
+          "BUILD_STARTUP_VIEW"
+        ],
+        "mustNotExecute": [
+          "ANSWER_QUESTION",
+          "SUMMARIZE_SITUATION",
+          "SUGGEST_ACTIONS",
+          "DRAFT_COMMUNICATIONS"
+        ]
+      },
+      "widgetExpectations": {
+        "source": "panel-widget-list",
+        "allowedLayoutIds": [
+          "ORA_LAYOUT_MULTIRECORD"
+        ],
+        "allowedPatternIds": [
+          "multiRecordWidget"
+        ],
+        "requiredPatternIds": [
+          "multiRecordWidget"
+        ],
+        "forbiddenPatternIds": []
+      },
+      "judgeAuthoringContext": {
+        "scenario": {
+          "id": "FORECAST_INCREASE_MANAGEMENT:container-inventory:InitDisplay",
+          "kind": "app-panel",
+          "intent": "Verify the 在庫 アドバイザー panel InitDisplay response and widget contract.",
+          "appStage": "InitDisplay"
+        },
+        "panel": {
+          "title": "在庫 アドバイザー",
+          "displayPrompt": "PANEL_INVENTORY の在庫・引当・有効在庫・安全在庫を multiRecordWidget で表示し、安全在庫割れを強調してください。",
+          "displayPromptHash": "f8494119dc7cacfecac49fd5c218d92c04e1fc55b23eb6e4b6f0b176d442c1ab",
+          "widgetAssertions": {
+            "source": "panel-widget-list",
+            "allowedLayoutIds": [
+              "ORA_LAYOUT_MULTIRECORD"
+            ],
+            "allowedPatternIds": [
+              "multiRecordWidget"
+            ],
+            "requiredPatternIds": [
+              "multiRecordWidget"
+            ],
+            "forbiddenPatternIds": []
+          }
+        },
+        "path": {
+          "orderedNodeCodes": [
+            "FETCH_CONTEXT",
+            "ROUTE_STAGE",
+            "BUILD_STARTUP_VIEW"
+          ],
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ]
+        },
+        "ownership": {
+          "status": "proven-semantic",
+          "terminalNodeCode": "BUILD_STARTUP_VIEW",
+          "terminalNodeType": "LLM",
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "candidateSemanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "downstreamTransformationNodeCodes": [],
+          "dependencyPaths": {
+            "BUILD_STARTUP_VIEW": [
+              "BUILD_STARTUP_VIEW"
+            ]
+          },
+          "containerMediatedDependencyPaths": {}
+        },
+        "grounding": {
+          "requiredRecordableNodeCodes": []
+        },
+        "contractHash": "66f7e8f7365d435c"
+      },
+      "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed"
+    },
+    {
+      "action": "update",
+      "status": "out_of_sync",
+      "synchronizationKind": "contract-update",
+      "driftCodes": [
+        "workflow-definition-changed",
+        "workflow-identity-changed",
+        "panel-title-changed",
+        "scenario-intent-changed"
+      ],
+      "testName": "init_display_panel__requests",
+      "testFile": "test/apps/forecast_increase_management/init_display_panel__requests.json",
+      "panelSegment": "panel__requests",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "FORECAST_INCREASE_MANAGEMENT:container-purchase-requests:InitDisplay",
+        "kind": "app-panel",
+        "intent": "Verify the 購買申請 アドバイザー panel InitDisplay response and widget contract.",
+        "appStage": "InitDisplay"
+      },
+      "displayOrder": 6,
+      "title": "InitDisplay 購買申請 アドバイザー",
+      "purpose": "Verify the 購買申請 アドバイザー panel InitDisplay response and widget contract.",
+      "dataCapturePolicy": "record-later",
+      "suggestedInput": {
+        "message": "",
+        "triggerType": "app",
+        "parameters": {
+          "appHint": "InitDisplay",
+          "OraUserContext": "",
+          "OraAppContext": ""
+        }
+      },
+      "routingDecisionContext": [
+        {
+          "nodeCode": "ROUTE_STAGE",
+          "nodeType": "SWITCH",
+          "expectedOutcome": "InitDisplay",
+          "expression": "{{$context.$app.$OraMessageHint}}"
+        }
+      ],
+      "expectedPath": {
+        "mustExecute": [
+          "FETCH_CONTEXT",
+          "ROUTE_STAGE",
+          "BUILD_STARTUP_VIEW"
+        ],
+        "mustNotExecute": [
+          "ANSWER_QUESTION",
+          "SUMMARIZE_SITUATION",
+          "SUGGEST_ACTIONS",
+          "DRAFT_COMMUNICATIONS"
+        ]
+      },
+      "widgetExpectations": {
+        "source": "panel-widget-list",
+        "allowedLayoutIds": [
+          "ORA_LAYOUT_MULTIRECORD"
+        ],
+        "allowedPatternIds": [
+          "multiRecordWidget"
+        ],
+        "requiredPatternIds": [
+          "multiRecordWidget"
+        ],
+        "forbiddenPatternIds": []
+      },
+      "judgeAuthoringContext": {
+        "scenario": {
+          "id": "FORECAST_INCREASE_MANAGEMENT:container-purchase-requests:InitDisplay",
+          "kind": "app-panel",
+          "intent": "Verify the 購買申請 アドバイザー panel InitDisplay response and widget contract.",
+          "appStage": "InitDisplay"
+        },
+        "panel": {
+          "title": "購買申請 アドバイザー",
+          "displayPrompt": "PANEL_PURCHASE_REQUESTS の購買申請一覧を multiRecordWidget で表示し、状態と起票元（AI/手動）を示してください。",
+          "displayPromptHash": "d4313a8460e970b44dd5dc8fcc8ddce8ea1423056d2662fbbdb4d96bf9d1c680",
+          "widgetAssertions": {
+            "source": "panel-widget-list",
+            "allowedLayoutIds": [
+              "ORA_LAYOUT_MULTIRECORD"
+            ],
+            "allowedPatternIds": [
+              "multiRecordWidget"
+            ],
+            "requiredPatternIds": [
+              "multiRecordWidget"
+            ],
+            "forbiddenPatternIds": []
+          }
+        },
+        "path": {
+          "orderedNodeCodes": [
+            "FETCH_CONTEXT",
+            "ROUTE_STAGE",
+            "BUILD_STARTUP_VIEW"
+          ],
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ]
+        },
+        "ownership": {
+          "status": "proven-semantic",
+          "terminalNodeCode": "BUILD_STARTUP_VIEW",
+          "terminalNodeType": "LLM",
+          "semanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "terminalOwnerCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "candidateSemanticNodeCodes": [
+            "BUILD_STARTUP_VIEW"
+          ],
+          "downstreamTransformationNodeCodes": [],
+          "dependencyPaths": {
+            "BUILD_STARTUP_VIEW": [
+              "BUILD_STARTUP_VIEW"
+            ]
+          },
+          "containerMediatedDependencyPaths": {}
+        },
+        "grounding": {
+          "requiredRecordableNodeCodes": []
+        },
+        "contractHash": "fb1c7994172c129c"
+      },
+      "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed"
+    }
+  ],
+  "changeImpact": {
+    "status": "test-synchronization-required",
+    "counts": {
+      "missing": 0,
+      "outOfSync": 7,
+      "needsReview": 0,
+      "upToDate": 0
+    },
+    "affectedGeneratedTests": [
+      {
+        "testName": "init_display_panel__gealerts",
+        "testFile": "test/apps/forecast_increase_management/init_display_panel__gealerts.json",
+        "action": "update",
+        "reason": "path evidence is stale for the current workflow definition; workflow identity changed",
+        "synchronizationKind": "contract-update",
+        "driftCodes": [
+          "workflow-definition-changed",
+          "workflow-identity-changed"
+        ]
+      },
+      {
+        "testName": "init_display_panel__pprovals",
+        "testFile": "test/apps/forecast_increase_management/init_display_panel__pprovals.json",
+        "action": "update",
+        "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed",
+        "synchronizationKind": "contract-update",
+        "driftCodes": [
+          "workflow-definition-changed",
+          "workflow-identity-changed",
+          "panel-title-changed",
+          "scenario-intent-changed"
+        ]
+      },
+      {
+        "testName": "init_display_panel__esponses",
+        "testFile": "test/apps/forecast_increase_management/init_display_panel__esponses.json",
+        "action": "update",
+        "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed",
+        "synchronizationKind": "contract-update",
+        "driftCodes": [
+          "workflow-definition-changed",
+          "workflow-identity-changed",
+          "panel-title-changed",
+          "scenario-intent-changed"
+        ]
+      },
+      {
+        "testName": "init_display_panel__thistory",
+        "testFile": "test/apps/forecast_increase_management/init_display_panel__thistory.json",
+        "action": "update",
+        "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed",
+        "synchronizationKind": "contract-update",
+        "driftCodes": [
+          "workflow-definition-changed",
+          "workflow-identity-changed",
+          "panel-title-changed",
+          "scenario-intent-changed"
+        ]
+      },
+      {
+        "testName": "init_display_panel__esorders",
+        "testFile": "test/apps/forecast_increase_management/init_display_panel__esorders.json",
+        "action": "update",
+        "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed",
+        "synchronizationKind": "contract-update",
+        "driftCodes": [
+          "workflow-definition-changed",
+          "workflow-identity-changed",
+          "panel-title-changed",
+          "scenario-intent-changed"
+        ]
+      },
+      {
+        "testName": "init_display_panel__nventory",
+        "testFile": "test/apps/forecast_increase_management/init_display_panel__nventory.json",
+        "action": "update",
+        "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed",
+        "synchronizationKind": "contract-update",
+        "driftCodes": [
+          "workflow-definition-changed",
+          "workflow-identity-changed",
+          "panel-title-changed",
+          "scenario-intent-changed"
+        ]
+      },
+      {
+        "testName": "init_display_panel__requests",
+        "testFile": "test/apps/forecast_increase_management/init_display_panel__requests.json",
+        "action": "update",
+        "reason": "path evidence is stale for the current workflow definition; workflow identity changed; panel title changed; scenario intent changed",
+        "synchronizationKind": "contract-update",
+        "driftCodes": [
+          "workflow-definition-changed",
+          "workflow-identity-changed",
+          "panel-title-changed",
+          "scenario-intent-changed"
+        ]
+      }
+    ],
+    "reviewTests": [],
+    "nextAction": {
+      "type": "review-test-sync-plan",
+      "command": "aistudio get-app-test-sync-plan --file src/apps/forecast_increase_management.app",
+      "userPrompt": "Continue the complete app test synchronization for src/apps/forecast_increase_management.app, preserve custom tests, run the refreshed generated tests, and report the results."
+    },
+    "automation": {
+      "mode": "automatic",
+      "action": "synchronize-backing-workflows-and-app-tests",
+      "approvalRequired": false,
+      "preserveCustomTests": true,
+      "economicProfileMutationAllowed": false
+    }
+  },
+  "guidance": {
+    "mode": "automatic",
+    "nextStep": "Complete normal workflow test sync for every backing workflow, including each blocking canonical-suite or judge-attachment continuation, then run app test sync to generate and run app panel tests.",
+    "notes": [
+      "Backing workflow sync plans are listed for orchestration guidance only. App sync does not generate, record, or run workflow tests.",
+      "Use the normal workflow test sync loop for each backing workflow before app test sync when workflow coverage is required.",
+      "For proven semantic app actions, author judge minimumScore, expectedOutcome, and rubric. When ownership is model-review-required, also pass the bounded judgeOwnership decision. The CLI owns persisted provenance and structural app test metadata.",
+      "App tests are generated from app panel identity and InitDisplay workflow routing.",
+      "panel.pathSegment is metadata for naming, reporting, and filtering. It is not a directory segment."
+    ]
+  }
+}

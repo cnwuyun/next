@@ -1,0 +1,14 @@
+﻿[aistudio-auth] Loading credentials from configured passphrase.
+[aistudio-auth] Resolving credentials (interactive=true, forceReauthorize=false)...
+[aistudio-auth] Loaded cached credentials from disk.
+[aistudio-auth] At least one audience token is nearing expiry; refreshing all audience tokens.
+[aistudio-auth] Fusion AI token already expired; recovering with PKCE refresh token.
+Refreshing base scope urn:opc:resource:fusion:eqkz-dev20:fusion-ai/ using refresh token.
+Refresh token rotated by identity provider.
+Refreshed OAuth token for scope urn:opc:resource:fusion:eqkz-dev20:fusion-ai/.
+[aistudio-auth] Updating audience tokens using orchestrator for base scope urn:opc:resource:fusion:eqkz-dev20:fusion-ai/...
+[aistudio-auth] Fetching orchestrator audience tokens from https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com/api/fusion-ai/orchestrator/authz/v1/tokens...
+[aistudio-auth] Orchestrator provided tokens for scopes: urn:opc:resource:fusion:eqkz-dev20:sales-common/, urn:opc:resource:fusion:eqkz-dev20:fusion-ai/, urn:opc:resource:fusion:eqkz-dev20:boss/, urn:opc:resource:fusion:eqkz-dev20:saas-batch/, urn:opc:resource:fusion:eqkz-dev20:knowledge-management/, fa
+[aistudio-auth] Audience cache now contains scopes: urn:opc:resource:fusion:eqkz-dev20:fusion-ai/, urn:opc:resource:fusion:eqkz-dev20:sales-common/, urn:opc:resource:fusion:eqkz-dev20:boss/, urn:opc:resource:fusion:eqkz-dev20:saas-batch/, urn:opc:resource:fusion:eqkz-dev20:knowledge-management/, fa
+[aistudio-auth] Encrypted credentials written to C:\Users\robin wu\.config\aistudio-cli\credentials.json.
+[aistudio-auth] Credential resolution finished successfully.

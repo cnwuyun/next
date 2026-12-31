@@ -1,0 +1,14 @@
+{
+  "pBusinessUnitId": "300000180010546",
+  "pBuyingPartyId": "100000471905962",
+  "pTxnCurrencyCode": "USD",
+  "pAppliedCurrencyCode": "USD",
+  "pRequestedDate": "{{$context.$nodes.RESOLVE.$output.result.requestedDateIso}}",
+  "pBillToPartyId": "100000471905962",
+  "pBillToAccountId": "300000180483114",
+  "pBillToAccountSiteUseId": "300000180483118",
+  "pShipToPartyId": "100000471905962",
+  "pShipToPartySiteId": "300000180483116",
+  "pShipToContactId": "100000471906855",
+  "pLines": "{{$context.$nodes.RESOLVE.$output.result.salesOrderLines}}"
+}

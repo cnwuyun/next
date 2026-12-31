@@ -1,0 +1,3 @@
+{
+  "payload_body": "{{$context.$nodes.RESOLVE.$output.result.salesOrderPayload}}"
+}

@@ -1,0 +1,19 @@
+[
+  { "action": "add", "from": "START", "to": "EXTRACT_NEEDS" },
+  { "action": "add", "from": "EXTRACT_NEEDS", "to": "BUILD_QUERIES" },
+  { "action": "add", "from": "BUILD_QUERIES", "to": "FETCH_CUSTOMER" },
+  { "action": "add", "from": "FETCH_CUSTOMER", "to": "FETCH_ITEMS" },
+  { "action": "add", "from": "FETCH_ITEMS", "to": "FETCH_STOCK" },
+  { "action": "add", "from": "FETCH_STOCK", "to": "FETCH_ASL" },
+  { "action": "add", "from": "FETCH_ASL", "to": "RESOLVE" },
+  { "action": "add", "from": "RESOLVE", "to": "CHECK_READY" },
+  { "action": "add", "from": "CHECK_READY", "to": "CREATE_SALES_ORDER", "label": "true" },
+  { "action": "add", "from": "CHECK_READY", "to": "REPORT_ISSUES", "label": "false" },
+  { "action": "add", "from": "CREATE_SALES_ORDER", "to": "CHECK_SHORTAGE" },
+  { "action": "add", "from": "CHECK_SHORTAGE", "to": "CREATE_PURCHASE_REQUEST", "label": "true" },
+  { "action": "add", "from": "CHECK_SHORTAGE", "to": "REPORT_NO_SHORTAGE", "label": "false" },
+  { "action": "add", "from": "CREATE_PURCHASE_REQUEST", "to": "REPORT_RESULT" },
+  { "action": "add", "from": "REPORT_ISSUES", "to": "END" },
+  { "action": "add", "from": "REPORT_RESULT", "to": "END" },
+  { "action": "add", "from": "REPORT_NO_SHORTAGE", "to": "END" }
+]

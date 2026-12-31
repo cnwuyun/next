@@ -1,0 +1,5 @@
+{
+  "q": "{{$context.$nodes.BUILD_QUERIES.$output.result.itemsQuery}}",
+  "pLimit": "60",
+  "pOffset": "0"
+}

@@ -1,0 +1,131 @@
+{
+  "testName": "check-shortage-false-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "CHECK_SHORTAGE-false-path",
+    "kind": "branch-path",
+    "intent": "Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run the true-branch data/LLM path."
+  },
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T03:22:33.663Z",
+    "userPrompt": "在庫が足りている依頼では販売注文のみを作成し、購買申請を作成しないことを検証する。",
+    "modelNotes": "CHECK_SHORTAGE の false 経路。全明細で不足数0になる。"
+  },
+  "input": {
+    "message": "台北・エッジAIテックに、水晶振動子 16MHz を 5000個、希望納期 2027-03-01 で販売注文をお願いします。在庫で対応できるかも確認してください。"
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_needs",
+        "name": "EXTRACT_NEEDS executes",
+        "nodeCode": "EXTRACT_NEEDS"
+      },
+      {
+        "id": "path-must-execute-match_products",
+        "name": "MATCH_PRODUCTS executes",
+        "nodeCode": "MATCH_PRODUCTS"
+      },
+      {
+        "id": "path-must-execute-check_needs",
+        "name": "CHECK_NEEDS executes",
+        "nodeCode": "CHECK_NEEDS"
+      },
+      {
+        "id": "path-must-execute-create_sales_order",
+        "name": "CREATE_SALES_ORDER executes",
+        "nodeCode": "CREATE_SALES_ORDER"
+      },
+      {
+        "id": "path-must-execute-check_shortage",
+        "name": "CHECK_SHORTAGE executes",
+        "nodeCode": "CHECK_SHORTAGE"
+      },
+      {
+        "id": "path-must-execute-report_no_shortage",
+        "name": "REPORT_NO_SHORTAGE executes",
+        "nodeCode": "REPORT_NO_SHORTAGE"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-report_issues",
+        "name": "REPORT_ISSUES does not execute",
+        "nodeCode": "REPORT_ISSUES"
+      },
+      {
+        "id": "path-must-not-execute-create_purchase_requests",
+        "name": "CREATE_PURCHASE_REQUESTS does not execute",
+        "nodeCode": "CREATE_PURCHASE_REQUESTS"
+      },
+      {
+        "id": "path-must-not-execute-report_result",
+        "name": "REPORT_RESULT does not execute",
+        "nodeCode": "REPORT_RESULT"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "販売注文ドラフトが作成され、全明細の不足数が0であるため購買申請は作成していないことと、その理由が日本語で示される。",
+    "rubric": [
+      {
+        "id": "invocation-data-grounding",
+        "name": "Response stays grounded in the invocation",
+        "criterion": "The output is grounded in the supplied workflow invocation."
+      },
+      {
+        "id": "order-created",
+        "name": "販売注文ドラフトが示されている",
+        "criterion": "販売注文番号、顧客名（台北・エッジAIテック）、明細（水晶振動子 16MHz 5,000個）、金額、下書き状態が示されている。"
+      },
+      {
+        "id": "no-shortage",
+        "name": "不足がないことが示されている",
+        "criterion": "全明細の不足数が0（引当可能在庫42,000 ≥ 5,000）であることが示されている。"
+      },
+      {
+        "id": "no-purchase-request",
+        "name": "購買申請を作成していない",
+        "criterion": "購買申請を作成していないことと、その理由（在庫で充足）が明記されている。"
+      },
+      {
+        "id": "next-actions",
+        "name": "次のアクションが示されている",
+        "criterion": "作成物が下書きであり担当者が確定する必要があることと、次に取るべきアクションが示されている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "CHECK_SHORTAGE-false-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_NO_SHORTAGE"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_NO_SHORTAGE"
+      ],
+      "contractHash": "3bc469eb542ebe2a"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generatedAt": "2026-12-30T02:10:00.000Z",
+    "generationPrompt": "在庫が充足し、購買申請が不要になるシナリオ。",
+    "nodes": {}
+  }
+}

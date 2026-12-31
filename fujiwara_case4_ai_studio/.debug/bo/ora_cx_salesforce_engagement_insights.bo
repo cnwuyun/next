@@ -1,0 +1,176 @@
+{
+  "supportedObjectId": "100002754356043",
+  "$context": {
+    "etag": "1"
+  },
+  "name": "Engagement Insights",
+  "description": "Engagement Insights business object.",
+  "objectCode": "ORA_CX_SALESFORCE_ENGAGEMENT_INSIGHTS",
+  "family": "CX",
+  "product": "SALES_FORCE_AUTOMATION",
+  "objectSource": "SPECTRA",
+  "restResourcePath": "/api/boss/data/objects/ora/cxSalesCommon/engagements/v1/engagementInsights",
+  "restResourceIdentifier": "-1",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "filter_all_engagement_insights",
+        "description": "Fetch engagement insights for multiple opportunities",
+        "operationType": "POST",
+        "resourcePath": "/api/boss/data/objects/ora/cxSalesCommon/engagements/v1/engagementInsights/$query",
+        "resourceType": "SPECTRA",
+        "bodyTemplate": "{payload}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "payload",
+            "dataType": "string",
+            "description": "Payload for the rest call",
+            "id": 2,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      },
+      {
+        "name": "fetch_engagement_insight",
+        "description": "Fetch the engagement insight row using engagement insight number.",
+        "operationType": "GET",
+        "resourcePath": "/api/boss/data/objects/ora/cxSalesCommon/engagements/v1/engagementInsights/{engagementInsightNumber}?$fields=additionalInsightData",
+        "resourceType": "SPECTRA",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "engagementInsightNumber",
+            "dataType": "string",
+            "description": "Engagement insight number.",
+            "id": 4,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      },
+      {
+        "name": "BulkWrite_engagementInsights",
+        "description": "Bulk create or update of engagement insight records.",
+        "operationType": "POST",
+        "resourcePath": "/api/boss/data/objects/ora/cxSalesCommon/engagements/v1/engagementInsights/$bulk",
+        "resourceType": "SPECTRA",
+        "bodyTemplate": "{\n  \"items\" : {items}\n}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "items",
+            "dataType": "string",
+            "description": "List of records.",
+            "id": 6,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      },
+      {
+        "name": "update_engagement_insights",
+        "description": "Update the engagement insight record.",
+        "operationType": "POST",
+        "resourcePath": "/api/boss/data/objects/ora/cxSalesCommon/engagements/v1/engagementInsights/{engagementInsightNumber}",
+        "resourceType": "SPECTRA",
+        "bodyTemplate": "{\n\"priorityCategory\": \"{inputPayload}\"\n}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "engagementInsightNumber",
+            "dataType": "string",
+            "description": "Unique number to identify the engagement insight record.",
+            "id": 8,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "inputPayload",
+            "dataType": "string",
+            "description": "Update payload.",
+            "id": 9,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      },
+      {
+        "name": "filter_engagement_insights",
+        "description": "Filter engagement insights based on processByWorkflow field is not processed.",
+        "operationType": "POST",
+        "resourcePath": "/api/boss/data/objects/ora/cxSalesCommon/engagements/v1/engagementInsights/$query",
+        "resourceType": "SPECTRA",
+        "bodyTemplate": "{\n  \"collection\": {                        \n    \"limit\":{limit},                             \n    \"offset\": {offset},\n    \"filter\": \"engagements[processByWorkflow = 'NOT_PROCESSED']\"\n  },\n  \"fields\": [\"id\", \"engagementInsightNumber\"],\n  \"accessors\": {\n    \"opportunity\": {\n        \"fields\": [\"id\",\"optyNumber\"]\n    }\n  }\n}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "limit",
+            "dataType": "integer",
+            "description": "Number of records.",
+            "id": 11,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "offset",
+            "dataType": "integer",
+            "description": "Start offset.",
+            "id": 12,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      },
+      {
+        "name": "engagement_Insights_for_given_sourceObjectrec",
+        "description": "Get engagement insight record for given opportunity identifier.",
+        "operationType": "GET",
+        "resourcePath": "/api/boss/data/objects/ora/cxSalesCommon/engagements/v1/engagementInsights?$filter=opportunity.id={sourceObjectId}&$fields=engagementInsightNumber,id,priorityCategory,progressionSummary,salesPlay.id,additionalInsightData",
+        "resourceType": "SPECTRA",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "sourceObjectId",
+            "dataType": "string",
+            "description": "Source object identifier.",
+            "id": 14,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      }
+    ]
+  }
+}

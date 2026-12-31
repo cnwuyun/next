@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXTY Electronics | 進銷存システム</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">NX</div>
+        <div class="brand-text">
+          <strong>NEXTY Electronics</strong>
+          <span>進銷存システム</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <p class="nav-label">メインメニュー</p>
+        <button class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>ダッシュボード</span>
+        </button>
+        <button class="nav-item" data-page="orders">
+          <svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-7-3-7 3V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6"/></svg>
+          <span>販売注文</span>
+          <em class="nav-count" id="navOrderCount"></em>
+        </button>
+        <button class="nav-item" data-page="purchase">
+          <svg viewBox="0 0 24 24"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+          <span>購買申請</span>
+          <em class="nav-count" id="navPurchaseCount"></em>
+        </button>
+        <button class="nav-item" data-page="inventory">
+          <svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="m3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          <span>在庫一覧</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="agent-promo">
+          <div class="agent-promo-head">
+            <span class="agent-spark">
+              <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
+            </span>
+            <div>
+              <strong>会社管理エージェント</strong>
+              <span>deepagents × DeepSeek</span>
+            </div>
+          </div>
+          <p>顧客ニーズから販売注文、在庫不足から購買申請をAIが下書きします。</p>
+          <button class="btn btn-light btn-block" id="sidebarAgentBtn">チャットを開く</button>
+        </div>
+        <div class="env-badge"><i></i> デモ環境 / ログイン不要</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="page-heading">
+          <h1 id="pageTitle">ダッシュボード</h1>
+          <p id="pageDesc">販売・購買・在庫の状況をひと目で把握できます。</p>
+        </div>
+        <div class="topbar-right">
+          <div class="date-chip" id="todayLabel"></div>
+          <button class="btn btn-primary" id="topAgentBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+            会社管理エージェント
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="page-dashboard" class="page active">
+          <div id="dashboardContent"></div>
+        </section>
+
+        <section id="page-orders" class="page">
+          <div class="card toolbar">
+            <div class="tabs" id="orderTabs">
+              <button class="tab active" data-status="">すべて</button>
+              <button class="tab" data-status="下書き">下書き</button>
+              <button class="tab" data-status="確定">確定</button>
+              <button class="tab" data-status="出荷済">出荷済</button>
+              <button class="tab" data-status="完了">完了</button>
+            </div>
+            <div class="toolbar-right">
+              <label class="search">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="orderSearch" type="search" placeholder="注文番号・顧客名で検索">
+              </label>
+              <button class="btn btn-primary" id="newOrderBtn">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                新規販売注文
+              </button>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-meta"><span id="orderMeta">0 件</span><span class="hint">行をクリックすると明細を表示します</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>注文番号</th><th>顧客</th><th>注文日</th><th>納品希望日</th>
+                    <th class="num">明細</th><th class="num">金額</th><th>ステータス</th><th>作成元</th>
+                  </tr>
+                </thead>
+                <tbody id="orderRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-purchase" class="page">
+          <div class="card toolbar">
+            <div class="tabs" id="purchaseTabs">
+              <button class="tab active" data-status="">すべて</button>
+              <button class="tab" data-status="下書き">下書き</button>
+              <button class="tab" data-status="申請中">申請中</button>
+              <button class="tab" data-status="承認済">承認済</button>
+              <button class="tab" data-status="入荷済">入荷済</button>
+            </div>
+            <div class="toolbar-right">
+              <label class="search">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="purchaseSearch" type="search" placeholder="申請番号・仕入先・注文番号で検索">
+              </label>
+              <button class="btn btn-accent" id="aiPurchaseBtn">
+                <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+                AIで作成
+              </button>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-meta"><span id="purchaseMeta">0 件</span><span class="hint">購買申請はAIエージェントが在庫不足から自動作成します</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>申請番号</th><th>仕入先</th><th>対象販売注文</th><th>申請日</th>
+                    <th class="num">明細</th><th class="num">金額</th><th>ステータス</th><th>作成元</th>
+                  </tr>
+                </thead>
+                <tbody id="purchaseRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-inventory" class="page">
+          <div class="card toolbar">
+            <div class="inv-stats" id="invStats"></div>
+            <div class="toolbar-right">
+              <select id="invCategory" class="select"><option value="">すべてのカテゴリ</option></select>
+              <label class="toggle"><input type="checkbox" id="invLowOnly"><span></span>在庫不足のみ</label>
+              <label class="search">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="invSearch" type="search" placeholder="商品名・コードで検索">
+              </label>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-meta">
+              <span id="invMeta">0 件</span>
+              <span class="hint">在庫の入出庫機能はありません（参照のみ）</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>商品コード</th><th>商品名</th><th>カテゴリ</th><th>倉庫</th>
+                    <th class="num">現在庫</th><th class="num">引当</th><th class="num">引当可能</th>
+                    <th class="num">発注残</th><th class="num">安全在庫</th><th>在庫状況</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="chat-overlay" id="chatOverlay"></div>
+  <aside class="chat-panel" id="chatPanel">
+    <header class="chat-head">
+      <div class="chat-agent">
+        <div class="chat-avatar">
+          <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+        </div>
+        <div>
+          <strong>会社管理エージェント</strong>
+          <span><i class="online-dot"></i><em id="agentModelLabel">deepagents / DeepSeek</em></span>
+        </div>
+      </div>
+      <div class="chat-head-actions">
+        <button class="icon-btn" id="chatResetBtn" title="会話をリセット">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button class="icon-btn" id="chatCloseBtn" title="閉じる">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat-body" id="chatBody">
+      <div class="chat-welcome">
+        <p class="chat-kicker">AI ASSISTANT</p>
+        <h3>販売・購買の下書きを<br>お手伝いします</h3>
+        <p>電子部品・半導体の顧客ニーズを伝えると販売注文ドラフトを作成します。続けて「このニーズに必要な購買内容は？」と聞くと、在庫状況から不足分の購買申請ドラフトを作成します。注文番号を直接指定することもできます。</p>
+      </div>
+    </div>
+
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button class="suggestion" data-prompt="東海オートモーティブから、車載マイコン 32bit MCU を3,000個、CMOSイメージセンサー 8MP を800個受注しました。販売注文のドラフトを作成してください。">
+        <span>新規受注</span>販売注文ドラフトを作成
+      </button>
+      <button class="suggestion" data-prompt="SO-2026-0016 の注文に必要な購買申請のドラフトを作成してください。">
+        <span>在庫不足</span>SO-2026-0016 の購買申請
+      </button>
+      <button class="suggestion" data-prompt="在庫が安全在庫を下回っている商品を教えてください。">
+        <span>在庫確認</span>在庫アラートを確認
+      </button>
+    </div>
+
+    <form class="chat-input" id="chatForm">
+      <textarea id="chatTextarea" rows="1" placeholder="例: 九州カーエレクトロニクス向けに車載マイコン 32bit MCU を3,000個の販売注文ドラフトを作成して"></textarea>
+      <button type="submit" class="send-btn" id="chatSendBtn" title="送信">
+        <svg viewBox="0 0 24 24"><path d="m4 12 16-8-6 16-2.5-6.5L4 12Z"/></svg>
+      </button>
+    </form>
+    <p class="chat-disclaimer">AIの回答は下書きです。内容を確認してから確定してください。</p>
+  </aside>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

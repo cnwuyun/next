@@ -1,0 +1,257 @@
+{
+  "requiredContinuation": {
+    "appliesWhen": "active-sync-request",
+    "blocking": true,
+    "finalResponseAllowed": false,
+    "currentStep": "complete-local-workflow-judge",
+    "nextAction": "Write the judge result to the exact requested path, run the applicable attach command, and resume the owning sync plan until its latest focused plan permits the final response.",
+    "completionAuthority": "latest-owning-sync-plan"
+  },
+  "testName": "check-needs-false-path",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+    "status": "DRAFT",
+    "version": 94533519
+  },
+  "testFile": "test/workflows/auto_so_pr_from_needs/check-needs-false-path.json",
+  "reportPath": "test-reports/workflows/auto_so_pr_from_needs/check-needs-false-path/result.json",
+  "dataSource": "file",
+  "evaluationMode": "hybrid",
+  "finalOutput": "# 販売注文を作成できませんでした\n\n未解決の事項：\n- 顧客名（会社名）が特定できません。販売先の正式名称をご提示ください。\n- 「来月前半」では納期を確定できません。希望納期を具体的な日付でご指定ください。\n- 顧客情報が未登録のため、顧客名の確認後、顧客マスタへの登録要否も確認してください。\n- 在庫状況は「注意」となっています。納期に間に合うか、出荷可能日を確認してください。\n\n依頼文から読み取れた内容：\n- 顧客名：不明\n- 商品名：車載リレー 12V\n- 数量：3,000個\n- 希望納期：来月前半（具体日未定）\n- 備考：急ぎ\n\n担当者が追記・修正する事項：\n1. 販売先の正式な会社名を追記してください。\n2. 希望納期を「YYYY年MM月DD日」などの具体的な日付に修正してください。\n3. 顧客情報が未登録の場合は、必要な顧客登録情報を確認してください。\n4. 納期確定後、在庫・入荷予定を踏まえて手配可否を再確認してください。\n\n販売注文および購買申請は、いずれも作成していません。",
+  "deterministic": {
+    "passed": true,
+    "failures": [],
+    "checks": [
+      {
+        "category": "workflow",
+        "assertion": "finishReason",
+        "expected": "Workflow execution must not finish with error.",
+        "passed": true
+      },
+      {
+        "category": "output",
+        "assertion": "nonEmptyOutput",
+        "expected": "Workflow execution must produce a final answer.",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-extract_needs",
+        "assertionName": "EXTRACT_NEEDS executes",
+        "expected": "EXTRACT_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-match_products",
+        "assertionName": "MATCH_PRODUCTS executes",
+        "expected": "MATCH_PRODUCTS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-check_needs",
+        "assertionName": "CHECK_NEEDS executes",
+        "expected": "CHECK_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-report_issues",
+        "assertionName": "REPORT_ISSUES executes",
+        "expected": "REPORT_ISSUES",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-create_sales_order",
+        "assertionName": "CREATE_SALES_ORDER does not execute",
+        "expected": "CREATE_SALES_ORDER",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-check_shortage",
+        "assertionName": "CHECK_SHORTAGE does not execute",
+        "expected": "CHECK_SHORTAGE",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-create_purchase_requests",
+        "assertionName": "CREATE_PURCHASE_REQUESTS does not execute",
+        "expected": "CREATE_PURCHASE_REQUESTS",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_result",
+        "assertionName": "REPORT_RESULT does not execute",
+        "expected": "REPORT_RESULT",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_no_shortage",
+        "assertionName": "REPORT_NO_SHORTAGE does not execute",
+        "expected": "REPORT_NO_SHORTAGE",
+        "observed": "Not executed",
+        "passed": true
+      }
+    ]
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      "EXTRACT_NEEDS",
+      "MATCH_PRODUCTS",
+      "CHECK_NEEDS",
+      "REPORT_ISSUES"
+    ],
+    "mustNotExecute": [
+      "CREATE_SALES_ORDER",
+      "CHECK_SHORTAGE",
+      "CREATE_PURCHASE_REQUESTS",
+      "REPORT_RESULT",
+      "REPORT_NO_SHORTAGE"
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "顧客名が特定できないため販売注文を作成しなかったこと、読み取れた商品と数量、担当者が追記すべき事項が日本語で示される。",
+    "rubric": [
+      "The output is grounded in the supplied workflow invocation.",
+      "販売注文も購買申請も作成していないことが明記されている。",
+      "顧客名が特定できないことが未解決事項として示されている。",
+      "依頼文から読み取れた商品（車載リレー）と数量（3,000個）が示されている。",
+      "担当者が顧客名（必要に応じて希望納期）を追記すべきことが具体的に示されている。"
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "CHECK_NEEDS-false-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_ISSUES"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_ISSUES"
+      ],
+      "contractHash": "c2474cba3fd707d0"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generatedAt": "2026-12-30T02:05:00.000Z",
+    "generationPrompt": "顧客名が欠落した依頼でチェック条件が false になるシナリオ。",
+    "nodes": {}
+  },
+  "invocationEvidence": {
+    "source": "executed-runtime-input",
+    "invocations": [
+      {
+        "inputPreview": {
+          "message": "車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "semanticRuntimeEvidence": {
+    "source": "captured-runtime-node-values",
+    "nodes": [
+      {
+        "nodeCode": "REPORT_ISSUES",
+        "role": "terminal-output-owner",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "次の依頼内容では、販売注文ドラフトを作成できませんでした。理由と確認事項を説明してください。\n\n顧客ニーズの原文:\n車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。\n\n商品・在庫の照合結果:\n{\"ready\":false,\"issues\":[\"顧客名が特定できません。顧客名（会社名）を教えてください。\"],\"customer\":{\"name\":\"\",\"code\":\"\",\"isNewCustomer\":true,\"registeredInMaster\":false},\"requiredDate\":\"\",\"notes\":\"急ぎ\",\"lines\":[{\"lineNumber\":1,\"productCode\":\"P-008\",\"productName\":\"車載リレー 12V\",\"category\":\"電子部品\",\"unit\":\"個\",\"quantity\":3000,\"unitPrice\":680,\"amount\":2040000,\"costPrice\":450,\"supplierCode\":\"S-004\",\"supplierName\":\"関西電子部品工業\",\"safetyStock\":8000,\"onHand\":9500,\"reserved\":0,\"onOrder\":3000,\"availableForOrder\":9500,\"shortage\":0,\"stockStatus\":\"注意\"}],\"summary\":{\"lineCount\":1,\"totalQuantity\":3000,\"estimatedAmount\":2040000}}\n\n要件:\n- 見出しは「販売注文を作成できませんでした」とする。\n- 未解決の事項を箇条書きで示す。\n- 依頼文から読み取れた範囲（顧客名、商品名、数量）を示す。\n- 担当者が追記・修正すべき点を具体的に示す。\n- 販売注文も購買申請も作成していないことを明記する。",
+        "outputPreview": "# 販売注文を作成できませんでした\n\n未解決の事項：\n- 顧客名（会社名）が特定できません。販売先の正式名称をご提示ください。\n- 「来月前半」では納期を確定できません。希望納期を具体的な日付でご指定ください。\n- 顧客情報が未登録のため、顧客名の確認後、顧客マスタへの登録要否も確認してください。\n- 在庫状況は「注意」となっています。納期に間に合うか、出荷可能日を確認してください。\n\n依頼文から読み取れた内容：\n- 顧客名：不明\n- 商品名：車載リレー 12V\n- 数量：3,000個\n- 希望納期：来月前半（具体日未定）\n- 備考：急ぎ\n\n担当者が追記・修正する事項：\n1. 販売先の正式な会社名を追記してください。\n2. 希望納期を「YYYY年MM月DD日」などの具体的な日付に修正してください。\n3. 顧客情報が未登録の場合は、必要な顧客登録情報を確認してください。\n4. 納期確定後、在庫・入荷予定を踏まえて手配可否を再確認してください。\n\n販売注文および購買申請は、いずれも作成していません。"
+      },
+      {
+        "nodeCode": "EXTRACT_NEEDS",
+        "role": "supporting-semantic",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "次の顧客ニーズの記述から、販売注文ドラフトの作成に必要な項目を抽出してください。\n\nINPUT_MESSAGE:\n車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。\n\n抽出要件:\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\n4. items: 注文する商品ごとの配列。itemName は依頼文に書かれた商品名または型番をそのまま入れ、商品マスタの名称への変換や補完はしない。quantity は 1 以上の数値。\n5. 商品名が曖昧な場合、または数量が読み取れない場合は、値を創作せずその明細を items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\n6. 通貨は JPY 固定。単価・金額・在庫はこの段階では算出しない。\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\n\n---- OUTPUT INSTRUCTIONS ---\nReturn response in valid json format using below json schema: \n {\n  \"type\": \"object\",\n  \"properties\": {\n    \"customerName\": {\n      \"type\": \"string\"\n    },\n    \"requiredDate\": {\n      \"type\": \"string\"\n    },\n    \"notes\": {\n      \"type\": \"string\"\n    },\n    \"items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"itemName\": {\n            \"type\": \"string\"\n          },\n          \"quantity\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"itemName\",\n          \"quantity\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"customerName\",\n    \"items\"\n  ]\n} \n Remove the ```json markdown from the output",
+        "outputPreview": "{\"customerName\":\"\",\"requiredDate\":\"\",\"notes\":\"急ぎ\",\"items\":[{\"itemName\":\"車載リレー\",\"quantity\":3000}]}"
+      }
+    ],
+    "truncated": false
+  },
+  "requiredResultShape": {
+    "score": "integer 1-5",
+    "passed": "boolean",
+    "criterionResults": "array of { criterion: string, passed: boolean, notes: non-empty string }",
+    "unsupportedClaims": "array",
+    "summary": "string"
+  },
+  "judgeResultTemplate": {
+    "score": 5,
+    "passed": true,
+    "summary": "",
+    "criterionResults": [
+      {
+        "criterion": "The output is grounded in the supplied workflow invocation.",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "販売注文も購買申請も作成していないことが明記されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "顧客名が特定できないことが未解決事項として示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "依頼文から読み取れた商品（車載リレー）と数量（3,000個）が示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "担当者が顧客名（必要に応じて希望納期）を追記すべきことが具体的に示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "instructions": [
+    "Evaluate the final workflow output locally using judge.expectedOutcome and judge.rubric.",
+    "Set passed to true exactly when score is greater than or equal to judge.minimumScore; otherwise set passed to false. The CLI applies this same threshold.",
+    "When semanticRuntimeEvidence inputSource is resolved-runtime-llm-request, inputPreview is the authoritative resolved user content presented to that semantic node.",
+    "When inputSource is node-input-event, inputPreview is fallback structural context and may still contain configured expressions; do not treat an unresolved expression as a runtime value.",
+    "semanticRuntimeEvidence outputPreview is the captured semantic-node output.",
+    "Use testData as upstream replay evidence. Do not reject a derived value solely because it is absent from raw testData when it is present in semanticRuntimeEvidence.",
+    "Report a genuine contradiction between semanticRuntimeEvidence and testData instead of silently choosing either source.",
+    "Use invocationEvidence as the authoritative trigger input supplied to this execution. It is distinct from replayed node outputs in testData.",
+    "Use testData as grounding evidence when dataSource is file.",
+    "Do not call the workflow debug API, live environment, backend Builder agent, or any remote judge API for judging.",
+    "Return a JSON object with score, passed, criterionResults, unsupportedClaims, and summary.",
+    "Write the result to .debug/atlas/workflows/auto_so_pr_from_needs/check-needs-false-path/judge/5accbc15-5c60-41d8-a064-f92f7fd6c0ee/judge-result.json.",
+    "When this request belongs to an active sync request, it is nonterminal: Write the judge result to the exact requested path, run the applicable attach command, and resume the owning sync plan until its latest focused plan permits the final response. Do not return a final response before the latest owning sync plan permits it.",
+    "Attach generated-suite judge results with: aistudio attach-workflow-test-judge-results --workflow-code AUTO_SO_PR_FROM_NEEDS --test-name check-needs-false-path --cleanup-scratch true",
+    "Use the single-report attach command only for targeted manual repair: aistudio attach-workflow-test-judge-result --report test-reports/workflows/auto_so_pr_from_needs/check-needs-false-path/result.json --judge-result @.debug/atlas/workflows/auto_so_pr_from_needs/check-needs-false-path/judge/5accbc15-5c60-41d8-a064-f92f7fd6c0ee/judge-result.json --cleanup-scratch true"
+  ]
+}

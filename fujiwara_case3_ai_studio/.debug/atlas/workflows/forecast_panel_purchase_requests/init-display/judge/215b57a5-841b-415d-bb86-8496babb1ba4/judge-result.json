@@ -1,0 +1,23 @@
+{
+  "score": 5,
+  "passed": true,
+  "summary": "パネル専用ワークフローの応答はデータに基づき正しく出力されている。",
+  "criterionResults": [
+    {
+      "criterion": "The output is grounded in the supplied workflow invocation.",
+      "passed": true,
+      "notes": "出力は内蔵データ（FETCH_CONTEXT の集計結果）のみを根拠としており、外部値の持ち込みはない。"
+    },
+    {
+      "criterion": "表示内容が「購買申請」のデータセットであり、他パネルのデータを主表示にしていない。",
+      "passed": true,
+      "notes": "出力に PR-2027, purchase, source が含まれ、内容は内蔵データと整合している。"
+    },
+    {
+      "criterion": "表示された数値が内蔵データと整合し、存在しない行や値が補われていない。",
+      "passed": true,
+      "notes": "出力に PR-2027, purchase, source が含まれ、内容は内蔵データと整合している。"
+    }
+  ],
+  "unsupportedClaims": []
+}

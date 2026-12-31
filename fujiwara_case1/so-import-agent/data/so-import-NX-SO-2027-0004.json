@@ -1,0 +1,67 @@
+{
+  "sourceDocument": "販売注文書 sales-order-NX-SO-2027-0003.pdf（同一内容・新番号で起票）",
+  "documentType": "SALES_ORDER",
+  "extractedBy": "project/fujiwara_case1/artifacts/documents/sales-order-NX-SO-2027-0003.pdf から抽出。マスタ値（得意先 Sykes Gym / 品目 FIT3205・FIT2000 / 価格表 Commercial Fitness / 価格戦略 Fitness Center / 単位 ECH）は同一環境の参照受注 OPS:SNPO-261223-1 由来",
+  "header": {
+    "sourceOrderNumber": "NX-SO-2027-0004",
+    "documentDate": "2026-12-30",
+    "seller": "Supremo US Business Unit",
+    "businessUnitName": "Supremo US Business Unit",
+    "customer": "Sykes Gym",
+    "customerNumber": "22108",
+    "customerAddressLines": [
+      "144 Fisk Road",
+      "ROCKFORD, IL 61105",
+      "United States"
+    ],
+    "requestedShipDate": "2027-01-20",
+    "paymentTerms": "30 Net",
+    "currency": "USD",
+    "subtotal": 5600,
+    "taxAmount": 0,
+    "totalAmount": 5600,
+    "sourceSystem": "LEG1",
+    "transactionType": "",
+    "businessUnitId": 300000180010546,
+    "buyingPartyId": 100000471905962,
+    "billToCustomerAccountId": 300000180483114,
+    "billToSiteUseId": 300000180483118,
+    "shipToSiteId": 300000180483116,
+    "pricingStrategyId": 300000180482864,
+    "pricingSegmentCode": "SPFC1",
+    "freezePriceFlag": false
+  },
+  "lines": [
+    {
+      "lineNumber": "1",
+      "productNumber": "FIT3205",
+      "description": "FIT 3205 Cardio-Fitness Machine",
+      "quantity": 2,
+      "unit": "個",
+      "uomCode": "ECH",
+      "unitPrice": 1400,
+      "amount": 2800,
+      "requestedShipDate": "2027-01-20"
+    },
+    {
+      "lineNumber": "2",
+      "productNumber": "FIT2000",
+      "description": "FIT 2000 Treadmill",
+      "quantity": 4,
+      "unit": "個",
+      "uomCode": "ECH",
+      "unitPrice": 700,
+      "amount": 2800,
+      "requestedShipDate": "2027-01-20"
+    }
+  ],
+  "registration": {
+    "orderKey": "LEG1:NX-SO-2027-0004",
+    "status": "OPEN",
+    "registeredAt": "2026-12-30 02:45 UTC",
+    "priceList": "Commercial Fitness",
+    "billToSiteUseId": "300000180483118",
+    "shipToSiteId": "300000180483116",
+    "contact": "Vidovic Borkett"
+  }
+}

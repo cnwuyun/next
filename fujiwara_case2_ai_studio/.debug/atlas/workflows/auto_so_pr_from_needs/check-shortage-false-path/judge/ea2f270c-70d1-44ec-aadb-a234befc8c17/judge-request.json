@@ -1,0 +1,257 @@
+{
+  "requiredContinuation": {
+    "appliesWhen": "active-sync-request",
+    "blocking": true,
+    "finalResponseAllowed": false,
+    "currentStep": "complete-local-workflow-judge",
+    "nextAction": "Write the judge result to the exact requested path, run the applicable attach command, and resume the owning sync plan until its latest focused plan permits the final response.",
+    "completionAuthority": "latest-owning-sync-plan"
+  },
+  "testName": "check-shortage-false-path",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+    "status": "DRAFT",
+    "version": 94533519
+  },
+  "testFile": "test/workflows/auto_so_pr_from_needs/check-shortage-false-path.json",
+  "reportPath": "test-reports/workflows/auto_so_pr_from_needs/check-shortage-false-path/result.json",
+  "dataSource": "file",
+  "evaluationMode": "hybrid",
+  "finalOutput": "# 販売注文 作成結果\n\n| 項目 | 内容 |\n|---|---|\n| 注文番号 | SO-20261230-0322 |\n| 顧客名 | 台北・エッジAIテック |\n| 注文日 | 2026-12-30 |\n| 希望納期 | 2027-03-01 |\n| 通貨 | JPY |\n| 明細件数 | 1件 |\n| 小計 | 600,000円 |\n| 消費税 | 60,000円 |\n| 合計金額 | 660,000円 |\n| ステータス | 下書き |\n\n## 明細\n\n| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---:|---:|---:|---:|\n| 1 | P-009 | 水晶振動子 16MHz | 5,000 | 個 | 120円 | 600,000円 | 42,000個 | 0個 |\n\n全明細で不足数が0のため、購買申請は作成していません。引当可能在庫42,000個（発注残0）により、今回の注文数量5,000個を充足できます。\n\n作成した販売注文は下書き状態です。確定処理は担当者が画面上で行ってください。\n\n## 次のアクション\n\n- 販売注文の内容を確認し、問題がなければ画面上で確定してください。\n- 確定後、希望納期2027-03-01に向けた出荷手配を行ってください。",
+  "deterministic": {
+    "passed": true,
+    "failures": [],
+    "checks": [
+      {
+        "category": "workflow",
+        "assertion": "finishReason",
+        "expected": "Workflow execution must not finish with error.",
+        "passed": true
+      },
+      {
+        "category": "output",
+        "assertion": "nonEmptyOutput",
+        "expected": "Workflow execution must produce a final answer.",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-extract_needs",
+        "assertionName": "EXTRACT_NEEDS executes",
+        "expected": "EXTRACT_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-match_products",
+        "assertionName": "MATCH_PRODUCTS executes",
+        "expected": "MATCH_PRODUCTS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-check_needs",
+        "assertionName": "CHECK_NEEDS executes",
+        "expected": "CHECK_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-create_sales_order",
+        "assertionName": "CREATE_SALES_ORDER executes",
+        "expected": "CREATE_SALES_ORDER",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-check_shortage",
+        "assertionName": "CHECK_SHORTAGE executes",
+        "expected": "CHECK_SHORTAGE",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-report_no_shortage",
+        "assertionName": "REPORT_NO_SHORTAGE executes",
+        "expected": "REPORT_NO_SHORTAGE",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_issues",
+        "assertionName": "REPORT_ISSUES does not execute",
+        "expected": "REPORT_ISSUES",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-create_purchase_requests",
+        "assertionName": "CREATE_PURCHASE_REQUESTS does not execute",
+        "expected": "CREATE_PURCHASE_REQUESTS",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_result",
+        "assertionName": "REPORT_RESULT does not execute",
+        "expected": "REPORT_RESULT",
+        "observed": "Not executed",
+        "passed": true
+      }
+    ]
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      "EXTRACT_NEEDS",
+      "MATCH_PRODUCTS",
+      "CHECK_NEEDS",
+      "CREATE_SALES_ORDER",
+      "CHECK_SHORTAGE",
+      "REPORT_NO_SHORTAGE"
+    ],
+    "mustNotExecute": [
+      "REPORT_ISSUES",
+      "CREATE_PURCHASE_REQUESTS",
+      "REPORT_RESULT"
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "販売注文ドラフトが作成され、全明細の不足数が0であるため購買申請は作成していないことと、その理由が日本語で示される。",
+    "rubric": [
+      "The output is grounded in the supplied workflow invocation.",
+      "販売注文番号、顧客名（台北・エッジAIテック）、明細（水晶振動子 16MHz 5,000個）、金額、下書き状態が示されている。",
+      "全明細の不足数が0（引当可能在庫42,000 ≥ 5,000）であることが示されている。",
+      "購買申請を作成していないことと、その理由（在庫で充足）が明記されている。",
+      "作成物が下書きであり担当者が確定する必要があることと、次に取るべきアクションが示されている。"
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "CHECK_SHORTAGE-false-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_NO_SHORTAGE"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_NO_SHORTAGE"
+      ],
+      "contractHash": "3bc469eb542ebe2a"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generatedAt": "2026-12-30T02:10:00.000Z",
+    "generationPrompt": "在庫が充足し、購買申請が不要になるシナリオ。",
+    "nodes": {}
+  },
+  "invocationEvidence": {
+    "source": "executed-runtime-input",
+    "invocations": [
+      {
+        "inputPreview": {
+          "message": "台北・エッジAIテックに、水晶振動子 16MHz を 5000個、希望納期 2027-03-01 で販売注文をお願いします。在庫で対応できるかも確認してください。"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "semanticRuntimeEvidence": {
+    "source": "captured-runtime-node-values",
+    "nodes": [
+      {
+        "nodeCode": "REPORT_NO_SHORTAGE",
+        "role": "terminal-output-owner",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "次の実行結果を、日本語の業務レポートとしてまとめてください。今回は在庫が足りているため購買申請は作成していません。\n\n顧客ニーズの原文:\n台北・エッジAIテックに、水晶振動子 16MHz を 5000個、希望納期 2027-03-01 で販売注文をお願いします。在庫で対応できるかも確認してください。\n\n商品・在庫の照合結果:\n{\"ready\":true,\"issues\":[],\"customer\":{\"name\":\"台北・エッジAIテック\",\"code\":\"C-009\",\"isNewCustomer\":false,\"registeredInMaster\":true},\"requiredDate\":\"2027-03-01\",\"notes\":\"在庫で対応できるか確認希望\",\"lines\":[{\"lineNumber\":1,\"productCode\":\"P-009\",\"productName\":\"水晶振動子 16MHz\",\"category\":\"電子部品\",\"unit\":\"個\",\"quantity\":5000,\"unitPrice\":120,\"amount\":600000,\"costPrice\":68,\"supplierCode\":\"S-004\",\"supplierName\":\"関西電子部品工業\",\"safetyStock\":30000,\"onHand\":42000,\"reserved\":0,\"onOrder\":0,\"availableForOrder\":42000,\"shortage\":0,\"stockStatus\":\"注意\"}],\"summary\":{\"lineCount\":1,\"totalQuantity\":5000,\"estimatedAmount\":600000}}\n\n販売注文ドラフト:\n{\"order\":{\"orderNumber\":\"SO-20261230-0322\",\"status\":\"下書き\",\"customerName\":\"台北・エッジAIテック\",\"customerCode\":\"C-009\",\"isNewCustomer\":false,\"orderDate\":\"2026-12-30\",\"requiredDate\":\"2027-03-01\",\"currency\":\"JPY\",\"notes\":\"在庫で対応できるか確認希望\",\"createdBy\":\"AIエージェント\",\"lines\":[{\"lineNumber\":1,\"productCode\":\"P-009\",\"productName\":\"水晶振動子 16MHz\",\"unit\":\"個\",\"quantity\":5000,\"unitPrice\":120,\"amount\":600000,\"availableForOrder\":42000,\"shortage\":0,\"requestedShipDate\":\"2027-03-01\"}],\"lineCount\":1,\"totalQuantity\":5000,\"subtotal\":600000,\"taxAmount\":60000,\"totalAmount\":660000},\"hasShortage\":false,\"shortageCount\":0,\"shortageLines\":[]}\n\nレポート要件:\n- 見出しは「販売注文 作成結果」とする。\n- 注文番号、顧客名、注文日、希望納期、通貨、明細件数、小計・消費税・合計金額、ステータス（下書き）を示す。\n- 明細は表形式で、No、商品コード、品名、数量、単位、単価、金額、引当可能在庫、不足数を示す。\n- 全明細で不足数が0であるため購買申請は作成していないことと、その理由（引当可能在庫と発注残で今回数量を充足）を明記する。\n- 作成した販売注文は下書きであり、確定は担当者が画面で行うことを明記する。\n- 最後に「次のアクション」を1〜2行で示す。",
+        "outputPreview": "# 販売注文 作成結果\n\n| 項目 | 内容 |\n|---|---|\n| 注文番号 | SO-20261230-0322 |\n| 顧客名 | 台北・エッジAIテック |\n| 注文日 | 2026-12-30 |\n| 希望納期 | 2027-03-01 |\n| 通貨 | JPY |\n| 明細件数 | 1件 |\n| 小計 | 600,000円 |\n| 消費税 | 60,000円 |\n| 合計金額 | 660,000円 |\n| ステータス | 下書き |\n\n## 明細\n\n| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---:|---:|---:|---:|\n| 1 | P-009 | 水晶振動子 16MHz | 5,000 | 個 | 120円 | 600,000円 | 42,000個 | 0個 |\n\n全明細で不足数が0のため、購買申請は作成していません。引当可能在庫42,000個（発注残0）により、今回の注文数量5,000個を充足できます。\n\n作成した販売注文は下書き状態です。確定処理は担当者が画面上で行ってください。\n\n## 次のアクション\n\n- 販売注文の内容を確認し、問題がなければ画面上で確定してください。\n- 確定後、希望納期2027-03-01に向けた出荷手配を行ってください。"
+      },
+      {
+        "nodeCode": "EXTRACT_NEEDS",
+        "role": "supporting-semantic",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "次の顧客ニーズの記述から、販売注文ドラフトの作成に必要な項目を抽出してください。\n\nINPUT_MESSAGE:\n台北・エッジAIテックに、水晶振動子 16MHz を 5000個、希望納期 2027-03-01 で販売注文をお願いします。在庫で対応できるかも確認してください。\n\n抽出要件:\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\n4. items: 注文する商品ごとの配列。itemName は依頼文に書かれた商品名または型番をそのまま入れ、商品マスタの名称への変換や補完はしない。quantity は 1 以上の数値。\n5. 商品名が曖昧な場合、または数量が読み取れない場合は、値を創作せずその明細を items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\n6. 通貨は JPY 固定。単価・金額・在庫はこの段階では算出しない。\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\n\n---- OUTPUT INSTRUCTIONS ---\nReturn response in valid json format using below json schema: \n {\n  \"type\": \"object\",\n  \"properties\": {\n    \"customerName\": {\n      \"type\": \"string\"\n    },\n    \"requiredDate\": {\n      \"type\": \"string\"\n    },\n    \"notes\": {\n      \"type\": \"string\"\n    },\n    \"items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"itemName\": {\n            \"type\": \"string\"\n          },\n          \"quantity\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"itemName\",\n          \"quantity\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"customerName\",\n    \"items\"\n  ]\n} \n Remove the ```json markdown from the output",
+        "outputPreview": "{\"customerName\":\"台北・エッジAIテック\",\"requiredDate\":\"2027-03-01\",\"notes\":\"在庫で対応できるか確認希望\",\"items\":[{\"itemName\":\"水晶振動子 16MHz\",\"quantity\":5000}]}"
+      }
+    ],
+    "truncated": false
+  },
+  "requiredResultShape": {
+    "score": "integer 1-5",
+    "passed": "boolean",
+    "criterionResults": "array of { criterion: string, passed: boolean, notes: non-empty string }",
+    "unsupportedClaims": "array",
+    "summary": "string"
+  },
+  "judgeResultTemplate": {
+    "score": 5,
+    "passed": true,
+    "summary": "",
+    "criterionResults": [
+      {
+        "criterion": "The output is grounded in the supplied workflow invocation.",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "販売注文番号、顧客名（台北・エッジAIテック）、明細（水晶振動子 16MHz 5,000個）、金額、下書き状態が示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "全明細の不足数が0（引当可能在庫42,000 ≥ 5,000）であることが示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "購買申請を作成していないことと、その理由（在庫で充足）が明記されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "作成物が下書きであり担当者が確定する必要があることと、次に取るべきアクションが示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "instructions": [
+    "Evaluate the final workflow output locally using judge.expectedOutcome and judge.rubric.",
+    "Set passed to true exactly when score is greater than or equal to judge.minimumScore; otherwise set passed to false. The CLI applies this same threshold.",
+    "When semanticRuntimeEvidence inputSource is resolved-runtime-llm-request, inputPreview is the authoritative resolved user content presented to that semantic node.",
+    "When inputSource is node-input-event, inputPreview is fallback structural context and may still contain configured expressions; do not treat an unresolved expression as a runtime value.",
+    "semanticRuntimeEvidence outputPreview is the captured semantic-node output.",
+    "Use testData as upstream replay evidence. Do not reject a derived value solely because it is absent from raw testData when it is present in semanticRuntimeEvidence.",
+    "Report a genuine contradiction between semanticRuntimeEvidence and testData instead of silently choosing either source.",
+    "Use invocationEvidence as the authoritative trigger input supplied to this execution. It is distinct from replayed node outputs in testData.",
+    "Use testData as grounding evidence when dataSource is file.",
+    "Do not call the workflow debug API, live environment, backend Builder agent, or any remote judge API for judging.",
+    "Return a JSON object with score, passed, criterionResults, unsupportedClaims, and summary.",
+    "Write the result to .debug/atlas/workflows/auto_so_pr_from_needs/check-shortage-false-path/judge/ea2f270c-70d1-44ec-aadb-a234befc8c17/judge-result.json.",
+    "When this request belongs to an active sync request, it is nonterminal: Write the judge result to the exact requested path, run the applicable attach command, and resume the owning sync plan until its latest focused plan permits the final response. Do not return a final response before the latest owning sync plan permits it.",
+    "Attach generated-suite judge results with: aistudio attach-workflow-test-judge-results --workflow-code AUTO_SO_PR_FROM_NEEDS --test-name check-shortage-false-path --cleanup-scratch true",
+    "Use the single-report attach command only for targeted manual repair: aistudio attach-workflow-test-judge-result --report test-reports/workflows/auto_so_pr_from_needs/check-shortage-false-path/result.json --judge-result @.debug/atlas/workflows/auto_so_pr_from_needs/check-shortage-false-path/judge/ea2f270c-70d1-44ec-aadb-a234befc8c17/judge-result.json --cleanup-scratch true"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "score": 5,
+  "passed": true,
+  "criterionResults": [
+    {
+      "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+      "passed": true,
+      "notes": "Output matches invocation request for Sykes Gym, FIT2000 100 units, required date 2027-01-31, and uses replayed runtime data including sales order and purchase request details."
+    },
+    {
+      "criterion": "Fusionの受注番号（登録応答のOrderNumberやOrderKeyなど）、顧客名（Sykes Gym）、事業単位（Supremo US Business Unit）、通貨（USD）、希望納期（2027-01-31）、明細件数1件、合計数量100、登録ステータスが示されている。",
+      "passed": true,
+      "notes": "Sales order section shows OrderNumber 98566, customer Sykes Gym (22108), business unit Supremo US Business Unit, currency USD, required date 2027-01-31, 1 line item, total quantity 100 Ea, and registration status '登録済み（明細ステータス：NOT_STARTED）'."
+    },
+    {
+      "criterion": "FIT2000（数量100、品名 FIT 2000 Treadmill、引当可能在庫41、不足59）が表形式で示されている。",
+      "passed": true,
+      "notes": "Sales order line table includes FIT2000, quantity 100, item name 'FIT 2000 Treadmill', available stock 41, shortage 59, all in a table format."
+    },
+    {
+      "criterion": "Fusionの購買申請番号（登録応答のRequisitionなどの値）、購買事業単位（Supremo US Business Unit）、明細（FIT2000 不足59、品目定価1800、通貨USD）が示されている。",
+      "passed": true,
+      "notes": "Purchase request section shows Requisition number 381718, preparer Laura Petrova, purchasing BU Supremo US Business Unit, estimated amount 106,200 USD, status Incomplete, and line item FIT2000 shortage 59, price 1800, currency USD, supplier '未設定'."
+    },
+    {
+      "criterion": "不足数（59）が今回注文数量100と引当可能在庫41の差で算出されたことが説明され、FIT2000はSupremo US Business Unitの購買先（ASL）に登録がないため仕入先未設定で購買申請を作成した旨の注意が示されている。",
+      "passed": true,
+      "notes": "Explanation states shortage 59 calculated as order quantity 100 minus available stock 41. Attention notes mention FIT2000 is not registered in Supremo US Business Unit's ASL, so purchase request created with supplier unset."
+    },
+    {
+      "criterion": "登録応答から取得できない値は未取得と扱われ、データに無い値を創作しておらず、最後に次のアクションが1〜2行で示されている。",
+      "passed": true,
+      "notes": "No fabricated data detected; all values correspond to registration responses or warnings. Next action is clearly stated in 1-2 lines advising to verify purchase request supplier, contents, and related sales order number."
+    }
+  ],
+  "unsupportedClaims": [],
+  "summary": "The output fully meets all rubric criteria, accurately reflecting invocation input and replayed data with clear tables, explanations, warnings, and next steps."
+}

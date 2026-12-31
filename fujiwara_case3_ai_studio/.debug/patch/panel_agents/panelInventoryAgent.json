@@ -1,0 +1,1 @@
+{"agentKey": "panelInventoryAgent", "agentCode": "FORECAST_PANEL_INVENTORY", "config": {"name": "在庫 アドバイザー", "includeInSummary": true, "includeInActions": true, "includeInCommunications": true, "useDraftWorkflowWhileDeveloping": true, "displayWidgetList": ["ORA_LAYOUT_MULTIRECORD"]}}

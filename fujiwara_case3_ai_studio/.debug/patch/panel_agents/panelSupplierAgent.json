@@ -1,0 +1,1 @@
+{"agentKey": "panelSupplierAgent", "agentCode": "FORECAST_PANEL_SUPPLIER_RESPONSES", "config": {"name": "サプライヤー回答 アドバイザー", "includeInSummary": true, "includeInActions": true, "includeInCommunications": true, "useDraftWorkflowWhileDeveloping": true, "displayWidgetList": ["ORA_LAYOUT_MULTIRECORD"]}}

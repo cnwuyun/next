@@ -1,0 +1,239 @@
+{
+  "supportedObjectId": "300000317102058",
+  "$context": {
+    "etag": "4"
+  },
+  "name": "Create New Sales Order",
+  "description": "This business object creates a new sales order with input for the lines",
+  "objectCode": "ORA_SCM_ORDERMANAG_CREATENEWSALESO",
+  "family": "SCM",
+  "product": "ORDER_MANAGEMENT",
+  "objectSource": "ADF_BC",
+  "restResourcePath": "/fscmRestApi/resources/11.13.18.05/omSalesOrders",
+  "restResourceIdentifier": "-1",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "CreateSaleOrder",
+        "description": "This API creates new sales order with lines for each product selected by CSR",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/omSalesOrders",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{\n  \"BusinessUnitId\": \"{pBusinessUnitId}\",\n  \"BuyingPartyId\": \"{pPartyId}\",\n  \"TransactionalCurrencyCode\": \"{pTxnCurrencyCode}\",\n  \"AppliedCurrencyCode\": \"{pAppliedCurrencyCode}\",\n  \"RequestTypeCode\": \"SHIP\",\n  \"ShippingInstructions\":\"{pShippingInstructions}\",\n  \"PackingInstructions\":\"{pPackingInstructions}\",\n  \"RequestedDate\": \"{pRequestedDate}\",\n  \"PaymentTermsCode\": \"{pPaymentTermsCode}\",\n  \"TransactionTypeCode\": \"{pTransactionTypeCode}\",\n  \"AgentCode\": \"{pAgentCode}\",\n  \"CustomerPONumber\": \"{pPONumber}\",\n  \"BuyingPartyContactId\": \"{pBuyingPartyContactId}\",\n  \"PreferredSoldToContactPointId\": \"{pPreferredSoldToContactPointId}\",\n  \"billToCustomer\": {pBillToCustomer},\n  \"shipToCustomer\": {pShipToCustomer},\n  \"lines\": {pLines}\n}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "pBusinessUnitId",
+            "dataType": "string",
+            "description": "The business unit id for which order has to be created.",
+            "id": 2,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pPartyId",
+            "dataType": "string",
+            "description": "The sold to party id for which order has to be created.",
+            "id": 3,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pTxnCurrencyCode",
+            "dataType": "string",
+            "description": "The transaction currency code for the applicable pricing strategy for which the order has to be created.",
+            "id": 4,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pAppliedCurrencyCode",
+            "dataType": "string",
+            "description": "The applied currency code for the applicable pricing strategy for which the order has to be created.",
+            "id": 5,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pShippingInstructions",
+            "dataType": "string",
+            "description": "The shipping instructions for the order.",
+            "id": 6,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pPackingInstructions",
+            "dataType": "string",
+            "description": "The packing instructions for the order.",
+            "id": 7,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pRequestedDate",
+            "dataType": "date",
+            "description": "This is the Requested Date field needed for the sales order creation.",
+            "id": 8,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pPaymentTermsCode",
+            "dataType": "string",
+            "description": "The payment terms code (id) for which order has to be created.",
+            "id": 9,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pTransactionTypeCode",
+            "dataType": "string",
+            "description": "The order type for the order.",
+            "id": 10,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pAgentCode",
+            "dataType": "string",
+            "description": "The Agent Code of the agent who creates the order.",
+            "id": 11,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pPONumber",
+            "dataType": "string",
+            "description": "The purchase order number for the order creation.",
+            "id": 12,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBuyingPartyContactId",
+            "dataType": "string",
+            "description": "The sold to party contact id for which order has to be created.",
+            "id": 13,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pPreferredSoldToContactPointId",
+            "dataType": "string",
+            "description": "The sold to party contact method id for which order has to be created.",
+            "id": 14,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBillToCustomer",
+            "dataType": "string",
+            "description": "An array containing bill-to customer object created by the CSR.",
+            "id": 15,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pShipToCustomer",
+            "dataType": "string",
+            "description": "An array containing ship-to customer object created by the CSR.",
+            "id": 16,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pLines",
+            "dataType": "string",
+            "description": "An array of lines objects that are created for all the selected products by the CSR.",
+            "id": 17,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "Create a draft sales order with customer, payment terms, order type, and one order line.",
+            "query": {
+              "BusinessUnitId": "204",
+              "BuyingPartyId": "1006",
+              "TransactionalCurrencyCode": "USD",
+              "AppliedCurrencyCode": "USD",
+              "RequestTypeCode": "SHIP",
+              "ShippingInstructions": "",
+              "PackingInstructions": "",
+              "RequestedDate": "2026-07-12T00:00:00Z",
+              "PaymentTermsCode": "4",
+              "TransactionTypeCode": "STD",
+              "AgentCode": "ORA_SALES_ORDER_ASSISTANT_WORKFLOW",
+              "CustomerPONumber": "",
+              "BuyingPartyContactId": "300100120594861",
+              "PreferredSoldToContactPointId": "300100120594798",
+              "billToCustomer": [
+                {
+                  "PartyId": "1006",
+                  "CustomerAccountId": "1006",
+                  "SiteUseId": "1025"
+                }
+              ],
+              "shipToCustomer": [
+                {
+                  "PartyId": "1006",
+                  "SiteId": "1222"
+                }
+              ],
+              "lines": [
+                {
+                  "ProductId": "300100643463124",
+                  "OrderedQuantity": 1,
+                  "OrderedUOMCode": "Ea",
+                  "LineKey": "-1"
+                }
+              ]
+            },
+            "sampleType": "request"
+          }
+        ]
+      }
+    ]
+  }
+}

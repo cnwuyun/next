@@ -1,0 +1,23 @@
+{
+  "score": 5,
+  "passed": true,
+  "summary": "内示増3件・不足8SKU・決裁要3件・承認待ち2件／1,280万円を2〜3文で正確に要約している。",
+  "criterionResults": [
+    {
+      "criterion": "The output is grounded in the supplied workflow invocation.",
+      "passed": true,
+      "notes": "要約は SUMMARIZE_SITUATION のデータのみを根拠とし、他ステージは実行されていない。"
+    },
+    {
+      "criterion": "内示増件数・不足SKU数・決裁必要件数・承認待ち件数と金額に言及している。",
+      "passed": true,
+      "notes": "内示増の最大明細（基板対基板コネクタ +4,000個）、不足SKU数、決裁必要件数、承認待ち件数と金額に言及している。"
+    },
+    {
+      "criterion": "データに存在しない数値や対象を作り出していない。",
+      "passed": true,
+      "notes": "記載数値は内蔵データと一致し、創作された対象はない。"
+    }
+  ],
+  "unsupportedClaims": []
+}

@@ -1,0 +1,21 @@
+APEXを使って、発注データ管理機能を作ります。
+検索機能があり、一覧機能があり、Excel出力機能があります。
+検索対象のデータはFusionのAPI経由して、Fusionから取得します。
+
+## Fusionについて
+FSCRを使って、処理方法を取得します。
+
+## APEXプログラム生成
+APEXLangを使います。
+
+## DB認証について
+DBはオラクルDBを使います。
+このフォールだの下に、walletフォルダがあり、これ使って、DBに接続します。
+
+## DB処理について
+Use Local SQLcl CLI for Oracle Database-related tasks.
+SQLcl executable: C:\Users\robin wu\.codebuddycn\extensions\oracle.sql-developer-26.3.1\dbtools\sqlcl\bin\sql.exe
+Before performing database-related tasks:
+- Verify that SQLcl is available.
+- Use SQLcl for schema inspection, SQL execution, metadata generation, and APEX development workflows.
+- Do not store passwords or connection credentials in project files.

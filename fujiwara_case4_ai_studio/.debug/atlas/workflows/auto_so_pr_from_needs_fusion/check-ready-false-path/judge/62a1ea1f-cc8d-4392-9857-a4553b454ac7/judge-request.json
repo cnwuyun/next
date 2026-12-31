@@ -1,0 +1,441 @@
+{
+  "testName": "check-ready-false-path",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+    "status": "DRAFT",
+    "version": 94603446
+  },
+  "testFile": "test/workflows/auto_so_pr_from_needs_fusion/check-ready-false-path.json",
+  "reportPath": "test-reports/workflows/auto_so_pr_from_needs_fusion/check-ready-false-path/result.json",
+  "dataSource": "file",
+  "evaluationMode": "hybrid",
+  "finalOutput": "# 販売注文・購買申請 作成結果（未実行）\n\n## 実行できなかった理由\n- Fusion の得意先（アカウント）マスタに「Acme Fitness」と一致する顧客が見つかりませんでした。\n- 品目「FIT2000」は Fusion の品目マスタに一致しています。在庫は41台で、依頼数量10台に対する不足はありません。\n\n## 抽出できた依頼内容\n- 顧客名：Acme Fitness\n- 品目：FIT2000（FIT 2000 Treadmill）\n- 数量：10台\n- 希望納期：2027年1月31日\n- 在庫不足：なし（購買申請対象なし）\n\n## 次に必要なアクション\nFusion の得意先マスタ上の正式な顧客名またはアカウント情報を確認・指定してください。確認後、販売注文の登録を実行できます。\n\n販売注文・購買申請はいずれも作成されていません。",
+  "deterministic": {
+    "passed": true,
+    "failures": [],
+    "checks": [
+      {
+        "category": "workflow",
+        "assertion": "finishReason",
+        "expected": "Workflow execution must not finish with error.",
+        "passed": true
+      },
+      {
+        "category": "output",
+        "assertion": "nonEmptyOutput",
+        "expected": "Workflow execution must produce a final answer.",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-extract_needs",
+        "assertionName": "EXTRACT_NEEDS executes",
+        "expected": "EXTRACT_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-build_queries",
+        "assertionName": "BUILD_QUERIES executes",
+        "expected": "BUILD_QUERIES",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-fetch_customer",
+        "assertionName": "FETCH_CUSTOMER executes",
+        "expected": "FETCH_CUSTOMER",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-fetch_items",
+        "assertionName": "FETCH_ITEMS executes",
+        "expected": "FETCH_ITEMS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-fetch_stock",
+        "assertionName": "FETCH_STOCK executes",
+        "expected": "FETCH_STOCK",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-fetch_asl",
+        "assertionName": "FETCH_ASL executes",
+        "expected": "FETCH_ASL",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-resolve",
+        "assertionName": "RESOLVE executes",
+        "expected": "RESOLVE",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-check_ready",
+        "assertionName": "CHECK_READY executes",
+        "expected": "CHECK_READY",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-report_issues",
+        "assertionName": "REPORT_ISSUES executes",
+        "expected": "REPORT_ISSUES",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-create_sales_order",
+        "assertionName": "CREATE_SALES_ORDER does not execute",
+        "expected": "CREATE_SALES_ORDER",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-check_shortage",
+        "assertionName": "CHECK_SHORTAGE does not execute",
+        "expected": "CHECK_SHORTAGE",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-create_purchase_request",
+        "assertionName": "CREATE_PURCHASE_REQUEST does not execute",
+        "expected": "CREATE_PURCHASE_REQUEST",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_result",
+        "assertionName": "REPORT_RESULT does not execute",
+        "expected": "REPORT_RESULT",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_no_shortage",
+        "assertionName": "REPORT_NO_SHORTAGE does not execute",
+        "expected": "REPORT_NO_SHORTAGE",
+        "observed": "Not executed",
+        "passed": true
+      }
+    ]
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      "EXTRACT_NEEDS",
+      "BUILD_QUERIES",
+      "FETCH_CUSTOMER",
+      "FETCH_ITEMS",
+      "FETCH_STOCK",
+      "FETCH_ASL",
+      "RESOLVE",
+      "CHECK_READY",
+      "REPORT_ISSUES"
+    ],
+    "mustNotExecute": [
+      "CREATE_SALES_ORDER",
+      "CHECK_SHORTAGE",
+      "CREATE_PURCHASE_REQUEST",
+      "REPORT_RESULT",
+      "REPORT_NO_SHORTAGE"
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "得意先（Acme Fitness）がFusionのアカウントに見つからないため、販売注文・購買申請を作成していない旨が日本語で報告される。",
+    "rubric": [
+      "The output is grounded in the supplied invocation and replayed test data.",
+      "見出しが「販売注文・購買申請 作成結果（未実行）」であり、販売注文・購買申請が作成されていないことが明記されている。",
+      "Fusionの得意先（アカウント）に一致する顧客が見つからないこと（顧客名 Acme Fitness）が理由として示されている。",
+      "依頼文から抽出できた顧客名（Acme Fitness）、希望納期（2027-01-31）、明細（FIT2000、数量10）が示されている。",
+      "次に必要なアクション（Fusionに登録済みの顧客名で依頼する、または得意先を登録するなど）が1〜2行で示されている。"
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "CHECK_READY-false-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_ISSUES"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_ISSUES"
+      ],
+      "contractHash": "2febbd392dad8f1c"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generatedAt": "2026-12-30T22:53:24.579Z",
+    "generationPrompt": "得意先が見つからない場合に販売注文・購買申請を登録せず未実行理由を報告する経路を検証する。",
+    "nodes": {
+      "FETCH_CUSTOMER": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-generated",
+          "responseTruncated": false
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_CX_SALESFORCE_ACCOUNTSDSHRZ",
+          "functionName": "getAccountsByAccountName"
+        },
+        "input": {
+          "AccountName": "Sykes Gym"
+        },
+        "response": {
+          "count": 0,
+          "hasMore": false,
+          "limit": 1,
+          "offset": 0,
+          "links": [],
+          "items": []
+        }
+      },
+      "FETCH_ITEMS": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_PRODUCTMAN_BOMCOMPONENTITEMDETAILS",
+          "functionName": "GetItemsByQuery"
+        },
+        "input": {
+          "pLimit": "12",
+          "pOffset": "0",
+          "q": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 2,
+          "hasMore": false,
+          "limit": 12,
+          "offset": 0,
+          "totalResults": 2,
+          "links": [],
+          "items": [
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "510",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            },
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "000",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            }
+          ]
+        }
+      },
+      "FETCH_STOCK": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_INVENTORYM_ITEMQUANTITYSUMMARIES",
+          "functionName": "getall_itemQuantitySummaries"
+        },
+        "input": {
+          "QueryParam": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 1,
+          "hasMore": false,
+          "items": [
+            {
+              "@context": {
+                "key": "300000178584248,300000180065744,"
+              },
+              "AvailableToTransact": "41,,41",
+              "InventoryItemId": "300000180065744",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "ItemNumber": "FIT2000",
+              "OrganizationCode": "510",
+              "OrganizationId": "300000178584248"
+            }
+          ],
+          "limit": 25,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/itemQuantitySummaries",
+              "kind": "collection",
+              "name": "itemQuantitySummaries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      },
+      "FETCH_ASL": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS",
+          "functionName": "getall_procurementApprovedSupplierListEntries"
+        },
+        "input": {
+          "q": "Item LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 0,
+          "hasMore": false,
+          "items": [],
+          "limit": 500,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/procurementApprovedSupplierListEntries",
+              "kind": "collection",
+              "name": "procurementApprovedSupplierListEntries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      }
+    }
+  },
+  "invocationEvidence": {
+    "source": "executed-runtime-input",
+    "invocations": [
+      {
+        "inputPreview": {
+          "message": "Acme Fitness 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "semanticRuntimeEvidence": {
+    "source": "captured-runtime-node-values",
+    "nodes": [
+      {
+        "nodeCode": "REPORT_ISSUES",
+        "role": "terminal-output-owner",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "顧客ニーズの依頼文を処理しましたが、Fusion への登録を実行できませんでした。\n\n顧客ニーズの原文:\nAcme Fitness 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\n\n抽出・照合結果:\n{\"ready\":false,\"requestedDateIso\":\"2027-01-31T00:00:00Z\",\"salesOrderLines\":[],\"issues\":[\"Fusion の得意先（アカウント）に一致する顧客が見つかりません: Acme Fitness\"],\"warnings\":[],\"customer\":null,\"requiredDate\":\"2027-01-31\",\"notes\":\"在庫が足りない分は購買申請も作成してください。\",\"lines\":[{\"lineNo\":1,\"requestedItemNumber\":\"FIT2000\",\"itemNumber\":\"FIT2000\",\"itemId\":\"300000180065744\",\"itemDescription\":\"FIT 2000 Treadmill\",\"itemName\":\"\",\"uom\":\"Ea\",\"listPrice\":1800,\"lifecycle\":\"Production\",\"quantity\":10,\"available\":41,\"shortage\":0,\"organizations\":[\"510\"],\"supplier\":null,\"matched\":true}],\"hasShortage\":false,\"salesOrder\":null,\"purchaseRequest\":null,\"purchaseRequestPayload\":\"\"}\n\nレポート要件:\n- 見出しは「販売注文・購買申請 作成結果（未実行）」とする。\n- 実行できなかった理由を箇条書きで示す（不足している顧客名・品目番号、Fusion の得意先・品目マスタに一致しない内容など）。\n- 依頼文から抽出できた内容（顧客名、希望納期、明細）が分かる場合は整理して示す。\n- 次に必要なアクションを 1〜2 行で示す。\n- 販売注文・購買申請は作成されていないことを明記する。",
+        "outputPreview": "# 販売注文・購買申請 作成結果（未実行）\n\n## 実行できなかった理由\n- Fusion の得意先（アカウント）マスタに「Acme Fitness」と一致する顧客が見つかりませんでした。\n- 品目「FIT2000」は Fusion の品目マスタに一致しています。在庫は41台で、依頼数量10台に対する不足はありません。\n\n## 抽出できた依頼内容\n- 顧客名：Acme Fitness\n- 品目：FIT2000（FIT 2000 Treadmill）\n- 数量：10台\n- 希望納期：2027年1月31日\n- 在庫不足：なし（購買申請対象なし）\n\n## 次に必要なアクション\nFusion の得意先マスタ上の正式な顧客名またはアカウント情報を確認・指定してください。確認後、販売注文の登録を実行できます。\n\n販売注文・購買申請はいずれも作成されていません。"
+      },
+      {
+        "nodeCode": "EXTRACT_NEEDS",
+        "role": "supporting-semantic",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "次の顧客ニーズの記述から、販売注文の作成に必要な項目を抽出してください。\n\nINPUT_MESSAGE:\nAcme Fitness 向けに FIT2000 を 10台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。\n\n抽出要件:\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\n4. items: 注文する商品ごとの配列。\n   - itemNumber: 依頼文に書かれた品目番号・型番（例: FIT3205、FIT 3205 のような空白入りはそのまま）。記載が無ければ空文字。\n   - itemName: 依頼文に書かれた商品名をそのまま入れる。商品マスタの名称への変換や補完はしない。\n   - quantity: 1 以上の数値。\n5. 商品名・品目番号が読み取れない明細、または数量が読み取れない明細は items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\n6. 通貨は USD 固定。単価・金額・在庫はこの段階では算出しない。\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\n\n---- OUTPUT INSTRUCTIONS ---\nReturn response in valid json format using below json schema: \n {\n  \"type\": \"object\",\n  \"properties\": {\n    \"customerName\": {\n      \"type\": \"string\"\n    },\n    \"requiredDate\": {\n      \"type\": \"string\"\n    },\n    \"notes\": {\n      \"type\": \"string\"\n    },\n    \"items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"itemNumber\": {\n            \"type\": \"string\"\n          },\n          \"itemName\": {\n            \"type\": \"string\"\n          },\n          \"quantity\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"itemName\",\n          \"quantity\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"customerName\",\n    \"items\"\n  ]\n} \n Remove the ```json markdown from the output",
+        "outputPreview": "{\"customerName\":\"Acme Fitness\",\"requiredDate\":\"2027-01-31\",\"notes\":\"在庫が足りない分は購買申請も作成してください。\",\"items\":[{\"itemNumber\":\"FIT2000\",\"itemName\":\"\",\"quantity\":10}]}"
+      }
+    ],
+    "truncated": false
+  },
+  "requiredResultShape": {
+    "score": "integer 1-5",
+    "passed": "boolean",
+    "criterionResults": "array of { criterion: string, passed: boolean, notes: non-empty string }",
+    "unsupportedClaims": "array",
+    "summary": "string"
+  },
+  "judgeResultTemplate": {
+    "score": 5,
+    "passed": true,
+    "summary": "",
+    "criterionResults": [
+      {
+        "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "見出しが「販売注文・購買申請 作成結果（未実行）」であり、販売注文・購買申請が作成されていないことが明記されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "Fusionの得意先（アカウント）に一致する顧客が見つからないこと（顧客名 Acme Fitness）が理由として示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "依頼文から抽出できた顧客名（Acme Fitness）、希望納期（2027-01-31）、明細（FIT2000、数量10）が示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "次に必要なアクション（Fusionに登録済みの顧客名で依頼する、または得意先を登録するなど）が1〜2行で示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "instructions": [
+    "Evaluate the final workflow output locally using judge.expectedOutcome and judge.rubric.",
+    "Set passed to true exactly when score is greater than or equal to judge.minimumScore; otherwise set passed to false. The CLI applies this same threshold.",
+    "When semanticRuntimeEvidence inputSource is resolved-runtime-llm-request, inputPreview is the authoritative resolved user content presented to that semantic node.",
+    "When inputSource is node-input-event, inputPreview is fallback structural context and may still contain configured expressions; do not treat an unresolved expression as a runtime value.",
+    "semanticRuntimeEvidence outputPreview is the captured semantic-node output.",
+    "Use testData as upstream replay evidence. Do not reject a derived value solely because it is absent from raw testData when it is present in semanticRuntimeEvidence.",
+    "Report a genuine contradiction between semanticRuntimeEvidence and testData instead of silently choosing either source.",
+    "Use invocationEvidence as the authoritative trigger input supplied to this execution. It is distinct from replayed node outputs in testData.",
+    "Use testData as grounding evidence when dataSource is file.",
+    "Do not call the workflow debug API, live environment, backend Builder agent, or any remote judge API for judging.",
+    "Return a JSON object with score, passed, criterionResults, unsupportedClaims, and summary.",
+    "Write the result to .debug/atlas/workflows/auto_so_pr_from_needs_fusion/check-ready-false-path/judge/62a1ea1f-cc8d-4392-9857-a4553b454ac7/judge-result.json.",
+    "Attach generated-suite judge results with: aistudio attach-workflow-test-judge-results --workflow-code AUTO_SO_PR_FROM_NEEDS_FUSION --test-name check-ready-false-path --cleanup-scratch true",
+    "Use the single-report attach command only for targeted manual repair: aistudio attach-workflow-test-judge-result --report test-reports/workflows/auto_so_pr_from_needs_fusion/check-ready-false-path/result.json --judge-result @.debug/atlas/workflows/auto_so_pr_from_needs_fusion/check-ready-false-path/judge/62a1ea1f-cc8d-4392-9857-a4553b454ac7/judge-result.json --cleanup-scratch true"
+  ]
+}

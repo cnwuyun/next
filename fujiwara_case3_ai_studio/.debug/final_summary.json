@@ -1,0 +1,85 @@
+[aistudio-auth] Loading credentials from configured passphrase.
+[aistudio-auth] Resolving credentials (interactive=true, forceReauthorize=false)...
+[aistudio-auth] Loaded cached credentials from disk.
+[aistudio-auth] Encrypted credentials written to C:\Users\robin wu\.config\aistudio-cli\credentials.json.
+[aistudio-auth] Credential resolution finished successfully.
+{
+  "appFile": "src/apps/forecast_increase_management.app",
+  "appCode": "FORECAST_INCREASE_MANAGEMENT",
+  "status": "passed",
+  "requiredReportLinks": [
+    {
+      "kind": "consolidated-app",
+      "label": "Consolidated app report",
+      "path": "test-reports/apps/forecast_increase_management/consolidated-suite-result.html"
+    },
+    {
+      "kind": "app-suite",
+      "label": "App suite report",
+      "path": "test-reports/apps/forecast_increase_management/suite-result.html"
+    },
+    {
+      "kind": "workflow-suite",
+      "label": "内示増対応 販売計画更新・購買申請 suite report",
+      "path": "test-reports/workflows/forecast_increase_plan_pr/suite-result.html"
+    },
+    {
+      "kind": "workflow-suite",
+      "label": "内示＆履歴 パネル（内示管理） suite report",
+      "path": "test-reports/workflows/forecast_panel_forecast_history/suite-result.html"
+    },
+    {
+      "kind": "workflow-suite",
+      "label": "在庫 パネル（内示管理） suite report",
+      "path": "test-reports/workflows/forecast_panel_inventory/suite-result.html"
+    },
+    {
+      "kind": "workflow-suite",
+      "label": "購買申請承認待ち パネル（内示管理） suite report",
+      "path": "test-reports/workflows/forecast_panel_pending_approvals/suite-result.html"
+    },
+    {
+      "kind": "workflow-suite",
+      "label": "購買申請 パネル（内示管理） suite report",
+      "path": "test-reports/workflows/forecast_panel_purchase_requests/suite-result.html"
+    },
+    {
+      "kind": "workflow-suite",
+      "label": "販売注文 パネル（内示管理） suite report",
+      "path": "test-reports/workflows/forecast_panel_sales_orders/suite-result.html"
+    },
+    {
+      "kind": "workflow-suite",
+      "label": "在庫不足アラート パネル（内示管理） suite report",
+      "path": "test-reports/workflows/forecast_panel_shortage_alerts/suite-result.html"
+    },
+    {
+      "kind": "workflow-suite",
+      "label": "サプライヤー回答 パネル（内示管理） suite report",
+      "path": "test-reports/workflows/forecast_panel_supplier_responses/suite-result.html"
+    }
+  ],
+  "economicDataSources": [],
+  "summaryText": "**App Test Summary:**\nApp: 内示管理 Agentic アプリ\nStatus: passed\n\n**Reports:**\n- Consolidated report: [consolidated-suite-result.html](test-reports/apps/forecast_increase_management/consolidated-suite-result.html) (stale; current per-workflow suite reports are authoritative)\n- App suite report: [suite-result.html](test-reports/apps/forecast_increase_management/suite-result.html)\n\nApp panel tests: 7/7 passed, 0 failed, 0 need judge\n\nBacking workflow tests: 40/40 passed, 0 failed, 0 need judge\n\n**Backing Workflow Summaries:**\n\n**Workflow: 内示増対応 販売計画更新・購買申請**\nStatus: passed\nReport: [suite-result.html](test-reports/workflows/forecast_increase_plan_pr/suite-result.html)\nTests: 5/5 passed, 0 failed, 0 need judge\n\n**Metrics:**\n- AI units: 60 total (12 token units, 5/5 cases computed).\n- Latency: total workflow time 42.3s across 5/5 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 5 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\n**Workflow: 内示＆履歴 パネル（内示管理）**\nStatus: passed\nReport: [suite-result.html](test-reports/workflows/forecast_panel_forecast_history/suite-result.html)\nTests: 5/5 passed, 0 failed, 0 need judge\n\n**Metrics:**\n- AI units: 60 total (12 token units, 5/5 cases computed).\n- Latency: total workflow time 49.7s across 5/5 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 5 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\n**Workflow: 在庫 パネル（内示管理）**\nStatus: passed\nReport: [suite-result.html](test-reports/workflows/forecast_panel_inventory/suite-result.html)\nTests: 5/5 passed, 0 failed, 0 need judge\n\n**Metrics:**\n- AI units: 60 total (12 token units, 5/5 cases computed).\n- Latency: total workflow time 50.5s across 5/5 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 5 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\n**Workflow: 購買申請承認待ち パネル（内示管理）**\nStatus: passed\nReport: [suite-result.html](test-reports/workflows/forecast_panel_pending_approvals/suite-result.html)\nTests: 5/5 passed, 0 failed, 0 need judge\n\n**Metrics:**\n- AI units: 60 total (12 token units, 5/5 cases computed).\n- Latency: total workflow time 35.5s across 5/5 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 5 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\n**Workflow: 購買申請 パネル（内示管理）**\nStatus: passed\nReport: [suite-result.html](test-reports/workflows/forecast_panel_purchase_requests/suite-result.html)\nTests: 5/5 passed, 0 failed, 0 need judge\n\n**Metrics:**\n- AI units: 60 total (12 token units, 5/5 cases computed).\n- Latency: total workflow time 42.3s across 5/5 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 5 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\n**Workflow: 販売注文 パネル（内示管理）**\nStatus: passed\nReport: [suite-result.html](test-reports/workflows/forecast_panel_sales_orders/suite-result.html)\nTests: 5/5 passed, 0 failed, 0 need judge\n\n**Metrics:**\n- AI units: 60 total (12 token units, 5/5 cases computed).\n- Latency: total workflow time 47.5s across 5/5 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 5 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\n**Workflow: 在庫不足アラート パネル（内示管理）**\nStatus: passed\nReport: [suite-result.html](test-reports/workflows/forecast_panel_shortage_alerts/suite-result.html)\nTests: 5/5 passed, 0 failed, 0 need judge\n\n**Metrics:**\n- AI units: 60 total (12 token units, 5/5 cases computed).\n- Latency: total workflow time 51.9s across 5/5 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 5 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\n**Workflow: サプライヤー回答 パネル（内示管理）**\nStatus: passed\nReport: [suite-result.html](test-reports/workflows/forecast_panel_supplier_responses/suite-result.html)\nTests: 5/5 passed, 0 failed, 0 need judge\n\n**Metrics:**\n- AI units: 60 total (12 token units, 5/5 cases computed).\n- Latency: total workflow time 36.7s across 5/5 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 5 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\n**Economic Setup:**\n**Action Required: Economic Profile Not Configured**\n内示管理 Agentic アプリ does not have an Economic Profile or an active runtime control-plane AI Unit allocation. Start guided profile setup so ATLAS can collect fresh replay and live measurements, project production usage, and propose the control-plane allocation. ATLAS will not change the allocation or save the profile without explicit approval.\nSuggested prompt: Set up Economic Regression Testing for FORECAST_INCREASE_MANAGEMENT. Create a fresh Economic Profile using representative replay and live measurements, and propose the runtime control-plane allocation for my approval.",
+  "economicProfile": {
+    "profilePath": "test\\apps\\forecast_increase_management\\economic-profile.json",
+    "summary": "Economic profile is not configured for 内示管理 Agentic アプリ. Create one from representative backing-workflow outcomes to baseline production app interactions, workflow fan-out, and monthly AI-unit economics. App panel tests are not used as economic evidence.",
+    "prompts": [
+      "Create an economic profile for FORECAST_INCREASE_MANAGEMENT using its configured runtime allocation, representative backing-workflow tests, and app interaction fan-out.",
+      "Recommend a monthly AI-unit allocation for FORECAST_INCREASE_MANAGEMENT from its backing-workflow outcomes and my expected app interaction volume, then create its economic profile."
+    ]
+  },
+  "economicSetup": {
+    "action": "create-profile",
+    "priority": "action-required",
+    "title": "Action Required: Economic Profile Not Configured",
+    "resourceType": "APPLICATION",
+    "resourceCode": "FORECAST_INCREASE_MANAGEMENT",
+    "profilePath": "test\\apps\\forecast_increase_management\\economic-profile.json",
+    "controlPlaneLookupStatus": "available",
+    "controlPlaneAllocationState": "incomplete",
+    "summary": "内示管理 Agentic アプリ does not have an Economic Profile or an active runtime control-plane AI Unit allocation. Start guided profile setup so ATLAS can collect fresh replay and live measurements, project production usage, and propose the control-plane allocation. ATLAS will not change the allocation or save the profile without explicit approval.",
+    "suggestedPrompt": "Set up Economic Regression Testing for FORECAST_INCREASE_MANAGEMENT. Create a fresh Economic Profile using representative replay and live measurements, and propose the runtime control-plane allocation for my approval.",
+    "summaryText": "**Action Required: Economic Profile Not Configured**\n内示管理 Agentic アプリ does not have an Economic Profile or an active runtime control-plane AI Unit allocation. Start guided profile setup so ATLAS can collect fresh replay and live measurements, project production usage, and propose the control-plane allocation. ATLAS will not change the allocation or save the profile without explicit approval.\nSuggested prompt: Set up Economic Regression Testing for FORECAST_INCREASE_MANAGEMENT. Create a fresh Economic Profile using representative replay and live measurements, and propose the runtime control-plane allocation for my approval."
+  }
+}

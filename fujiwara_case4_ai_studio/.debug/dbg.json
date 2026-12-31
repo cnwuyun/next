@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "command": "get-debugger-results-for-nodes",
+  "result": {
+    "requested": [
+      "CREATE_SALES_ORDER",
+      "RESOLVE"
+    ],
+    "count": 2,
+    "nodes": [
+      {
+        "code": "CREATE_SALES_ORDER",
+        "found": true,
+        "type": "BO_FUNCTION",
+        "status": "UNKNOWN",
+        "pinnedOutput": false
+      },
+      {
+        "code": "RESOLVE",
+        "found": true,
+        "type": "CODE",
+        "status": "UNKNOWN",
+        "pinnedOutput": false
+      }
+    ]
+  }
+}

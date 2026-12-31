@@ -1,0 +1,227 @@
+{
+  "supportedObjectId": "100002754355877",
+  "$context": {
+    "etag": "1"
+  },
+  "name": "BOM Component Item Details",
+  "description": "Product Management BOM Component Item Details business object for bounded, organization-scoped item retrieval with explicit pagination.",
+  "objectCode": "ORA_SCM_PRODUCTMAN_BOMCOMPONENTITEMDETAILS",
+  "family": "SCM",
+  "product": "PRODUCT_MANAGEMENT",
+  "objectSource": "ADF_BC",
+  "restResourcePath": "/fscmRestApi/resources/11.13.18.05/itemsV2",
+  "restResourceIdentifier": "-1",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "GetItemEffDimensionChild",
+        "description": "Retrieve one paginated Item EFF dimension child collection directly from an exact item/category composite key.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/itemsV2/{itemKey}/child/ItemEffCategory/{itemEffCategoryKey}/child/{dimensionChild}?onlyData=true&limit={pLimit}&offset={pOffset}&totalResults=true",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "itemKey",
+            "dataType": "string",
+            "description": "URL-encoded Items V2 composite key.",
+            "id": 2,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "itemEffCategoryKey",
+            "dataType": "string",
+            "description": "URL-encoded ItemEffCategory composite key.",
+            "id": 3,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "dimensionChild",
+            "dataType": "string",
+            "description": "Controlled nested Item EFF child resource name.",
+            "id": 4,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": "LifecycleStatistics"
+          },
+          {
+            "name": "pLimit",
+            "dataType": "integer",
+            "description": "Maximum child rows returned.",
+            "id": 5,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": "25"
+          },
+          {
+            "name": "pOffset",
+            "dataType": "integer",
+            "description": "Zero-based child-row offset.",
+            "id": 6,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": "0"
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "Illustrative direct Item EFF dimension child response.",
+            "query": {
+              "items": [],
+              "count": 0,
+              "hasMore": false,
+              "limit": 25,
+              "offset": 0
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "GetItemsByQuery",
+        "description": "Retrieve bounded Items V2 parent records while retaining Oracle REST context needed to follow returned child links.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/itemsV2?q={q}&limit={pLimit}&offset={pOffset}&totalResults=true",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "q",
+            "dataType": "string",
+            "description": "Bounded Items V2 query for exact inventory item IDs in one organization.",
+            "id": 9,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pLimit",
+            "dataType": "integer",
+            "description": "Maximum parent items returned.",
+            "id": 10,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": "10"
+          },
+          {
+            "name": "pOffset",
+            "dataType": "integer",
+            "description": "Parent item pagination offset.",
+            "id": 11,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": "0"
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "This example shows a sample response from the GetItemsByQuery function retrieving a paginated collection of BOM Component Item Details parent records filtered by ItemNumber and OrganizationCode. It highlights key attributes such as ItemId, OrganizationId, ItemNumber, ItemDescription, ApprovalStatusValue, ItemStatusValue, and LifecyclePhaseValue, along with pagination details including count, limit, offset, totalResults, and navigation links.",
+            "query": {
+              "items": [],
+              "totalResults": 0,
+              "count": 0,
+              "hasMore": false,
+              "limit": 1,
+              "offset": 0,
+              "links": [
+                {
+                  "rel": "self",
+                  "href": "https://cptcorwqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/itemsV2",
+                  "name": "itemsV2",
+                  "kind": "collection"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcorwqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/itemsV2/action/addItemsToDeleteGroup",
+                  "name": "addItemsToDeleteGroup",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcorwqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/itemsV2/action/addSupplierAssociationsToDeleteGroup",
+                  "name": "addSupplierAssociationsToDeleteGroup",
+                  "kind": "other"
+                }
+              ]
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "GetItemEffCategories",
+        "description": "List EFF categories by returned parent key.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/itemsV2/{itemKey}/child/ItemEffCategory?limit={pLimit}&offset={pOffset}&totalResults=true",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "itemKey",
+            "dataType": "string",
+            "description": "Opaque Items V2 parent @context.key used to list this item's EFF categories.",
+            "id": 14,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pLimit",
+            "dataType": "integer",
+            "description": "Maximum number of Item EFF category rows to return.",
+            "id": 15,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pOffset",
+            "dataType": "integer",
+            "description": "Zero-based Item EFF category result offset.",
+            "id": 16,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "Response when the parent item has no Item EFF categories.",
+            "query": {
+              "items": [],
+              "count": 0,
+              "hasMore": false,
+              "limit": 25,
+              "offset": 0
+            },
+            "sampleType": "response"
+          }
+        ]
+      }
+    ]
+  }
+}

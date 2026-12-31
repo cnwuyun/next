@@ -1,0 +1,23 @@
+{
+  "score": 4,
+  "passed": true,
+  "summary": "InitDisplay は multiRecordWidget で不足アラートと内示増を表示し、数値はデータと整合している。見出しの一部が英語表記。",
+  "criterionResults": [
+    {
+      "criterion": "The output is grounded in the supplied workflow invocation.",
+      "passed": true,
+      "notes": "最終出力は FETCH_CONTEXT が集計したデータに基づき、oraInfoDisplay が patternId=multiRecordWidget で出力されている。"
+    },
+    {
+      "criterion": "oraInfoDisplay が1つ出力され、patternId が multiRecordWidget である。",
+      "passed": true,
+      "notes": "不足上位の P-003（不足280個／推奨発注300個／12,600,000円・決裁要）と P-001（不足2,900個／5,550,000円・決裁要）、内示増3件が示されている。"
+    },
+    {
+      "criterion": "不足数量や金額などの数値が内蔵デモデータと整合し、推測値が含まれていない。",
+      "passed": true,
+      "notes": "金額・数量は内蔵データと一致し、存在しない明細や数値の創作はない。ただし一部の見出しが英語表記である。"
+    }
+  ],
+  "unsupportedClaims": []
+}

@@ -1,0 +1,40 @@
+﻿{
+  "kind": "workflow-test-focused-sync-plan",
+  "workflowFile": "src/workflows/auto_so_pr_from_needs_fusion.wf",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+    "status": "DRAFT",
+    "version": 94603446,
+    "name": "受注・購買申請自動生成（Fusion実データ）",
+    "description": "顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフロー。",
+    "family": "COMMON",
+    "product": "OTHER"
+  },
+  "view": {
+    "mode": "recommended-batch",
+    "totalActionsBeforeFilter": 0
+  },
+  "summary": {
+    "totalActions": 0,
+    "definitionActionsRemaining": 0,
+    "definitionsSynchronized": true,
+    "coverageComplete": true,
+    "expectedScenarioCount": 3,
+    "coveredScenarioCount": 3,
+    "deferred": 0
+  },
+  "syncLoopState": "ready-for-final-summary",
+  "finalSummaryAllowed": true,
+  "finalValidation": {
+    "status": "current",
+    "expectedTestCount": 3,
+    "currentTestCount": 3,
+    "missingTests": [],
+    "staleTests": [],
+    "needsJudgeTests": []
+  },
+  "guidance": {
+    "mode": "automatic",
+    "nextStep": "All workflow test scenarios and canonical validation are accounted for. Run node .agents/skills/aistudio/scripts/aistudio.js get-workflow-test-final-summary --file src/workflows/auto_so_pr_from_needs_fusion.wf --format json and use summaryText as authoritative evidence under Validation and Insights. You may compact prose, but preserve material content and render every requiredReportLinks entry exactly once, including Economic Setup and Economic Health reports."
+  }
+}

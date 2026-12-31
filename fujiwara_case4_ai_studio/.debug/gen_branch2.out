@@ -1,0 +1,6 @@
+﻿Workflow test generated.
+Workflow: AUTO_SO_PR_FROM_NEEDS_FUSION
+Test: check-shortage-false-path
+Test file: C:\EEE\code\08_work\Fusion-Setup-Configuration-Registry\project\fujiwara_case4_ai_studio\test\workflows\auto_so_pr_from_needs_fusion\check-shortage-false-path.json
+Data status: ready
+Data capture policy: model-generated

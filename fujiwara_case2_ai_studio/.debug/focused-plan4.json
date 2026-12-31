@@ -1,0 +1,276 @@
+{
+  "kind": "workflow-test-focused-sync-plan",
+  "workflowFile": "src/workflows/auto_so_pr_from_needs.wf",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+    "status": "DRAFT",
+    "version": 94533519,
+    "name": "受注・購買申請自動生成",
+    "description": "顧客ニーズから販売注文ドラフトを生成し、在庫状況に基づいて購買申請ドラフトを仕入先ごとに生成するワークフロー。",
+    "family": "COMMON",
+    "product": "OTHER"
+  },
+  "view": {
+    "mode": "recommended-batch",
+    "totalActionsBeforeFilter": 2
+  },
+  "summary": {
+    "totalActions": 1,
+    "definitionActionsRemaining": 2,
+    "definitionsSynchronized": false,
+    "coverageComplete": false,
+    "expectedScenarioCount": 3,
+    "coveredScenarioCount": 1,
+    "deferred": 0
+  },
+  "syncLoopState": "actions-remaining",
+  "finalSummaryAllowed": false,
+  "coverageExecution": {
+    "primaryComplete": true,
+    "remainingActions": 2,
+    "nextActionId": "create:check-needs-false-path",
+    "nextAction": {
+      "actionId": "create:check-needs-false-path",
+      "action": "create",
+      "status": "missing",
+      "testName": "check-needs-false-path",
+      "testFile": "test/workflows/auto_so_pr_from_needs/check-needs-false-path.json",
+      "scenarioId": "CHECK_NEEDS-false-path",
+      "scenarioKind": "branch-path",
+      "displayOrder": 3101,
+      "title": "ニーズ検証 False Path",
+      "purpose": "Exercise the false branch of CHECK_NEEDS and verify the workflow does not run the true-branch data/LLM path.",
+      "dataCapturePolicy": "model-generated",
+      "coverageClass": "major-branch-path",
+      "costClass": "standard",
+      "lowRisk": true,
+      "reason": "No existing test covers this current workflow scenario.",
+      "requiresRuntimePathValidation": false,
+      "authoringHints": {
+        "scenarioId": "CHECK_NEEDS-false-path",
+        "scenarioKind": "branch-path",
+        "pathComplexity": "deep-semantic",
+        "targetBranch": {
+          "nodeCode": "CHECK_NEEDS",
+          "outcome": "false"
+        },
+        "routingDecisionContext": [
+          {
+            "nodeCode": "CHECK_NEEDS",
+            "nodeType": "CONDITION",
+            "expectedOutcome": "false",
+            "expression": "{{$context.$nodes.MATCH_PRODUCTS.$output.result.ready === true}}",
+            "producerNodes": [
+              {
+                "nodeCode": "MATCH_PRODUCTS",
+                "nodeType": "CODE",
+                "name": "商品・在庫の照合",
+                "sourceCodeExcerpt": "const upstream = $context.$nodes.EXTRACT_NEEDS.$output || {};\nconst needs = upstream && upstream.result && typeof upstream.result === 'object' ? upstream.result : upstream;\n\nconst CATALOG = [\n  { code: 'P-001', name: '車載マイコン 32bit MCU', category: '半導体', unit: '個', unitPrice: 1850, costPrice: 1320, supplierCode: 'S-001', supplierName: '東都セミコンダクター', safetyStock: 5000, onHand: 12000, reserved: 0, onOrder: 0 },\n  { code: 'P-002', name: 'パワーMOSFET 100V', category: '半導体', unit: '個', unitPrice: 320, costPrice: 210, supplierCode: 'S-001', supplierName: '東都セミコンダクター', safetyStock: 20000, onHand: 45000, reserved: 0, onOrder: 0 },\n  { code: 'P-003', name: 'CMOSイメージセンサー 8MP', category: '半導体', unit: '個', unitPrice: 4800, costPrice: 3500, supplierCode: 'S-001', supplierName: '東都セミコンダクター', safetyStock: 2000, onHand: 2500, reserved: 1800, onOrder: 0 },\n  { code: 'P-004', name: '車載Ethernet PHY', category: '半導体', unit: '個', unitPrice: 2100, costPrice: 1500, supplierCode: 'S-001', supplierName: '東都セミコンダクタ"
+              }
+            ]
+          }
+        ],
+        "inputGuidance": {
+          "useSuggestedInput": false,
+          "reason": "Choose an input that drives only this specific branch outcome. Do NOT carry forward accumulated workflow context from a baseline or other scenario (such as active-request stage, pending-decision state, or prior LLM classification context from another switch arm). Use neutral or empty values for any accumulated state fields unless the sync-plan suggestedInput or branchForcingHints explicitly require them."
+        },
+        "dataGuidance": {
+          "baselineCompatible": false,
+          "requiredRecordableNodes": [],
+          "skippedRecordableNodes": [],
+          "requiredGeneratedNodeCodes": [],
+          "overrideRequiredNodeCodes": [],
+          "branchForcingHints": [
+            "Force the target branch (CHECK_NEEDS / false) with the minimum model-generated data needed for this scenario.",
+            "The routing decision is CHECK_NEEDS expression \"{{$context.$nodes.MATCH_PRODUCTS.$output.result.ready === true}}\". Synthesize or select upstream values that make this expression choose false; do not assume a generic empty collection or other business state that the expression does not test."
+          ],
+          "reason": "Provide complete generated data for every required recordable node that can execute in this asserted path."
+        },
+        "validationGuidance": {
+          "runAfterGenerate": true,
+          "pathFailureBlocksOnlyThisScenario": true,
+          "maxRepairAttempts": 2,
+          "repairPrompt": "Review the failed workflow test check-needs-false-path. Preserve the sync-plan expected path and omit pathAssertions from the repair definition so the CLI rehydrates it. Repair the scenario input or model-generated test data first. Change a scenario-backed path only after live observed execution proves the prediction diverges. If the semantic expectation is wrong, update the expected outcome or rubric."
+        },
+        "judgeAuthoringContext": {
+          "scenario": {
+            "id": "CHECK_NEEDS-false-path",
+            "kind": "branch-path",
+            "intent": "Exercise the false branch of CHECK_NEEDS and verify the workflow does not run the true-branch data/LLM path."
+          },
+          "invocation": {},
+          "path": {
+            "orderedNodes": [
+              {
+                "nodeCode": "EXTRACT_NEEDS",
+                "nodeType": "LLM"
+              },
+              {
+                "nodeCode": "MATCH_PRODUCTS",
+                "nodeType": "CODE"
+              },
+              {
+                "nodeCode": "CHECK_NEEDS",
+                "nodeType": "CONDITION"
+              },
+              {
+                "nodeCode": "REPORT_ISSUES",
+                "nodeType": "LLM"
+              }
+            ],
+            "excludedSemanticNodeCodes": [
+              "REPORT_RESULT",
+              "REPORT_NO_SHORTAGE"
+            ],
+            "terminalNode": {
+              "nodeCode": "REPORT_ISSUES",
+              "nodeType": "LLM",
+              "outputExpressions": [
+                {
+                  "included": false,
+                  "length": 95,
+                  "hash": "2f2cbf642a38b2c0",
+                  "retrieval": {
+                    "command": "get-workflow-test-judge-context",
+                    "nodeCode": "REPORT_ISSUES",
+                    "detail": "full"
+                  }
+                },
+                {
+                  "included": false,
+                  "length": 286,
+                  "hash": "f654104e874a526f",
+                  "retrieval": {
+                    "command": "get-workflow-test-judge-context",
+                    "nodeCode": "REPORT_ISSUES",
+                    "detail": "full"
+                  }
+                }
+              ]
+            }
+          },
+          "semanticNodes": [
+            {
+              "nodeCode": "EXTRACT_NEEDS",
+              "nodeType": "LLM",
+              "name": "顧客ニーズの抽出",
+              "description": "顧客の依頼文から顧客名・希望納期・商品と数量を抽出する。",
+              "role": "upstream-semantic",
+              "pathOrder": 0,
+              "distanceToTerminal": 3,
+              "terminalContribution": "supporting",
+              "dependencyPath": [
+                "EXTRACT_NEEDS",
+                "MATCH_PRODUCTS",
+                "REPORT_ISSUES"
+              ],
+              "prompt": {
+                "included": false,
+                "length": 529,
+                "hash": "1a5b9a53af2fe6eb",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "EXTRACT_NEEDS",
+                  "detail": "full"
+                }
+              },
+              "systemPrompt": {
+                "included": false,
+                "length": 132,
+                "hash": "4a9ce9902e63372b",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "EXTRACT_NEEDS",
+                  "detail": "full"
+                }
+              },
+              "outputSpecification": {
+                "included": false,
+                "length": 583,
+                "hash": "535b4f8007522df2",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "EXTRACT_NEEDS",
+                  "detail": "full"
+                }
+              }
+            },
+            {
+              "nodeCode": "REPORT_ISSUES",
+              "nodeType": "LLM",
+              "name": "確認事項の報告",
+              "description": "作成できなかった理由と確認事項を説明する。",
+              "role": "terminal-output-owner",
+              "pathOrder": 3,
+              "distanceToTerminal": 0,
+              "terminalContribution": "direct",
+              "dependencyPath": [
+                "REPORT_ISSUES"
+              ],
+              "prompt": {
+                "included": false,
+                "length": 290,
+                "hash": "83ba4f123e7a4f14",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "REPORT_ISSUES",
+                  "detail": "full"
+                }
+              },
+              "systemPrompt": {
+                "included": false,
+                "length": 96,
+                "hash": "3ce9a543a3b95844",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "REPORT_ISSUES",
+                  "detail": "full"
+                }
+              }
+            }
+          ],
+          "ownership": {
+            "status": "proven-semantic",
+            "terminalNodeCode": "REPORT_ISSUES",
+            "terminalNodeType": "LLM",
+            "semanticNodeCodes": [
+              "EXTRACT_NEEDS",
+              "REPORT_ISSUES"
+            ],
+            "terminalOwnerCodes": [
+              "REPORT_ISSUES"
+            ],
+            "candidateSemanticNodeCodes": [
+              "EXTRACT_NEEDS",
+              "REPORT_ISSUES"
+            ],
+            "downstreamTransformationNodeCodes": [],
+            "dependencyPaths": {
+              "EXTRACT_NEEDS": [
+                "EXTRACT_NEEDS",
+                "MATCH_PRODUCTS",
+                "REPORT_ISSUES"
+              ],
+              "REPORT_ISSUES": [
+                "REPORT_ISSUES"
+              ]
+            },
+            "containerMediatedDependencyPaths": {}
+          },
+          "downstreamTransformations": [],
+          "grounding": {
+            "capturePolicy": "model-generated",
+            "availableNodeCodes": [],
+            "requiredRecordableNodeCodes": []
+          },
+          "contractHash": "c2474cba3fd707d0"
+        }
+      }
+    },
+    "costClass": "standard"
+  },
+  "guidance": {
+    "mode": "automatic",
+    "nextStep": "Execute the single secondary create or update action in coverageExecution.nextActionIds without asking for confirmation. Apply required testData and validate that affected test with deterministic file data. Before generation, author definition.judge whenever the focused action has semantic judge context. Secondary branch targets remain strict: if the first attempt misses the intended branch, retry once with materially different input; after 2 total wrong-branch attempts, call mark-workflow-test-unable-to-generate and defer only that scenario. Do not replace the secondary target with an incidental observed route. Immediately rerun get-workflow-test-sync-plan --recommended-batch-only true --format focused-json after the action is validated or deferred. If nextActionIds contains another action, execute it next without asking. Do not stop while create or update actions remain. Do not run a full workflow suite or perform local semantic judging while create or update actions remain. Do NOT call get-workflow-test-final-summary until no create or update actions remain."
+  }
+}

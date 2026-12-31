@@ -1,0 +1,23 @@
+﻿[aistudio-auth] Loading credentials from configured passphrase.
+[aistudio-auth] Resolving credentials (interactive=true, forceReauthorize=false)...
+[aistudio-auth] Loaded cached credentials from disk.
+[aistudio-auth] Encrypted credentials written to C:\Users\robin wu\.config\aistudio-cli\credentials.json.
+[aistudio-auth] Credential resolution finished successfully.
+Workflow test generated.
+Workflow: AUTO_SO_PR_FROM_NEEDS_FUSION
+Test: primary-path
+Test file: C:\EEE\code\08_work\Fusion-Setup-Configuration-Registry\project\fujiwara_case4_ai_studio\test\workflows\auto_so_pr_from_needs_fusion\primary-path.json
+Data status: pending
+Data capture policy: record-now
+
+Live execution reached a different successful route; model review is required before test data is persisted.
+This is a nonterminal authoring continuation. Read the route review request and choose retry-input or accept-observed.
+Workflow: AUTO_SO_PR_FROM_NEEDS_FUSION
+Test: primary-path
+Test file: test/workflows/auto_so_pr_from_needs_fusion/primary-path.json
+Recording attempt: .debug/atlas/workflows/auto_so_pr_from_needs_fusion/primary-path/recording-attempt.json
+Route review: .debug/atlas/workflows/auto_so_pr_from_needs_fusion/primary-path/route-review-request.json
+
+No recorded data was persisted while the observed route awaits model review.
+
+Next step: Review .debug/atlas/workflows/auto_so_pr_from_needs_fusion/primary-path/route-review-request.json, use its judgeContextCommand when semantic ownership needs review, apply one complete routeReview update with do-update-workflow-test, then record this test once more.

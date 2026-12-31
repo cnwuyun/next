@@ -1,0 +1,3 @@
+{
+  "q": "{{$context.$nodes.BUILD_QUERIES.$output.result.aslQuery}}"
+}

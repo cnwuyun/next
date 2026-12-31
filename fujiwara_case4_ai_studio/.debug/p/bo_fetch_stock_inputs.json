@@ -1,0 +1,3 @@
+{
+  "QueryParam": "{{$context.$nodes.BUILD_QUERIES.$output.result.stockFilter}}"
+}

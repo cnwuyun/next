@@ -1,0 +1,368 @@
+{
+  "supportedObjectId": "300000325346555",
+  "$context": {
+    "etag": "5"
+  },
+  "name": "Create_Orders",
+  "description": "Create an order",
+  "objectCode": "ORA_SCM_ORDERMANAG_CREATEORDERS",
+  "family": "SCM",
+  "product": "ORDER_MANAGEMENT",
+  "objectSource": "ADF_BC",
+  "restResourcePath": "/fscmRestApi/resources/11.13.18.05/salesOrdersForOrderHub",
+  "restResourceIdentifier": "identifier_not_known",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "CreateOrder_payload",
+        "description": "Create an order with a payload",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/salesOrdersForOrderHub",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{\n  \"SourceTransactionNumber\": \"{pSourceTransactionNumber}\",\n  \"SourceTransactionSystem\": \"{pSourceTransactionSystem}\",\n  \"SourceTransactionId\": \"{pSourceTransactionId}\",\n  \"BusinessUnitName\": \"{pBusinessUnitName}\",\n  \"BuyingPartyName\": \"{pBuyingPartyName}\",\n  \"BuyingPartyContactName\": \"{pBuyingPartyContactName}\",\n  \"BuyingPartyContactNumber\": \"{pBuyingPartyContactNumber}\",\n  \"CustomerPONumber\": \"{pCustomerPONumber}\",\n  \"RequestedShipDate\": \"{pRequestedShipDate}\",\n  \"PaymentTerms\": \"{pPaymentTerms}\",\n  \"TransactionalCurrencyName\": \"{pTransactionalCurrencyName}\",\n  \"RequestingBusinessUnitId\": \"{pRequestingBusinessUnitId}\",\n  \"FreezePriceFlag\": \"{pFreezePriceFlag}\",\n  \"FreezeShippingChargeFlag\": \"{pFreezeShippingChargeFlag}\",\n  \"FreezeTaxFlag\": \"{pFreezeTaxFlag}\",\n  \"SubmittedFlag\": \"{pSubmittedFlag}\",\n  \"SourceTransactionRevisionNumber\": \"{pSourceTransactionRevisionNumber}\",\n  \"billToCustomer\": [\n    {\n      \"PartyName\": \"{pPartyName}\",\n      \"AccountNumber\": \"{pAccountNumber}\"\n    }\n  ],\n  \"shipToCustomer\": [\n    {\n      \"PartyId\": \"{pPartyId}\",\n      \"PartyName\": \"{pPartyName}\",\n      \"PartyNumber\": \"{pPartyNumber}\"\n    }\n  ],\n  \"lines\": [\n    {\n      \"SourceTransactionLineId\": \"{pSourceTransactionLineId}\",\n      \"SourceTransactionLineNumber\": \"{pSourceTransactionLineNumber}\",\n      \"ProductNumber\": \"{pProductNumber}\",\n      \"TransactionLineType\": \"{pTransactionLineType}\",\n      \"OrderedQuantity\": \"{pOrderedQuantity}\",\n      \"OrderedUOM\": \"{pOrderedUOM}\",\n      \"SourceTransactionScheduleId\": \"{pSourceTransactionScheduleId}\",\n      \"ShipmentPriorityCode\": \"{pShipmentPriorityCode}\",\n      \"ShipmentPriority\": \"{pShipmentPriority}\",\n      \"SourceScheduleNumber\": \"{pSourceScheduleNumber}\"\n    }\n  ]\n}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "pSourceTransactionNumber",
+            "dataType": "string",
+            "description": "pSourceTransactionNumber",
+            "id": 2,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pSourceTransactionSystem",
+            "dataType": "string",
+            "description": "pSourceTransactionSystem",
+            "id": 3,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pSourceTransactionId",
+            "dataType": "string",
+            "description": "pSourceTransactionId",
+            "id": 4,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBusinessUnitName",
+            "dataType": "string",
+            "description": "pBusinessUnitName",
+            "id": 5,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBuyingPartyName",
+            "dataType": "string",
+            "description": "pBuyingPartyName",
+            "id": 6,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBuyingPartyContactName",
+            "dataType": "string",
+            "description": "pBuyingPartyContactName",
+            "id": 7,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBuyingPartyContactNumber",
+            "dataType": "string",
+            "description": "pBuyingPartyContactNumber",
+            "id": 8,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pCustomerPONumber",
+            "dataType": "string",
+            "description": "pCustomerPONumber",
+            "id": 9,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pRequestedShipDate",
+            "dataType": "string",
+            "description": "pRequestedShipDate",
+            "id": 10,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pPaymentTerms",
+            "dataType": "string",
+            "description": "pPaymentTerms",
+            "id": 11,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pTransactionalCurrencyName",
+            "dataType": "string",
+            "description": "pTransactionalCurrencyName",
+            "id": 12,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pRequestingBusinessUnitId",
+            "dataType": "string",
+            "description": "pRequestingBusinessUnitId",
+            "id": 13,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pFreezePriceFlag",
+            "dataType": "string",
+            "description": "pFreezePriceFlag",
+            "id": 14,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pFreezeShippingChargeFlag",
+            "dataType": "string",
+            "description": "pFreezeShippingChargeFlag",
+            "id": 15,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pFreezeTaxFlag",
+            "dataType": "string",
+            "description": "pFreezeTaxFlag",
+            "id": 16,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pSubmittedFlag",
+            "dataType": "string",
+            "description": "pSubmittedFlag",
+            "id": 17,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pSourceTransactionRevisionNumber",
+            "dataType": "string",
+            "description": "pSourceTransactionRevisionNumber",
+            "id": 18,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pPartyName",
+            "dataType": "string",
+            "description": "pPartyName",
+            "id": 19,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pAccountNumber",
+            "dataType": "string",
+            "description": "pAccountNumber",
+            "id": 20,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pPartyId",
+            "dataType": "string",
+            "description": "pPartyId",
+            "id": 21,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pPartyNumber",
+            "dataType": "string",
+            "description": "pPartyNumber",
+            "id": 22,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pSourceTransactionLineId",
+            "dataType": "string",
+            "description": "pSourceTransactionLineId",
+            "id": 23,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pSourceTransactionLineNumber",
+            "dataType": "string",
+            "description": "pSourceTransactionLineNumber",
+            "id": 24,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pProductNumber",
+            "dataType": "string",
+            "description": "pProductNumber",
+            "id": 25,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pTransactionLineType",
+            "dataType": "string",
+            "description": "pTransactionLineType",
+            "id": 26,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pOrderedQuantity",
+            "dataType": "string",
+            "description": "pOrderedQuantity",
+            "id": 27,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pOrderedUOM",
+            "dataType": "string",
+            "description": "pOrderedUOM",
+            "id": 28,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pSourceTransactionScheduleId",
+            "dataType": "string",
+            "description": "pSourceTransactionScheduleId",
+            "id": 29,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pShipmentPriorityCode",
+            "dataType": "string",
+            "description": "pShipmentPriorityCode",
+            "id": 30,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pShipmentPriority",
+            "dataType": "string",
+            "description": "pShipmentPriority",
+            "id": 31,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pSourceScheduleNumber",
+            "dataType": "string",
+            "description": "pSourceScheduleNumber",
+            "id": 32,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Create_an_order",
+        "description": "Create an Order",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/salesOrdersForOrderHub?fields=OrderNumber,BusinessUnitName",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{payload_body}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "payload_body",
+            "dataType": "string",
+            "description": "",
+            "id": 34,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      }
+    ]
+  }
+}

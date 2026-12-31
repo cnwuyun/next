@@ -1,0 +1,12 @@
+﻿node.exe : (node:9528) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of 
+file:///c:/Users/robin%20wu/.trae-cn/skills/aistudio/scripts/aistudio.js is not specified and it doesn't parse as 
+CommonJS.
+At line:15 char:1098
++ ... studio.js"; & node $ai run-workflow-tests --workflow-code AUTO_SO_PR_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:9528) [MO...se as CommonJS.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\c:\Users\robin wu\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

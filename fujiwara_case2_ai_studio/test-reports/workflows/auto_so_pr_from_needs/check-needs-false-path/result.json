@@ -1,0 +1,512 @@
+{
+  "createdAt": "2026-12-30T03:23:44.259Z",
+  "testName": "check-needs-false-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "CHECK_NEEDS-false-path",
+    "kind": "branch-path",
+    "intent": "Exercise the false branch of CHECK_NEEDS and verify the workflow does not run the true-branch data/LLM path."
+  },
+  "purpose": "顧客名が無い依頼では販売注文を作成せず、確認事項を返すことを検証する。",
+  "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+    "status": "DRAFT",
+    "version": 94533519
+  },
+  "workflowDefinitionHash": "c64596e25678b9aa",
+  "economicEvidence": {
+    "schemaVersion": 1,
+    "testContractHash": "d022791f0752f71e74b77114a17a5d32e93532f32035bce4908b60b57076b3b6",
+    "resourceDefinitionHash": "570a0335cdebbd60fb45a0538de9c8406121a76e2aa3458d1651f705f50e9a81"
+  },
+  "testFile": "test/workflows/auto_so_pr_from_needs/check-needs-false-path.json",
+  "status": "passed",
+  "dataSource": "file",
+  "testData": {
+    "capturePolicy": "model-generated",
+    "captureModes": {},
+    "nodes": {}
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_needs",
+        "name": "EXTRACT_NEEDS executes",
+        "nodeCode": "EXTRACT_NEEDS"
+      },
+      {
+        "id": "path-must-execute-match_products",
+        "name": "MATCH_PRODUCTS executes",
+        "nodeCode": "MATCH_PRODUCTS"
+      },
+      {
+        "id": "path-must-execute-check_needs",
+        "name": "CHECK_NEEDS executes",
+        "nodeCode": "CHECK_NEEDS"
+      },
+      {
+        "id": "path-must-execute-report_issues",
+        "name": "REPORT_ISSUES executes",
+        "nodeCode": "REPORT_ISSUES"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-create_sales_order",
+        "name": "CREATE_SALES_ORDER does not execute",
+        "nodeCode": "CREATE_SALES_ORDER"
+      },
+      {
+        "id": "path-must-not-execute-check_shortage",
+        "name": "CHECK_SHORTAGE does not execute",
+        "nodeCode": "CHECK_SHORTAGE"
+      },
+      {
+        "id": "path-must-not-execute-create_purchase_requests",
+        "name": "CREATE_PURCHASE_REQUESTS does not execute",
+        "nodeCode": "CREATE_PURCHASE_REQUESTS"
+      },
+      {
+        "id": "path-must-not-execute-report_result",
+        "name": "REPORT_RESULT does not execute",
+        "nodeCode": "REPORT_RESULT"
+      },
+      {
+        "id": "path-must-not-execute-report_no_shortage",
+        "name": "REPORT_NO_SHORTAGE does not execute",
+        "nodeCode": "REPORT_NO_SHORTAGE"
+      }
+    ]
+  },
+  "evaluationMode": "hybrid",
+  "judgeMinimumScore": 4,
+  "judgeAssertions": [
+    {
+      "id": "invocation-data-grounding",
+      "name": "Response stays grounded in the invocation",
+      "criterion": "The output is grounded in the supplied workflow invocation."
+    },
+    {
+      "id": "no-documents-created",
+      "name": "注文・購買申請を作成していない",
+      "criterion": "販売注文も購買申請も作成していないことが明記されている。"
+    },
+    {
+      "id": "missing-customer",
+      "name": "不足項目が示されている",
+      "criterion": "顧客名が特定できないことが未解決事項として示されている。"
+    },
+    {
+      "id": "captured-scope",
+      "name": "読み取れた範囲が示されている",
+      "criterion": "依頼文から読み取れた商品（車載リレー）と数量（3,000個）が示されている。"
+    },
+    {
+      "id": "requested-followup",
+      "name": "追記・修正すべき点が示されている",
+      "criterion": "担当者が顧客名（必要に応じて希望納期）を追記すべきことが具体的に示されている。"
+    }
+  ],
+  "judgeContract": {
+    "source": "model-authored",
+    "scenarioId": "CHECK_NEEDS-false-path",
+    "semanticNodeCodes": [
+      "EXTRACT_NEEDS",
+      "REPORT_ISSUES"
+    ],
+    "terminalOwnerCodes": [
+      "REPORT_ISSUES"
+    ],
+    "contractHash": "c2474cba3fd707d0",
+    "contractCurrent": true
+  },
+  "deterministic": {
+    "passed": true,
+    "failures": [],
+    "checks": [
+      {
+        "category": "workflow",
+        "assertion": "finishReason",
+        "expected": "Workflow execution must not finish with error.",
+        "passed": true
+      },
+      {
+        "category": "output",
+        "assertion": "nonEmptyOutput",
+        "expected": "Workflow execution must produce a final answer.",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-extract_needs",
+        "assertionName": "EXTRACT_NEEDS executes",
+        "expected": "EXTRACT_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-match_products",
+        "assertionName": "MATCH_PRODUCTS executes",
+        "expected": "MATCH_PRODUCTS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-check_needs",
+        "assertionName": "CHECK_NEEDS executes",
+        "expected": "CHECK_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-report_issues",
+        "assertionName": "REPORT_ISSUES executes",
+        "expected": "REPORT_ISSUES",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-create_sales_order",
+        "assertionName": "CREATE_SALES_ORDER does not execute",
+        "expected": "CREATE_SALES_ORDER",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-check_shortage",
+        "assertionName": "CHECK_SHORTAGE does not execute",
+        "expected": "CHECK_SHORTAGE",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-create_purchase_requests",
+        "assertionName": "CREATE_PURCHASE_REQUESTS does not execute",
+        "expected": "CREATE_PURCHASE_REQUESTS",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_result",
+        "assertionName": "REPORT_RESULT does not execute",
+        "expected": "REPORT_RESULT",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_no_shortage",
+        "assertionName": "REPORT_NO_SHORTAGE does not execute",
+        "expected": "REPORT_NO_SHORTAGE",
+        "observed": "Not executed",
+        "passed": true
+      }
+    ]
+  },
+  "judge": {
+    "status": "passed",
+    "provider": "local",
+    "minimumScore": 4,
+    "score": 5,
+    "passed": true,
+    "criterionResults": [
+      {
+        "criterion": "The output is grounded in the supplied workflow invocation.",
+        "passed": true,
+        "notes": "商品（車載リレー 12V）、数量3,000個、備考「急ぎ」、納期「来月前半」は依頼文と一致し、在庫「注意」もマスタ照合結果に基づく。",
+        "assertionId": "invocation-data-grounding",
+        "assertionName": "Response stays grounded in the invocation"
+      },
+      {
+        "criterion": "販売注文も購買申請も作成していないことが明記されている。",
+        "passed": true,
+        "notes": "「販売注文および購買申請は、いずれも作成していません。」と明記されている。",
+        "assertionId": "no-documents-created",
+        "assertionName": "注文・購買申請を作成していない"
+      },
+      {
+        "criterion": "顧客名が特定できないことが未解決事項として示されている。",
+        "passed": true,
+        "notes": "未解決事項の筆頭に「顧客名（会社名）が特定できません。」と示されている。",
+        "assertionId": "missing-customer",
+        "assertionName": "不足項目が示されている"
+      },
+      {
+        "criterion": "依頼文から読み取れた商品（車載リレー）と数量（3,000個）が示されている。",
+        "passed": true,
+        "notes": "「依頼文から読み取れた内容」に 車載リレー 12V、3,000個 が示されている。",
+        "assertionId": "captured-scope",
+        "assertionName": "読み取れた範囲が示されている"
+      },
+      {
+        "criterion": "担当者が顧客名（必要に応じて希望納期）を追記すべきことが具体的に示されている。",
+        "passed": true,
+        "notes": "販売先の正式名称の追記、希望納期の具体日付への修正、顧客登録情報の確認、納期確定後の再確認が番号付きで示されている。",
+        "assertionId": "requested-followup",
+        "assertionName": "追記・修正すべき点が示されている"
+      }
+    ],
+    "unsupportedClaims": [],
+    "summary": "顧客名が特定できない依頼に対し、販売注文・購買申請を作成せず、未解決事項・読み取れた内容・追記すべき事項を整理して返している。",
+    "attachedAt": "2026-12-30T03:24:14.829Z"
+  },
+  "modelBackedNodeCodes": [
+    "EXTRACT_NEEDS",
+    "REPORT_ISSUES"
+  ],
+  "semanticOutputNodeCodes": [
+    "EXTRACT_NEEDS",
+    "REPORT_ISSUES"
+  ],
+  "runtimeMetrics": {
+    "durationMs": 11719,
+    "workflowTimeMs": 8931,
+    "tokenUsage": {
+      "status": "observed",
+      "aggregate": {
+        "inputTokens": 1094,
+        "outputTokens": 816,
+        "totalTokens": 1910,
+        "modelName": "oci-agent/openai.gpt-5.6-luna",
+        "sourceFields": [
+          "computed:inputTokens+outputTokens",
+          "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+          "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+          "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+        ]
+      },
+      "nodes": {
+        "EXTRACT_NEEDS": {
+          "inputTokens": 637,
+          "outputTokens": 539,
+          "totalTokens": 1176,
+          "modelName": "oci-agent/openai.gpt-5.6-luna",
+          "sourceFields": [
+            "computed:inputTokens+outputTokens",
+            "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+            "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+            "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+          ]
+        },
+        "REPORT_ISSUES": {
+          "inputTokens": 457,
+          "outputTokens": 277,
+          "totalTokens": 734,
+          "modelName": "oci-agent/openai.gpt-5.6-luna",
+          "sourceFields": [
+            "computed:inputTokens+outputTokens",
+            "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+            "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+            "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+          ]
+        }
+      }
+    },
+    "nodeDurations": {
+      "EXTRACT_NEEDS": {
+        "totalNodeTime": 6187,
+        "details": [
+          {
+            "index": 2,
+            "timeTaken": 6151,
+            "type": "LLM",
+            "name": "LLM Call",
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "inputTokens": 637,
+            "outputTokens": 539,
+            "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはネクスティエレクトロニクス（NEXTY Electronics）の営業・購買業務を支援する業務アシスタントです。顧客の依頼文から、販売注文ドラフトの作成に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の顧客ニーズの記述から、販売注文ドラフトの作成に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\n車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。\\n\\n抽出要件:\\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\\n4. items: 注文する商品ごとの配列。itemName は依頼文に書かれた商品名または型番をそのまま入れ、商品マスタの名称への変換や補完はしない。quantity は 1 以上の数値。\\n5. 商品名が曖昧な場合、または数量が読み取れない場合は、値を創作せずその明細を items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\\n6. 通貨は JPY 固定。単価・金額・在庫はこの段階では算出しない。\\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"customerName\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"requiredDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"items\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"properties\\\": {\\n          \\\"itemName\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"quantity\\\": {\\n            \\\"type\\\": \\\"number\\\"\\n          }\\n        },\\n        \\\"required\\\": [\\n          \\\"itemName\\\",\\n          \\\"quantity\\\"\\n        ]\\n      }\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"customerName\\\",\\n    \\\"items\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+            "output": "{\n  \"id\" : \"resp_047b7ae123580d33016b3479361b8887d1bbe53af1b18f1e68\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_047b7ae123580d33016b34793aef8c87d1913d532947a1abfd\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"customerName\\\":\\\"\\\",\\\"requiredDate\\\":\\\"\\\",\\\"notes\\\":\\\"急ぎで\\\",\\\"items\\\":[{\\\"itemName\\\":\\\"車載リレー\\\",\\\"quantity\\\":3000}]}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 1176,\n    \"input_tokens\" : 637,\n    \"output_tokens\" : 539\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798601014,\n  \"completed_at\" : 1798601019\n}"
+          }
+        ],
+        "llmCallTimeMs": 6151
+      },
+      "REPORT_ISSUES": {
+        "totalNodeTime": 2744,
+        "details": [
+          {
+            "index": 7,
+            "timeTaken": 2716,
+            "type": "LLM",
+            "name": "LLM Call",
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "inputTokens": 457,
+            "outputTokens": 277,
+            "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはネクスティエレクトロニクスの販売・購買業務を支援する業務アシスタントです。登録に進めない理由を日本語で簡潔に説明します。値を推測で補いません。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"次の依頼内容では、販売注文ドラフトを作成できませんでした。理由と確認事項を説明してください。\\n\\n顧客ニーズの原文:\\n車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。\\n\\n商品・在庫の照合結果:\\n{\\\"ready\\\":false,\\\"issues\\\":[\\\"顧客名が特定できません。顧客名（会社名）を教えてください。\\\"],\\\"customer\\\":{\\\"name\\\":\\\"\\\",\\\"code\\\":\\\"\\\",\\\"isNewCustomer\\\":true,\\\"registeredInMaster\\\":false},\\\"requiredDate\\\":\\\"\\\",\\\"notes\\\":\\\"急ぎで\\\",\\\"lines\\\":[{\\\"lineNumber\\\":1,\\\"productCode\\\":\\\"P-008\\\",\\\"productName\\\":\\\"車載リレー 12V\\\",\\\"category\\\":\\\"電子部品\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":3000,\\\"unitPrice\\\":680,\\\"amount\\\":2040000,\\\"costPrice\\\":450,\\\"supplierCode\\\":\\\"S-004\\\",\\\"supplierName\\\":\\\"関西電子部品工業\\\",\\\"safetyStock\\\":8000,\\\"onHand\\\":9500,\\\"reserved\\\":0,\\\"onOrder\\\":3000,\\\"availableForOrder\\\":9500,\\\"shortage\\\":0,\\\"stockStatus\\\":\\\"注意\\\"}],\\\"summary\\\":{\\\"lineCount\\\":1,\\\"totalQuantity\\\":3000,\\\"estimatedAmount\\\":2040000}}\\n\\n要件:\\n- 見出しは「販売注文を作成できませんでした」とする。\\n- 未解決の事項を箇条書きで示す。\\n- 依頼文から読み取れた範囲（顧客名、商品名、数量）を示す。\\n- 担当者が追記・修正すべき点を具体的に示す。\\n- 販売注文も購買申請も作成していないことを明記する。\",\"role\":\"user\"}]}",
+            "output": "{\n  \"id\" : \"resp_0deb32297952d89e016b34793c146c87d1bff76abdcd22c051\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0deb32297952d89e016b34793c636487d193528e28c2391c98\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 販売注文を作成できませんでした\\n\\n未解決の事項：\\n- 顧客名（会社名）が特定できていません。販売先の正式名称を確認してください。\\n- 納期「来月前半」が具体的な日付ではありません。希望納期を年月日で指定してください。\\n- 商品の在庫状況は「注意」です。現在の在庫は確保済みではないため、納期に間に合うか確認が必要です。\\n\\n依頼文から読み取れた内容：\\n- 顧客名：未指定\\n- 商品名：車載リレー 12V\\n- 数量：3,000個\\n- 希望納期：来月前半\\n- 備考：急ぎ\\n\\n担当者が追記・修正する事項：\\n1. 販売先の顧客名（会社名）を正式名称で追記してください。\\n2. 希望納期を具体的な年月日で指定してください。\\n3. 在庫・調達状況を確認し、納期を確定してください。\\n\\n顧客名が未特定のため、販売注文を登録できませんでした。販売注文および購買申請は作成していません。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 734,\n    \"input_tokens\" : 457,\n    \"output_tokens\" : 277\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798601020,\n  \"completed_at\" : 1798601022\n}"
+          }
+        ],
+        "llmCallTimeMs": 2716
+      }
+    },
+    "nodeExecutionCounts": {
+      "EXTRACT_NEEDS": 1,
+      "REPORT_ISSUES": 1
+    },
+    "runtimeAiUnitUsage": [
+      {
+        "modelCode": "oci-agent/openai.gpt-5.6-luna",
+        "modelType": "PREMIUM",
+        "actionType": "GENERAL",
+        "inputTokenCount": 1094,
+        "outputTokenCount": 816,
+        "inputDurationSeconds": 0,
+        "outputDurationSeconds": 0,
+        "invocationCount": 2,
+        "metered": true,
+        "calculatedUnitCount": 1,
+        "baseMultiplier": 5,
+        "chargedAiUnits": 5,
+        "rateCardVersion": "2026-10-16"
+      }
+    ],
+    "observed": {
+      "modelName": [
+        "oci-agent/openai.gpt-5.6-luna",
+        "oci-agent/openai.gpt-5.6-luna"
+      ],
+      "inputTokens": [
+        637,
+        457
+      ],
+      "outputTokens": [
+        539,
+        277
+      ],
+      "inputTokenCount": [
+        1094
+      ],
+      "outputTokenCount": [
+        816
+      ]
+    },
+    "aiUnits": {
+      "status": "computed",
+      "totalTokenUnits": 1,
+      "totalAiUnits": 5,
+      "nodes": {},
+      "measurementSource": "runtime-calculated",
+      "runtimeUsage": [
+        {
+          "modelCode": "oci-agent/openai.gpt-5.6-luna",
+          "modelType": "PREMIUM",
+          "actionType": "GENERAL",
+          "inputTokenCount": 1094,
+          "outputTokenCount": 816,
+          "inputDurationSeconds": 0,
+          "outputDurationSeconds": 0,
+          "invocationCount": 2,
+          "metered": true,
+          "calculatedUnitCount": 1,
+          "baseMultiplier": 5,
+          "chargedAiUnits": 5,
+          "rateCardVersion": "2026-10-16"
+        }
+      ]
+    }
+  },
+  "startedAt": "2026-12-30T03:23:32.540Z",
+  "finishedAt": "2026-12-30T03:23:44.259Z",
+  "durationMs": 11719,
+  "run": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+    "message": "車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。",
+    "input": {
+      "message": "車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。"
+    },
+    "conversationId": "workflow-test-check-needs-false-path-6a192381-b52c-4842-a0bc-ccc8321d5c37",
+    "jobId": "70228cd1-e956-4e3e-ac6c-32db575dc58f",
+    "finalOutput": "# 販売注文を作成できませんでした\n\n未解決の事項：\n- 顧客名（会社名）が特定できていません。販売先の正式名称を確認してください。\n- 納期「来月前半」が具体的な日付ではありません。希望納期を年月日で指定してください。\n- 商品の在庫状況は「注意」です。現在の在庫は確保済みではないため、納期に間に合うか確認が必要です。\n\n依頼文から読み取れた内容：\n- 顧客名：未指定\n- 商品名：車載リレー 12V\n- 数量：3,000個\n- 希望納期：来月前半\n- 備考：急ぎ\n\n担当者が追記・修正する事項：\n1. 販売先の顧客名（会社名）を正式名称で追記してください。\n2. 希望納期を具体的な年月日で指定してください。\n3. 在庫・調達状況を確認し、納期を確定してください。\n\n顧客名が未特定のため、販売注文を登録できませんでした。販売注文および購買申請は作成していません。",
+    "finishReason": "stop",
+    "rawEventCount": 35,
+    "executionTrace": [
+      {
+        "sequence": 1,
+        "nodeCode": "START",
+        "eventType": "NODE_EXECUTED"
+      },
+      {
+        "sequence": 2,
+        "nodeCode": "EXTRACT_NEEDS",
+        "eventType": "NODE_START"
+      },
+      {
+        "sequence": 3,
+        "nodeCode": "MATCH_PRODUCTS",
+        "eventType": "NODE_EXECUTED"
+      },
+      {
+        "sequence": 4,
+        "nodeCode": "CHECK_NEEDS",
+        "eventType": "NODE_EXECUTED"
+      },
+      {
+        "sequence": 5,
+        "nodeCode": "REPORT_ISSUES",
+        "eventType": "NODE_START"
+      }
+    ],
+    "nodeResults": {
+      "START": {
+        "eventTypes": [
+          "NODE_EXECUTED"
+        ],
+        "inputCaptured": true,
+        "outputCaptured": true
+      },
+      "EXTRACT_NEEDS": {
+        "eventTypes": [
+          "NODE_START",
+          "NODE_END"
+        ],
+        "inputCaptured": true,
+        "outputCaptured": true
+      },
+      "MATCH_PRODUCTS": {
+        "eventTypes": [
+          "NODE_EXECUTED"
+        ],
+        "inputCaptured": true,
+        "outputCaptured": true
+      },
+      "CHECK_NEEDS": {
+        "eventTypes": [
+          "NODE_EXECUTED"
+        ],
+        "inputCaptured": true,
+        "outputCaptured": true
+      },
+      "REPORT_ISSUES": {
+        "eventTypes": [
+          "NODE_START",
+          "NODE_END"
+        ],
+        "inputCaptured": true,
+        "outputCaptured": true
+      }
+    }
+  },
+  "generatedAt": "2026-12-30T03:24:14.830Z",
+  "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\check-needs-false-path\\result.json",
+  "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\check-needs-false-path\\result.md",
+  "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\check-needs-false-path\\result.html"
+}

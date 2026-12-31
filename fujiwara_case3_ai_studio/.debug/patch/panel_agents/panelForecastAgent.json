@@ -1,0 +1,1 @@
+{"agentKey": "panelForecastAgent", "agentCode": "FORECAST_PANEL_FORECAST_HISTORY", "config": {"name": "内示＆履歴 アドバイザー", "includeInSummary": true, "includeInActions": true, "includeInCommunications": true, "useDraftWorkflowWhileDeveloping": true, "displayWidgetList": ["ORA_LAYOUT_MULTIRECORD"]}}

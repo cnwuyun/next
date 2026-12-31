@@ -1,0 +1,18 @@
+{
+  "score": 4,
+  "passed": true,
+  "summary": "oraComms で内示対応可否メールを提案し、顧客・仕入先の実データを反映している。本文は英語表記。",
+  "criterionResults": [
+    {
+      "criterion": "oraComms 要素が出力され、type が email、params に email/cc/subject が含まれる。",
+      "passed": true,
+      "notes": "oraComms が type=email で出力され、params に email/cc/subject を editable で含む。"
+    },
+    {
+      "criterion": "本文に対象の顧客名・商品・内示数量または不足数量が反映されている。",
+      "passed": true,
+      "notes": "本文にフロンティアロボティクスの P-003（120→260個）、不足280個、仕入先の増産可否（200個／2027-02-20）が反映されている。"
+    }
+  ],
+  "unsupportedClaims": []
+}

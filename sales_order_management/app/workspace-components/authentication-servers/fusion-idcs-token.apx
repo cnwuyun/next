@@ -1,0 +1,9 @@
+authenticationServer fusion-idcs-token (
+    name: Fusion IDCS Token
+    advanced {
+        httpsHostName: "idcs-e43fd59a80dc458fb9fe2aff5bd78d1f.identity.oraclecloud.com"
+    }
+    endpointUrl {
+        url: "https://idcs-e43fd59a80dc458fb9fe2aff5bd78d1f.identity.oraclecloud.com/oauth2/v1/token"
+    }
+)

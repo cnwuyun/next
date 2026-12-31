@@ -1,0 +1,223 @@
+{
+  "requiredContinuation": {
+    "appliesWhen": "active-sync-request",
+    "blocking": true,
+    "finalResponseAllowed": false,
+    "currentStep": "complete-local-workflow-judge",
+    "nextAction": "Write the judge result to the exact requested path, run the applicable attach command, and resume the owning sync plan until its latest focused plan permits the final response.",
+    "completionAuthority": "latest-owning-sync-plan"
+  },
+  "testName": "init-actions",
+  "workflow": {
+    "workflowCode": "FORECAST_PANEL_PENDING_APPROVALS",
+    "status": "DRAFT",
+    "version": 94539200
+  },
+  "testFile": "test/workflows/forecast_panel_pending_approvals/init-actions.json",
+  "reportPath": "test-reports/workflows/forecast_panel_pending_approvals/init-actions/result.json",
+  "dataSource": "file",
+  "evaluationMode": "hybrid",
+  "finalOutput": "<oraInsight>\n{\n  \"title\": \"P-001購買申請を起票\",\n  \"shortDescription\": \"ミナト電機株式会社向けP-001は2900個不足し、推奨3000個の購買申請が必要です。\",\n  \"actionText\": \"購買申請内容を提示\",\n  \"followUpCommand\": \"ora.Invoke(\\\"action2\\\", {\\\"instruction\\\":\\\"不足数量の購買申請を起票する内容を提示して\\\",\\\"productCode\\\":\\\"P-001\\\"})\"\n}\n</oraInsight>\n<oraInsight>\n{\n  \"title\": \"P-003承認を優先\",\n  \"shortDescription\": \"フロンティアロボティクス株式会社向けP-003は280個不足し、申請PR-2027-0012（930万円）が承認待ちです。\",\n  \"actionText\": \"承認可否を判断\",\n  \"followUpCommand\": \"ora.Invoke(\\\"action3\\\", {\\\"instruction\\\":\\\"この購買申請の承認可否を判断したい\\\",\\\"requestNo\\\":\\\"PR-2027-0012\\\"})\"\n}\n</oraInsight>\n<oraInsight>\n{\n  \"title\": \"P-009承認を優先\",\n  \"shortDescription\": \"ネオステラデバイス株式会社向けP-009は600個不足し、申請PR-2027-0018（350万円）が承認待ちです。\",\n  \"actionText\": \"承認可否を判断\",\n  \"followUpCommand\": \"ora.Invoke(\\\"action3\\\", {\\\"instruction\\\":\\\"この購買申請の承認可否を判断したい\\\",\\\"requestNo\\\":\\\"PR-2027-0018\\\"})\"\n}\n</oraInsight>",
+  "deterministic": {
+    "passed": true,
+    "failures": [],
+    "checks": [
+      {
+        "category": "workflow",
+        "assertion": "finishReason",
+        "expected": "Workflow execution must not finish with error.",
+        "passed": true
+      },
+      {
+        "category": "output",
+        "assertion": "nonEmptyOutput",
+        "expected": "Workflow execution must produce a final answer.",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-fetch_context",
+        "assertionName": "FETCH_CONTEXT executes",
+        "expected": "FETCH_CONTEXT",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-route_stage",
+        "assertionName": "ROUTE_STAGE executes",
+        "expected": "ROUTE_STAGE",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-suggest_actions",
+        "assertionName": "SUGGEST_ACTIONS executes",
+        "expected": "SUGGEST_ACTIONS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-build_startup_view",
+        "assertionName": "BUILD_STARTUP_VIEW does not execute",
+        "expected": "BUILD_STARTUP_VIEW",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-answer_question",
+        "assertionName": "ANSWER_QUESTION does not execute",
+        "expected": "ANSWER_QUESTION",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-summarize_situation",
+        "assertionName": "SUMMARIZE_SITUATION does not execute",
+        "expected": "SUMMARIZE_SITUATION",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-draft_communications",
+        "assertionName": "DRAFT_COMMUNICATIONS does not execute",
+        "expected": "DRAFT_COMMUNICATIONS",
+        "observed": "Not executed",
+        "passed": true
+      }
+    ]
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      "FETCH_CONTEXT",
+      "ROUTE_STAGE",
+      "SUGGEST_ACTIONS"
+    ],
+    "mustNotExecute": [
+      "BUILD_STARTUP_VIEW",
+      "ANSWER_QUESTION",
+      "SUMMARIZE_SITUATION",
+      "DRAFT_COMMUNICATIONS"
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "実データに紐づくアクションを oraInsight として最大3件提案し、対象を含むこと。",
+    "rubric": [
+      "The output is grounded in the supplied workflow invocation.",
+      "oraInsight 要素として title と shortDescription が出力されている。",
+      "商品コードまたは申請番号などの具体的な対象が含まれている。"
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "app-init-actions",
+      "semanticNodeCodes": [
+        "SUGGEST_ACTIONS"
+      ],
+      "terminalOwnerCodes": [
+        "SUGGEST_ACTIONS"
+      ],
+      "contractHash": "5f4052da50e8a959"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generationPrompt": "アプリステージのルーティングと応答形式のみを検証するため、外部データの記録は不要。",
+    "nodes": {}
+  },
+  "invocationEvidence": {
+    "source": "executed-runtime-input",
+    "invocations": [
+      {
+        "inputPreview": {
+          "message": "",
+          "triggerType": "app",
+          "parameters": {
+            "appHint": "InitActions",
+            "OraUserContext": "",
+            "OraAppContext": ""
+          }
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "semanticRuntimeEvidence": {
+    "source": "captured-runtime-node-values",
+    "nodes": [
+      {
+        "nodeCode": "SUGGEST_ACTIONS",
+        "role": "terminal-output-owner",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "CONTEXT\nユーザー: null\n\nDATA（業務データ）\n{\"asOf\":\"2027-01-15\",\"targetMonth\":\"2027-01\",\"currency\":\"JPY\",\"approvalThreshold\":3000000,\"kpis\":{\"planAmount\":67975000,\"openOrderQty\":28720,\"inventoryValue\":74530000,\"shortageSkuCount\":8,\"shortageAmount\":30585000,\"approvalRequiredCount\":3,\"forecastIncreaseCount\":3,\"pendingApprovalCount\":2,\"pendingApprovalAmount\":12800000,\"purchaseRequestCount\":7,\"purchaseAmountTotal\":21032000,\"supplierResponseWaiting\":1},\"forecastIncreases\":[{\"customerCode\":\"C-004\",\"customerName\":\"セイワ電子工業株式会社\",\"productCode\":\"P-008\",\"productName\":\"基板対基板コネクタ\",\"targetMonth\":\"2027-01\",\"revision\":2,\"revisionCount\":2,\"previousRevision\":1,\"previousQty\":8000,\"newQty\":12000,\"delta\":4000,\"receivedDate\":\"2027-01-12\",\"note\":\"量産機種の追加受注見込み\",\"planId\":109,\"planQty\":10000,\"updatedBy\":\"agent\",\"history\":[{\"revision\":1,\"quantity\":8000,\"receivedDate\":\"2026-12-10\",\"note\":\"月初内示\"},{\"revision\":2,\"quantity\":12000,\"receivedDate\":\"2027-01-12\",\"note\":\"量産機種の追加受注見込み\"}]},{\"customerCode\":\"C-002\",\"customerName\":\"ミナト電機株式会社\",\"productCode\":\"P-001\",\"productName\":\"32bit マイコン\",\"targetMonth\":\"2027-01\",\"revision\":2,\"revisionCount\":2,\"previousRevision\":1,\"previousQty\":2000,\"newQty\":4500,\"delta\":2500,\"receivedDate\":\"2027-01-13\",\"note\":\"量産立ち上がりで需要見直し\",\"planId\":102,\"planQty\":4500,\"updatedBy\":\"agent\",\"history\":[{\"revision\":1,\"quantity\":2000,\"receivedDate\":\"2026-12-05\",\"note\":\"月初内示\"},{\"revision\":2,\"quantity\":4500,\"receivedDate\":\"2027-01-13\",\"note\":\"量産立ち上がりで需要見直し\"}]},{\"customerCode\":\"C-005\",\"customerName\":\"フロンティアロボティクス株式会社\",\"productCode\":\"P-003\",\"productName\":\"車載 SoC (ADAS)\",\"targetMonth\":\"2027-01\",\"revision\":2,\"revisionCount\":2,\"previousRevision\":1,\"previousQty\":120,\"newQty\":260,\"delta\":140,\"receivedDate\":\"2027-01-14\",\"note\":\"新規車種の立上げ前倒し\",\"planId\":104,\"planQty\":260,\"updatedBy\":\"agent\",\"history\":[{\"revision\":1,\"quantity\":120,\"receivedDate\":\"2026-12-08\",\"note\":\"月初内示\"},{\"revision\":2,\"quantity\":260,\"receivedDate\":\"2027-01-14\",\"note\":\"新規車種の立上げ前倒し\"}]}],\"forecastRows\":[{\"customerCode\":\"C-004\",\"customerName\":\"セイワ電子工業株式会社\",\"productCode\":\"P-008\",\"productName\":\"基板対基板コネクタ\",\"targetMonth\":\"2027-01\",\"revision\":2,\"revisionCount\":2,\"previousRevision\":1,\"previousQty\":8000,\"newQty\":12000,\"delta\":4000,\"receivedDate\":\"2027-01-12\",\"note\":\"量産機種の追加受注見込み\",\"planId\":109,\"planQty\":10000,\"updatedBy\":\"agent\",\"history\":[{\"revision\":1,\"quantity\":8000,\"receivedDate\":\"2026-12-10\",\"note\":\"月初内示\"},{\"revision\":2,\"quantity\":12000,\"receivedDate\":\"2027-01-12\",\"note\":\"量産機種の追加受注見込み\"}]},{\"customerCode\":\"C-002\",\"customerName\":\"ミナト電機株式会社\",\"productCode\":\"P-001\",\"productName\":\"32bit マイコン\",\"targetMonth\":\"2027-01\",\"revision\":2,\"revisionCount\":2,\"previousRevision\":1,\"previousQty\":2000,\"newQty\":4500,\"delta\":2500,\"receivedDate\":\"2027-01-13\",\"note\":\"量産立ち上がりで需要見直し\",\"planId\":102,\"planQty\":4500,\"updatedBy\":\"agent\",\"history\":[{\"revision\":1,\"quantity\":2000,\"receivedDate\":\"2026-12-05\",\"note\":\"月初内示\"},{\"revision\":2,\"quantity\":4500,\"receivedDate\":\"2027-01-13\",\"note\":\"量産立ち上がりで需要見直し\"}]},{\"customerCode\":\"C-005\",\"customerName\":\"フロンティアロボティクス株式会社\",\"productCode\":\"P-003\",\"productName\":\"車載 SoC (ADAS)\",\"targetMonth\":\"2027-01\",\"revision\":2,\"revisionCount\":2,\"previousRevision\":1,\"previousQty\":120,\"newQty\":260,\"delta\":140,\"receivedDate\":\"2027-01-14\",\"note\":\"新規車種の立上げ前倒し\",\"planId\":104,\"planQty\":260,\"updatedBy\":\"agent\",\"history\":[{\"revision\":1,\"quantity\":120,\"receivedDate\":\"2026-12-08\",\"note\":\"月初内示\"},{\"revision\":2,\"quantity\":260,\"receivedDate\":\"2027-01-14\",\"note\":\"新規車種の立上げ前倒し\"}]},{\"customerCode\":\"C-001\",\"customerName\":\"東都モビリティ株式会社\",\"productCode\":\"P-001\",\"productName\":\"32bit マイコン\",\"targetMonth\":\"2027-01\",\"revision\":1,\"revisionCount\":1,\"previousRevision\":null,\"previousQty\":0,\"newQty\":1000,\"delta\":0,\"receivedDate\":\"2026-12-07\",\"note\":\"月初内示\",\"planId\":101,\"planQty\":1000,\"updatedBy\":\"manual\",\"history\":[{\"revision\":1,\"quantity\":1000,\"receivedDate\":\"2026-12-07\",\"note\":\"月初内示\"}]},{\"customerCode\":\"C-003\",\"customerName\":\"北斗テクノロジーズ株式会社\",\"productCode\":\"P-004\",\"productName\":\"MOSFET 100V\",\"targetMonth\":\"2027-01\",\"revision\":1,\"revisionCount\":1,\"previousRevision\":null,\"previousQty\":0,\"newQty\":20000,\"delta\":0,\"receivedDate\":\"2026-12-09\",\"note\":\"月初内示\",\"planId\":105,\"planQty\":20000,\"updatedBy\":\"manual\",\"history\":[{\"revision\":1,\"quantity\":20000,\"receivedDate\":\"2026-12-09\",\"note\":\"月初内示\"}]},{\"customerCode\":\"C-006\",\"customerName\":\"光和ソリューションズ株式会社\",\"productCode\":\"P-005\",\"productName\":\"電源 IC\",\"targetMonth\":\"2027-01\",\"revision\":1,\"revisionCount\":1,\"previousRevision\":null,\"previousQty\":0,\"newQty\":6000,\"delta\":0,\"receivedDate\":\"2026-12-11\",\"note\":\"月初内示\",\"planId\":106,\"planQty\":6000,\"updatedBy\":\"manual\",\"history\":[{\"revision\":1,\"quantity\":6000,\"receivedDate\":\"2026-12-11\",\"note\":\"月初内示\"}]},{\"customerCode\":\"C-007\",\"customerName\":\"ネオステラデバイス株式会社\",\"productCode\":\"P-006\",\"productName\":\"DDR4 メモリ 8Gb\",\"targetMonth\":\"2027-01\",\"revision\":1,\"revisionCount\":1,\"previousRevision\":null,\"previousQty\":0,\"newQty\":2400,\"delta\":0,\"receivedDate\":\"2026-12-12\",\"note\":\"月初内示\",\"planId\":107,\"planQty\":2400,\"updatedBy\":\"manual\",\"history\":[{\"revision\":1,\"quantity\":2400,\"receivedDate\":\"2026-12-12\",\"note\":\"月初内示\"}]},{\"customerCode\":\"C-003\",\"customerName\":\"北斗テクノロジーズ株式会社\",\"productCode\":\"P-007\",\"productName\":\"温度センサ IC\",\"targetMonth\":\"2027-01\",\"revision\":1,\"revisionCount\":1,\"previousRevision\":null,\"previousQty\":0,\"newQty\":10000,\"delta\":0,\"receivedDate\":\"2026-12-12\",\"note\":\"月初内示\",\"planId\":108,\"planQty\":10000,\"updatedBy\":\"manual\",\"history\":[{\"revision\":1,\"quantity\":10000,\"receivedDate\":\"2026-12-12\",\"note\":\"月初内示\"}]},{\"customerCode\":\"C-007\",\"customerName\":\"ネオステラデバイス株式会社\",\"productCode\":\"P-009\",\"productName\":\"イメージセンサ 8MP\",\"targetMonth\":\"2027-01\",\"revision\":1,\"revisionCount\":1,\"previousRevision\":null,\"previousQty\":0,\"newQty\":1000,\"delta\":0,\"receivedDate\":\"2026-12-13\",\"note\":\"月初内示\",\"planId\":110,\"planQty\":1000,\"updatedBy\":\"manual\",\"history\":[{\"revision\":1,\"quantity\":1000,\"receivedDate\":\"2026-12-13\",\"note\":\"月初内示\"}]},{\"customerCode\":\"C-005\",\"customerName\":\"フロンティアロボティクス株式会社\",\"productCode\":\"P-011\",\"productName\":\"車載 DC-DC コンバータ\",\"targetMonth\":\"2027-01\",\"revision\":1,\"revisionCount\":1,\"previousRevision\":null,\"previousQty\":0,\"newQty\":6000,\"delta\":0,\"receivedDate\":\"2026-12-13\",\"note\":\"月初内示\",\"planId\":111,\"planQty\":6000,\"updatedBy\":\"manual\",\"history\":[{\"revision\":1,\"quantity\":6000,\"receivedDate\":\"2026-12-13\",\"note\":\"月初内示\"}]},{\"customerCode\":\"C-001\",\"customerName\":\"東都モビリティ株式会社\",\"productCode\":\"P-002\",\"productName\":\"IGBT パワーモジュール 650V\",\"targetMonth\":\"2027-01\",\"revision\":2,\"revisionCount\":2,\"previousRevision\":1,\"previousQty\":300,\"newQty\":280,\"delta\":-20,\"receivedDate\":\"2027-01-11\",\"note\":\"生産調整により微減\",\"planId\":103,\"planQty\":280,\"updatedBy\":\"agent\",\"history\":[{\"revision\":1,\"quantity\":300,\"receivedDate\":\"2026-12-06\",\"note\":\"月初内示\"},{\"revision\":2,\"quantity\":280,\"receivedDate\":\"2027-01-11\",\"note\":\"生産調整により微減\"}]}],\"shortageAlerts\":[{\"productCode\":\"P-003\",\"productName\":\"車載 SoC (ADAS)\",\"unit\":\"個\",\"unitPrice\":42000,\"supplierCode\":\"S-003\",\"supplierName\":\"グローバルウェハ\",\"leadTimeDays\":60,\"lotSize\":100,\"moq\":100,\"planQty\":260,\"orderedQty\":120,\"openOrderQty\":120,\"forecastRemain\":140,\"safetyStock\":200,\"availableQty\":180,\"incomingQty\":0,\"demandQty\":460,\"supplyQty\":180,\"shortageQty\":280,\"suggestedQty\":300,\"amount\":12600000,\"approvalRequired\":true},{\"productCode\":\"P-001\",\"productName\":\"32bit マイコン\",\"unit\":\"個\",\"unitPrice\":1850,\"supplierCode\":\"S-001\",\"supplierName\":\"アジアンセミコンダクター\",\"leadTimeDays\":45,\"lotSize\":500,\"moq\":500,\"planQty\":5500,\"orderedQty\":2900,\"openOrderQty\":2300,\"forecastRemain\":2600,\"safetyStock\":5000,\"availableQty\":5000,\"incomingQty\":2000,\"demandQty\":9900,\"supplyQty\":7000,\"shortageQty\":2900,\"suggestedQty\":3000,\"amount\":5550000,\"approvalRequired\":true},{\"productCode\":\"P-011\",\"productName\":\"車載 DC-DC コンバータ\",\"unit\":\"個\",\"unitPrice\":1250,\"supplierCode\":\"S-002\",\"supplierName\":\"サクラ電子部品株式会社\",\"leadTimeDays\":30,\"lotSize\":500,\"moq\":500,\"planQty\":6000,\"orderedQty\":2500,\"openOrderQty\":2500,\"forecastRemain\":3500,\"safetyStock\":6000,\"availableQty\":8500,\"incomingQty\":400,\"demandQty\":12000,\"supplyQty\":8900,\"shortageQty\":3100,\"suggestedQty\":3500,\"amount\":4375000,\"approvalRequired\":true},{\"productCode\":\"P-009\",\"productName\":\"イメージセンサ 8MP\",\"unit\":\"個\",\"unitPrice\":4800,\"supplierCode\":\"S-003\",\"supplierName\":\"グローバルウェハ\",\"leadTimeDays\":60,\"lotSize\":100,\"moq\":100,\"planQty\":1000,\"ordered\n...[truncated]",
+        "inputTruncated": true,
+        "inputOriginalChars": 28709
+      }
+    ],
+    "truncated": true
+  },
+  "requiredResultShape": {
+    "score": "integer 1-5",
+    "passed": "boolean",
+    "criterionResults": "array of { criterion: string, passed: boolean, notes: non-empty string }",
+    "unsupportedClaims": "array",
+    "summary": "string"
+  },
+  "judgeResultTemplate": {
+    "score": 5,
+    "passed": true,
+    "summary": "",
+    "criterionResults": [
+      {
+        "criterion": "The output is grounded in the supplied workflow invocation.",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "oraInsight 要素として title と shortDescription が出力されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "商品コードまたは申請番号などの具体的な対象が含まれている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "instructions": [
+    "Evaluate the final workflow output locally using judge.expectedOutcome and judge.rubric.",
+    "Set passed to true exactly when score is greater than or equal to judge.minimumScore; otherwise set passed to false. The CLI applies this same threshold.",
+    "When semanticRuntimeEvidence inputSource is resolved-runtime-llm-request, inputPreview is the authoritative resolved user content presented to that semantic node.",
+    "When inputSource is node-input-event, inputPreview is fallback structural context and may still contain configured expressions; do not treat an unresolved expression as a runtime value.",
+    "semanticRuntimeEvidence outputPreview is the captured semantic-node output.",
+    "Use testData as upstream replay evidence. Do not reject a derived value solely because it is absent from raw testData when it is present in semanticRuntimeEvidence.",
+    "Report a genuine contradiction between semanticRuntimeEvidence and testData instead of silently choosing either source.",
+    "Use invocationEvidence as the authoritative trigger input supplied to this execution. It is distinct from replayed node outputs in testData.",
+    "Use testData as grounding evidence when dataSource is file.",
+    "Do not call the workflow debug API, live environment, backend Builder agent, or any remote judge API for judging.",
+    "Return a JSON object with score, passed, criterionResults, unsupportedClaims, and summary.",
+    "Write the result to .debug/atlas/workflows/forecast_panel_pending_approvals/init-actions/judge/204ccb66-1e5c-4e5e-8d7e-ab56cd246630/judge-result.json.",
+    "When this request belongs to an active sync request, it is nonterminal: Write the judge result to the exact requested path, run the applicable attach command, and resume the owning sync plan until its latest focused plan permits the final response. Do not return a final response before the latest owning sync plan permits it.",
+    "Attach generated-suite judge results with: aistudio attach-workflow-test-judge-results --workflow-code FORECAST_PANEL_PENDING_APPROVALS --test-name init-actions --cleanup-scratch true",
+    "Use the single-report attach command only for targeted manual repair: aistudio attach-workflow-test-judge-result --report test-reports/workflows/forecast_panel_pending_approvals/init-actions/result.json --judge-result @.debug/atlas/workflows/forecast_panel_pending_approvals/init-actions/judge/204ccb66-1e5c-4e5e-8d7e-ab56cd246630/judge-result.json --cleanup-scratch true"
+  ]
+}

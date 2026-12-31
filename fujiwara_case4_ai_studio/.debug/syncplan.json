@@ -1,0 +1,353 @@
+{
+  "kind": "workflow-test-focused-sync-plan",
+  "workflowFile": "src/workflows/auto_so_pr_from_needs_fusion.wf",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+    "status": "DRAFT",
+    "version": 94545827,
+    "name": "受注・購買申請自動生成（Fusion実データ）",
+    "description": "顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフロー。",
+    "family": "COMMON",
+    "product": "OTHER"
+  },
+  "view": {
+    "mode": "recommended-batch",
+    "totalActionsBeforeFilter": 1
+  },
+  "summary": {
+    "totalActions": 1,
+    "definitionActionsRemaining": 1,
+    "definitionsSynchronized": false,
+    "coverageComplete": false,
+    "expectedScenarioCount": 1,
+    "coveredScenarioCount": 0,
+    "deferred": 0
+  },
+  "syncLoopState": "actions-remaining",
+  "finalSummaryAllowed": false,
+  "coverageExecution": {
+    "primaryComplete": false,
+    "remainingActions": 1,
+    "nextActionId": "create:primary-path",
+    "nextAction": {
+      "actionId": "create:primary-path",
+      "action": "create",
+      "status": "missing",
+      "testName": "primary-path",
+      "testFile": "test/workflows/auto_so_pr_from_needs_fusion/primary-path.json",
+      "scenarioId": "primary-path",
+      "scenarioKind": "primary-path",
+      "displayOrder": 0,
+      "title": "Primary Path",
+      "purpose": "Record representative environment data once, replay it from the test file, and verify the primary workflow path and final output.",
+      "dataCapturePolicy": "record-now",
+      "coverageClass": "primary",
+      "costClass": "live-recording",
+      "lowRisk": false,
+      "reason": "No existing test covers this current workflow scenario.",
+      "requiresRuntimePathValidation": true,
+      "primaryClass": true,
+      "authoringHints": {
+        "scenarioId": "primary-path",
+        "scenarioKind": "primary-path",
+        "pathComplexity": "primary",
+        "inputDependencies": [
+          {
+            "nodeCode": "CHECK_READY",
+            "nodeType": "CONDITION",
+            "source": "model-required",
+            "confidence": "unknown",
+            "reason": "CHECK_READY routes on transformed upstream output from RESOLVE. Model interpretation and live path validation are required.",
+            "expressionText": "{{$context.$nodes.RESOLVE.$output.result.ready === true}}"
+          },
+          {
+            "nodeCode": "CHECK_SHORTAGE",
+            "nodeType": "CONDITION",
+            "source": "model-required",
+            "confidence": "unknown",
+            "reason": "CHECK_SHORTAGE routes on transformed upstream output from RESOLVE. Model interpretation and live path validation are required.",
+            "expressionText": "{{$context.$nodes.RESOLVE.$output.result.hasShortage === true}}"
+          }
+        ],
+        "routingDecisionContext": [
+          {
+            "nodeCode": "CHECK_READY",
+            "nodeType": "CONDITION",
+            "expectedOutcome": "true",
+            "expression": "{{$context.$nodes.RESOLVE.$output.result.ready === true}}",
+            "producerNodes": [
+              {
+                "nodeCode": "RESOLVE",
+                "nodeType": "CODE",
+                "name": "Fusion実データの照合・登録内容の組立",
+                "sourceCodeExcerpt": "const upNeeds = $context.$nodes.EXTRACT_NEEDS.$output || {};\nconst needs = upNeeds.result && typeof upNeeds.result === 'object' ? upNeeds.result : upNeeds;\nconst queries = ($context.$nodes.BUILD_QUERIES.$output || {}).result || {};\nconst custOut = $context.$nodes.FETCH_CUSTOMER.$output || {};\nconst itemsOut = $context.$nodes.FETCH_ITEMS.$output || {};\nconst stockOut = $context.$nodes.FETCH_STOCK.$output || {};\nconst aslOut = $context.$nodes.FETCH_ASL.$output || {};\n\nconst issues = [];\nconst warnings = [];\nconst trim = function (v) {\n  return String(v == null ? '' : v).replace(/^\\s+|\\s+$/g, '');\n};\nconst upper = function (v) {\n  return trim(v).toUpperCase();\n};\nconst rowsOf = function (o) {\n  if (!o) {\n    return [];\n  }\n  if (Array.isArray(o.items)) {\n    return o.items;\n  }\n  if (o.result && Array.isArray(o.result.items)) {\n    return o.result.items;\n  }\n  return [];\n};\n\n// 1. 得意先（Fusion CRM アカウント）\nconst customerName = trim(queries.customerName || needs.customerName);\nconst accounts ="
+              }
+            ]
+          },
+          {
+            "nodeCode": "CHECK_SHORTAGE",
+            "nodeType": "CONDITION",
+            "expectedOutcome": "true",
+            "expression": "{{$context.$nodes.RESOLVE.$output.result.hasShortage === true}}",
+            "producerNodes": [
+              {
+                "nodeCode": "RESOLVE",
+                "nodeType": "CODE",
+                "name": "Fusion実データの照合・登録内容の組立",
+                "sourceCodeExcerpt": "const upNeeds = $context.$nodes.EXTRACT_NEEDS.$output || {};\nconst needs = upNeeds.result && typeof upNeeds.result === 'object' ? upNeeds.result : upNeeds;\nconst queries = ($context.$nodes.BUILD_QUERIES.$output || {}).result || {};\nconst custOut = $context.$nodes.FETCH_CUSTOMER.$output || {};\nconst itemsOut = $context.$nodes.FETCH_ITEMS.$output || {};\nconst stockOut = $context.$nodes.FETCH_STOCK.$output || {};\nconst aslOut = $context.$nodes.FETCH_ASL.$output || {};\n\nconst issues = [];\nconst warnings = [];\nconst trim = function (v) {\n  return String(v == null ? '' : v).replace(/^\\s+|\\s+$/g, '');\n};\nconst upper = function (v) {\n  return trim(v).toUpperCase();\n};\nconst rowsOf = function (o) {\n  if (!o) {\n    return [];\n  }\n  if (Array.isArray(o.items)) {\n    return o.items;\n  }\n  if (o.result && Array.isArray(o.result.items)) {\n    return o.result.items;\n  }\n  return [];\n};\n\n// 1. 得意先（Fusion CRM アカウント）\nconst customerName = trim(queries.customerName || needs.customerName);\nconst accounts ="
+              }
+            ]
+          }
+        ],
+        "inputGuidance": {
+          "useSuggestedInput": false,
+          "reason": "The current suggestedInput is only a workflow-derived fallback, not an exact runtime contract. Interpret routingDecisionContext and create a natural user-facing message that drives every listed decision node toward its expected outcome before generating the test. Treat producerNodes, sourceCodeExcerpt, and variableNames as bounded evidence for model reasoning; do not mechanically execute or parse producer code. For an indirect unresolved primary route, live recording may bind the complete observed path. Do not apply that relaxation to custom tests, direct or proven routes, secondary branch targets, or specialized LOOP, WHILE, HUMAN, and WAIT contracts."
+        },
+        "dataGuidance": {
+          "baselineCompatible": false,
+          "requiredRecordableNodes": [
+            "FETCH_CUSTOMER",
+            "FETCH_ITEMS",
+            "FETCH_STOCK",
+            "FETCH_ASL",
+            "CREATE_SALES_ORDER",
+            "CREATE_PURCHASE_REQUEST"
+          ],
+          "skippedRecordableNodes": [],
+          "requiredGeneratedNodeCodes": [],
+          "overrideRequiredNodeCodes": [],
+          "reason": "Record live data for the required recordable nodes. Do not replace representative live-recording coverage with synthetic data unless the user explicitly requests it."
+        },
+        "validationGuidance": {
+          "runAfterGenerate": true,
+          "pathFailureBlocksOnlyThisScenario": false,
+          "maxRepairAttempts": 2,
+          "repairPrompt": "Review the failed workflow test primary-path. If the semantic expectation is wrong, update the expected outcome or rubric. If the path expectation is wrong, compare the observed path with the sync-plan path and fix the input, test data, or sync-plan path refinement. Do not weaken scenario-backed path assertions just to make the test pass."
+        },
+        "judgeAuthoringContext": {
+          "scenario": {
+            "id": "primary-path",
+            "kind": "primary-path",
+            "intent": "Record representative environment data once, replay it from the test file, and verify the primary workflow path and final output.",
+            "primaryClass": true
+          },
+          "invocation": {
+            "inputSource": "default",
+            "input": {
+              "message": "Run 受注・購買申請自動生成（Fusion実データ）."
+            }
+          },
+          "path": {
+            "orderedNodes": [
+              {
+                "nodeCode": "EXTRACT_NEEDS",
+                "nodeType": "LLM"
+              },
+              {
+                "nodeCode": "BUILD_QUERIES",
+                "nodeType": "CODE"
+              },
+              {
+                "nodeCode": "FETCH_CUSTOMER",
+                "nodeType": "BO_FUNCTION"
+              },
+              {
+                "nodeCode": "FETCH_ITEMS",
+                "nodeType": "BO_FUNCTION"
+              },
+              {
+                "nodeCode": "FETCH_STOCK",
+                "nodeType": "BO_FUNCTION"
+              },
+              {
+                "nodeCode": "FETCH_ASL",
+                "nodeType": "BO_FUNCTION"
+              },
+              {
+                "nodeCode": "RESOLVE",
+                "nodeType": "CODE"
+              },
+              {
+                "nodeCode": "CHECK_READY",
+                "nodeType": "CONDITION"
+              },
+              {
+                "nodeCode": "CREATE_SALES_ORDER",
+                "nodeType": "BO_FUNCTION"
+              },
+              {
+                "nodeCode": "CHECK_SHORTAGE",
+                "nodeType": "CONDITION"
+              },
+              {
+                "nodeCode": "CREATE_PURCHASE_REQUEST",
+                "nodeType": "BO_FUNCTION"
+              },
+              {
+                "nodeCode": "REPORT_RESULT",
+                "nodeType": "LLM"
+              }
+            ],
+            "excludedSemanticNodeCodes": [
+              "REPORT_ISSUES",
+              "REPORT_NO_SHORTAGE"
+            ],
+            "terminalNode": {
+              "nodeCode": "REPORT_RESULT",
+              "nodeType": "LLM",
+              "outputExpressions": [
+                {
+                  "included": false,
+                  "length": 118,
+                  "hash": "5bfd74d4a2cbd3d9",
+                  "retrieval": {
+                    "command": "get-workflow-test-judge-context",
+                    "nodeCode": "REPORT_RESULT",
+                    "detail": "full"
+                  }
+                },
+                {
+                  "included": false,
+                  "length": 696,
+                  "hash": "73620dfd29e8c16a",
+                  "retrieval": {
+                    "command": "get-workflow-test-judge-context",
+                    "nodeCode": "REPORT_RESULT",
+                    "detail": "full"
+                  }
+                }
+              ]
+            }
+          },
+          "semanticNodes": [
+            {
+              "nodeCode": "EXTRACT_NEEDS",
+              "nodeType": "LLM",
+              "name": "顧客ニーズの抽出",
+              "description": "顧客の依頼文から顧客名・希望納期・品目番号と数量を抽出する。",
+              "role": "upstream-semantic",
+              "pathOrder": 0,
+              "distanceToTerminal": 11,
+              "terminalContribution": "supporting",
+              "dependencyPath": [
+                "EXTRACT_NEEDS",
+                "RESOLVE",
+                "REPORT_RESULT"
+              ],
+              "prompt": {
+                "included": false,
+                "length": 608,
+                "hash": "e6fab4967219d1a1",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "EXTRACT_NEEDS",
+                  "detail": "full"
+                }
+              },
+              "systemPrompt": {
+                "included": false,
+                "length": 116,
+                "hash": "df92122362ba351f",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "EXTRACT_NEEDS",
+                  "detail": "full"
+                }
+              },
+              "outputSpecification": {
+                "included": false,
+                "length": 651,
+                "hash": "6aa3d794ed3060bf",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "EXTRACT_NEEDS",
+                  "detail": "full"
+                }
+              }
+            },
+            {
+              "nodeCode": "REPORT_RESULT",
+              "nodeType": "LLM",
+              "name": "購買申請を含む結果報告",
+              "description": "販売注文と購買申請の登録結果を日本語の業務レポートで報告する。",
+              "role": "terminal-output-owner",
+              "pathOrder": 11,
+              "distanceToTerminal": 0,
+              "terminalContribution": "direct",
+              "dependencyPath": [
+                "REPORT_RESULT"
+              ],
+              "prompt": {
+                "included": false,
+                "length": 702,
+                "hash": "e29d304a4536d867",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "REPORT_RESULT",
+                  "detail": "full"
+                }
+              },
+              "systemPrompt": {
+                "included": false,
+                "length": 119,
+                "hash": "a96335f07dc562fd",
+                "retrieval": {
+                  "command": "get-workflow-test-judge-context",
+                  "nodeCode": "REPORT_RESULT",
+                  "detail": "full"
+                }
+              }
+            }
+          ],
+          "ownership": {
+            "status": "proven-semantic",
+            "terminalNodeCode": "REPORT_RESULT",
+            "terminalNodeType": "LLM",
+            "semanticNodeCodes": [
+              "EXTRACT_NEEDS",
+              "REPORT_RESULT"
+            ],
+            "terminalOwnerCodes": [
+              "REPORT_RESULT"
+            ],
+            "candidateSemanticNodeCodes": [
+              "EXTRACT_NEEDS",
+              "REPORT_RESULT"
+            ],
+            "downstreamTransformationNodeCodes": [],
+            "dependencyPaths": {
+              "EXTRACT_NEEDS": [
+                "EXTRACT_NEEDS",
+                "RESOLVE",
+                "REPORT_RESULT"
+              ],
+              "REPORT_RESULT": [
+                "REPORT_RESULT"
+              ]
+            },
+            "containerMediatedDependencyPaths": {}
+          },
+          "downstreamTransformations": [],
+          "grounding": {
+            "capturePolicy": "record-now",
+            "availableNodeCodes": [],
+            "requiredRecordableNodeCodes": [
+              "FETCH_CUSTOMER",
+              "FETCH_ITEMS",
+              "FETCH_STOCK",
+              "FETCH_ASL",
+              "CREATE_SALES_ORDER",
+              "CREATE_PURCHASE_REQUEST"
+            ]
+          },
+          "contractHash": "fdbe5e088477c836"
+        }
+      }
+    },
+    "costClass": "complex"
+  },
+  "guidance": {
+    "mode": "automatic",
+    "nextStep": "Execute only the single primary-class action in coverageExecution.nextActionIds without asking for confirmation. Before generating this action, run get-workflow-test-sync-plan --recommended-batch-only true --format focused-json and use its routingDecisionContext to synthesize a natural scenario-specific input. The workflow-derived suggestedInput is advisory and must not be used as an exact runtime input. Before generation, author definition.judge whenever the focused action has semantic judge context. Complete the required recording or test-data preparation and validate that affected test with deterministic file data. Immediately rerun get-workflow-test-sync-plan --recommended-batch-only true --format focused-json. If nextActionIds contains another action, execute it next without asking. Do not stop while create or update actions remain, and do not start secondary scenarios until primary coverage is current."
+  }
+}

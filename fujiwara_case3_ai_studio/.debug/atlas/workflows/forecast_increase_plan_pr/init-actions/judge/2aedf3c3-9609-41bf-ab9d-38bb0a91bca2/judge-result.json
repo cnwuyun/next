@@ -1,0 +1,23 @@
+{
+  "score": 5,
+  "passed": true,
+  "summary": "実データに紐づくアクション3件を oraInsight で提案し、action2／action3 の参照も正しい。",
+  "criterionResults": [
+    {
+      "criterion": "The output is grounded in the supplied workflow invocation.",
+      "passed": true,
+      "notes": "FETCH_CONTEXT の実データに基づく oraInsight が3件出力されている。"
+    },
+    {
+      "criterion": "oraInsight 要素として title と shortDescription が出力されている。",
+      "passed": true,
+      "notes": "PR-2027-0012 の承認判断、P-001 の不足2,900個への購買申請起票など、対象が具体的である。"
+    },
+    {
+      "criterion": "提案に対象の顧客・商品または申請番号が含まれている。",
+      "passed": true,
+      "notes": "followUpCommand は定義済み action3／action2 を正しい payload で参照し、存在しない対象の提案はない。"
+    }
+  ],
+  "unsupportedClaims": []
+}

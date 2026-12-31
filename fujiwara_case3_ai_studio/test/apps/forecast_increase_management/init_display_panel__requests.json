@@ -1,0 +1,148 @@
+{
+  "testName": "init_display_panel__requests",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "FORECAST_INCREASE_MANAGEMENT:container-purchase-requests:InitDisplay",
+    "kind": "app-panel",
+    "intent": "Verify the 購買申請 アドバイザー panel InitDisplay response and widget contract.",
+    "appStage": "InitDisplay"
+  },
+  "app": {
+    "appCode": "FORECAST_INCREASE_MANAGEMENT"
+  },
+  "panel": {
+    "containerId": "container-purchase-requests",
+    "panelId": "PANEL_PURCHASE_REQUESTS",
+    "title": "購買申請 アドバイザー",
+    "pathSegment": "panel__requests",
+    "displayPromptHash": "d4313a8460e970b44dd5dc8fcc8ddce8ea1423056d2662fbbdb4d96bf9d1c680"
+  },
+  "workflow": {
+    "workflowCode": "FORECAST_PANEL_PURCHASE_REQUESTS"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T03:30:37.162Z",
+    "userPrompt": "購買申請 パネルの起動時表示が、パネル専用ワークフローのデータに基づいて正しいウィジェットで出力されることを検証する。",
+    "modelNotes": "業務データはパネル専用ワークフローの CODE ノードに内蔵。外部記録対象ノードはない。"
+  },
+  "input": {
+    "message": "",
+    "triggerType": "app",
+    "parameters": {
+      "appHint": "InitDisplay",
+      "OraUserContext": "",
+      "OraAppContext": ""
+    }
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-fetch_context",
+        "name": "FETCH_CONTEXT executes",
+        "nodeCode": "FETCH_CONTEXT"
+      },
+      {
+        "id": "path-must-execute-route_stage",
+        "name": "ROUTE_STAGE executes",
+        "nodeCode": "ROUTE_STAGE"
+      },
+      {
+        "id": "path-must-execute-build_startup_view",
+        "name": "BUILD_STARTUP_VIEW executes",
+        "nodeCode": "BUILD_STARTUP_VIEW"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-answer_question",
+        "name": "ANSWER_QUESTION does not execute",
+        "nodeCode": "ANSWER_QUESTION"
+      },
+      {
+        "id": "path-must-not-execute-summarize_situation",
+        "name": "SUMMARIZE_SITUATION does not execute",
+        "nodeCode": "SUMMARIZE_SITUATION"
+      },
+      {
+        "id": "path-must-not-execute-suggest_actions",
+        "name": "SUGGEST_ACTIONS does not execute",
+        "nodeCode": "SUGGEST_ACTIONS"
+      },
+      {
+        "id": "path-must-not-execute-draft_communications",
+        "name": "DRAFT_COMMUNICATIONS does not execute",
+        "nodeCode": "DRAFT_COMMUNICATIONS"
+      }
+    ]
+  },
+  "widgetAssertions": {
+    "source": "panel-widget-list",
+    "allowedLayoutIds": [
+      "ORA_LAYOUT_MULTIRECORD"
+    ],
+    "allowedPatternIds": [
+      "multiRecordWidget"
+    ],
+    "requiredPatternIds": [
+      {
+        "id": "widget-required-1",
+        "name": "multiRecordWidget is present",
+        "patternId": "multiRecordWidget"
+      }
+    ],
+    "forbiddenPatternIds": []
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "購買申請の申請番号・商品・数量・金額・状態・起票元を表示している。",
+    "rubric": [
+      {
+        "id": "widget-contract",
+        "name": "ウィジェット形式が正しい",
+        "criterion": "oraInfoDisplay が multiRecordWidget として出力され、対象パネルの列構成になっている。"
+      },
+      {
+        "id": "grounded-values",
+        "name": "数値がデータに基づく",
+        "criterion": "表示された数値・状態が内蔵データと整合し、存在しない行や値が補われていない。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "FORECAST_INCREASE_MANAGEMENT:container-purchase-requests:InitDisplay",
+      "semanticNodeCodes": [
+        "BUILD_STARTUP_VIEW"
+      ],
+      "terminalOwnerCodes": [
+        "BUILD_STARTUP_VIEW"
+      ],
+      "contractHash": "fb1c7994172c129c"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "record-later",
+    "recordedAt": "2026-12-30T04:57:08.990Z",
+    "nodes": {}
+  },
+  "pathBinding": {
+    "derivedFrom": "live_execution",
+    "pathSource": "observed",
+    "inputHash": "d562f1e3186b1b4b",
+    "workflowDefinitionHash": "c216a801d564bfe2",
+    "observedAt": "2026-12-30T04:57:08.990Z",
+    "observedTerminalNodeCode": "BUILD_STARTUP_VIEW",
+    "workflowStatus": "DRAFT",
+    "workflowVersion": 94539211
+  }
+}

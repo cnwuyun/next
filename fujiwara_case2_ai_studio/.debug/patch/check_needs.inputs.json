@@ -1,0 +1,3 @@
+{
+  "condition": "{{$context.$nodes.MATCH_PRODUCTS.$output.result.ready === true}}"
+}

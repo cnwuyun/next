@@ -1,0 +1,203 @@
+restDataSource fusion-purchase-orders (
+    name: Fusion Purchase Orders
+    source {
+        type: oracleCloudAppsSaas
+        remoteServer: @fusion-saas
+        urlPathPrefix: /fscmRestApi/resources/11.13.18.05/purchaseOrders
+    }
+    settings {
+        usePagination: true
+        useTotalResults: true
+    }
+    authentication {
+        credentials: @fusion-oauth-client
+        server: @fusion-idcs-token
+    }
+
+    parameter q (
+        name: q
+        operation: @get-purchase-orders
+        parameter {
+            type: urlQueryString
+            dataType: string
+            omitWhenValueIsEmpty: true
+        }
+        value {
+            static: false
+            defaultValueType: functionBody
+            language: plsql
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                    l_q     varchar2(4000);
+                    l_glue  varchar2(5) := null;
+                begin
+                    if :P1_PO_NUMBER is not null then
+                        l_q := l_q || l_glue || 'OrderNumber LIKE ''' || replace(:P1_PO_NUMBER, '''', '''''') || '%''';
+                        l_glue := ' and ';
+                    end if;
+                    if :P1_SUPPLIER is not null then
+                        l_q := l_q || l_glue || 'Supplier = ''' || replace(:P1_SUPPLIER, '''', '''''') || '''';
+                        l_glue := ' and ';
+                    end if;
+                    if :P1_STATUS is not null then
+                        l_q := l_q || l_glue || 'Status = ''' || replace(:P1_STATUS, '''', '''''') || '''';
+                        l_glue := ' and ';
+                    end if;
+                    return l_q;
+                end;
+                ```
+        }
+    )
+
+    operation get-purchase-orders (
+        label: GET
+        operation {
+            urlPattern: .
+            httpMethod: get
+            databaseOperation: fetchRows
+        }
+        advanced {
+            fixedPageSize: 500
+        }
+    )
+
+    dataProfile {
+        name: FUSION_PURCHASE_ORDERS
+        rowSelector: items
+    }
+
+    dataProfileColumn order-number (
+        columnName: ORDER_NUMBER
+        source {
+            sequence: 1
+            dataType: varchar2
+            maxLength: 4000
+        }
+        parsing {
+            pathExpression: OrderNumber
+        }
+        advanced {
+            sourceDataType: string
+        }
+    )
+
+    dataProfileColumn order-date (
+        columnName: ORDER_DATE
+        source {
+            sequence: 2
+            dataType: varchar2
+            maxLength: 100
+        }
+        parsing {
+            pathExpression: OrderDate
+        }
+        advanced {
+            sourceDataType: string
+        }
+    )
+
+    dataProfileColumn supplier (
+        columnName: SUPPLIER
+        source {
+            sequence: 3
+            dataType: varchar2
+            maxLength: 4000
+        }
+        parsing {
+            pathExpression: Supplier
+        }
+        advanced {
+            sourceDataType: string
+        }
+    )
+
+    dataProfileColumn status (
+        columnName: STATUS
+        source {
+            sequence: 4
+            dataType: varchar2
+            maxLength: 4000
+        }
+        parsing {
+            pathExpression: Status
+        }
+        advanced {
+            sourceDataType: string
+        }
+    )
+
+    dataProfileColumn procurement-bu (
+        columnName: PROCUREMENT_BU
+        source {
+            sequence: 5
+            dataType: varchar2
+            maxLength: 4000
+        }
+        parsing {
+            pathExpression: ProcurementBU
+        }
+        advanced {
+            sourceDataType: string
+        }
+    )
+
+    dataProfileColumn buyer (
+        columnName: BUYER
+        source {
+            sequence: 6
+            dataType: varchar2
+            maxLength: 4000
+        }
+        parsing {
+            pathExpression: Buyer
+        }
+        advanced {
+            sourceDataType: string
+        }
+    )
+
+    dataProfileColumn currency-code (
+        columnName: CURRENCY_CODE
+        source {
+            sequence: 7
+            dataType: varchar2
+            maxLength: 4000
+        }
+        parsing {
+            pathExpression: CurrencyCode
+        }
+        advanced {
+            sourceDataType: string
+        }
+    )
+
+    dataProfileColumn total (
+        columnName: TOTAL
+        source {
+            sequence: 8
+            dataType: number
+        }
+        parsing {
+            pathExpression: Total
+        }
+        advanced {
+            sourceDataType: number
+        }
+    )
+
+    dataProfileColumn description (
+        columnName: DESCRIPTION
+        source {
+            sequence: 9
+            dataType: varchar2
+            maxLength: 4000
+        }
+        parsing {
+            pathExpression: Description
+        }
+        advanced {
+            sourceDataType: string
+        }
+    )
+)

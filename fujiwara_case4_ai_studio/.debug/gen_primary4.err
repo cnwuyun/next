@@ -1,0 +1,56 @@
+﻿node.exe : (node:33548) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of 
+file:///c:/Users/robin%20wu/.trae-cn/skills/aistudio/scripts/aistudio.js is not specified and it doesn't parse as 
+CommonJS.
+At line:15 char:1098
++ ... studio.js"; & node $ai do-generate-workflow-test --file src/workflows ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:33548) [M...se as CommonJS.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\c:\Users\robin wu\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "ok": false,
+  "error": "Live recording captured an incomplete backend preview for FETCH_ITEMS. The runtime must return complete 
+evidence through debugParams.contextSize before ATLAS can compact this response. The supported maximum is 50000 
+characters. ATLAS did not generate or apply synthetic replacement data.",
+  "actionRequired": {
+    "reasonCode": "recording-incomplete",
+    "whatHappened": "The backend returned only an incomplete preview for FETCH_ITEMS. Incomplete evidence cannot be 
+compacted into a trustworthy file-replay fixture.",
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION",
+    "testName": "primary-path",
+    "testFile": "test/workflows/auto_so_pr_from_needs_fusion/primary-path.json",
+    "affectedArtifact": {
+      "kind": "node-response",
+      "nodeCode": "FETCH_ITEMS"
+    },
+    "runtimeContextLimitCharacters": 50000,
+    "observedPreviewBytes": 54133,
+    "whatWasPreserved": [
+      "The accepted observed route and live path binding remain preserved.",
+      "The test data remains pending and no incomplete response was stored."
+    ],
+    "correctiveActions": [
+      {
+        "id": "reduce-source-response",
+        "description": "Narrow the source query or remove fields the workflow does not consume, then record again."
+      },
+      {
+        "id": "use-live-mode",
+        "description": "Run the test in live mode when a deterministic file-replay fixture is not required."
+      },
+      {
+        "id": "request-synthetic-replay",
+        "description": "Ask the user whether to create intentionally synthetic model-generated replay data. A 
+suggestion is not authorization, and the resulting fixture is not a completed live recording.",
+        "requiresUserAuthorization": true
+      }
+    ],
+    "suggestedUserPrompt": "Display only; this text is not authorization: Use intentionally synthetic model-generated 
+replay data for the required recordable artifacts in AUTO_SO_PR_FROM_NEEDS_FUSION/primary-path, preserve the current 
+input, assertions, and judge contract, and do not use the incomplete backend preview.",
+    "automaticActionTaken": false
+  }
+}

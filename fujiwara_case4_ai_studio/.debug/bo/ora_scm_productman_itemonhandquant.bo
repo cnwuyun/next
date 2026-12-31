@@ -1,0 +1,72 @@
+{
+  "supportedObjectId": "100002754356164",
+  "$context": {
+    "etag": "1"
+  },
+  "name": "Item on Hand Quantity",
+  "description": "This provides the inventory on hand balance for an item and organization.",
+  "objectCode": "ORA_SCM_PRODUCTMAN_ITEMONHANDQUANT",
+  "family": "SCM",
+  "product": "PRODUCT_MANAGEMENT",
+  "objectSource": "ADF_BC",
+  "restResourcePath": "/fscmRestApi/resources/11.13.18.05/inventoryOnhandBalances",
+  "restResourceIdentifier": "-1",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "getall_onhandQuantityDetails",
+        "description": "Retrieves the total on hand quantity of an item across all the locations in an org for an item.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/inventoryOnhandBalances?q=OrganizationId='{OrgId}'%20AND%20InventoryItemId='{ItemId}'%20AND%20SummaryLevel='Organization'&onlyData=true",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "OrgId",
+            "dataType": "string",
+            "description": "Unique identifier of the organization",
+            "id": 2,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "ItemId",
+            "dataType": "string",
+            "description": "Unique identifier of the item.",
+            "id": 3,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "PrimaryUOMCode",
+            "dataType": "string",
+            "description": "Primary Unit of Measure of the item.",
+            "id": 4,
+            "isToken": false,
+            "defaultValue": ""
+          },
+          {
+            "name": "PrimaryQuantity",
+            "dataType": "number",
+            "description": "Total Quantity on hand based on the primary unit of measure",
+            "id": 5,
+            "isToken": false,
+            "defaultValue": ""
+          }
+        ]
+      }
+    ]
+  }
+}

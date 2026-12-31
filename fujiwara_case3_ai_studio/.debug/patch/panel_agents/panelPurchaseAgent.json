@@ -1,0 +1,1 @@
+{"agentKey": "panelPurchaseAgent", "agentCode": "FORECAST_PANEL_PURCHASE_REQUESTS", "config": {"name": "購買申請 アドバイザー", "includeInSummary": true, "includeInActions": true, "includeInCommunications": true, "useDraftWorkflowWhileDeveloping": true, "displayWidgetList": ["ORA_LAYOUT_MULTIRECORD"]}}

@@ -1,0 +1,141 @@
+{
+  "testName": "primary-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "primary-path",
+    "kind": "primary-path",
+    "intent": "Verify the primary workflow path and final output."
+  },
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T03:18:18.076Z",
+    "userPrompt": "顧客ニーズから販売注文ドラフトと、在庫不足分の購買申請ドラフト（仕入先ごと）が生成されることを検証する。",
+    "modelNotes": "一次経路（在庫不足あり・複数仕入先）を検証する。mock マスタは参照アプリのシード値。"
+  },
+  "input": {
+    "message": "関西モビリティシステムズ向けに、CMOSイメージセンサー 8MP を 2500個、高周波コネクタを 12000個、希望納期 2027-02-15 で販売注文を起票してください。在庫が足りない分は購買申請もお願いします。"
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_needs",
+        "name": "EXTRACT_NEEDS executes",
+        "nodeCode": "EXTRACT_NEEDS"
+      },
+      {
+        "id": "path-must-execute-match_products",
+        "name": "MATCH_PRODUCTS executes",
+        "nodeCode": "MATCH_PRODUCTS"
+      },
+      {
+        "id": "path-must-execute-check_needs",
+        "name": "CHECK_NEEDS executes",
+        "nodeCode": "CHECK_NEEDS"
+      },
+      {
+        "id": "path-must-execute-create_sales_order",
+        "name": "CREATE_SALES_ORDER executes",
+        "nodeCode": "CREATE_SALES_ORDER"
+      },
+      {
+        "id": "path-must-execute-check_shortage",
+        "name": "CHECK_SHORTAGE executes",
+        "nodeCode": "CHECK_SHORTAGE"
+      },
+      {
+        "id": "path-must-execute-create_purchase_requests",
+        "name": "CREATE_PURCHASE_REQUESTS executes",
+        "nodeCode": "CREATE_PURCHASE_REQUESTS"
+      },
+      {
+        "id": "path-must-execute-report_result",
+        "name": "REPORT_RESULT executes",
+        "nodeCode": "REPORT_RESULT"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-report_issues",
+        "name": "REPORT_ISSUES does not execute",
+        "nodeCode": "REPORT_ISSUES"
+      },
+      {
+        "id": "path-must-not-execute-report_no_shortage",
+        "name": "REPORT_NO_SHORTAGE does not execute",
+        "nodeCode": "REPORT_NO_SHORTAGE"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "販売注文ドラフト（注文番号・顧客名・明細・金額・下書き状態）と、在庫不足分を仕入先ごとにまとめた購買申請ドラフト2件が、日本語の業務レポートとして示される。",
+    "rubric": [
+      {
+        "id": "sales-order-summary",
+        "name": "販売注文の要約が正しい",
+        "criterion": "販売注文番号、顧客名（関西モビリティシステムズ）、注文日、希望納期、通貨JPY、明細件数2件、合計金額、ステータスが下書きであることが示されている。"
+      },
+      {
+        "id": "sales-order-lines",
+        "name": "販売注文明細が表で示されている",
+        "criterion": "CMOSイメージセンサー 8MP（2,500個、引当可能在庫700、不足1,800）と高周波コネクタ（12,000個、引当可能在庫7,800、不足4,200）が表形式で示されている。"
+      },
+      {
+        "id": "purchase-requests-per-supplier",
+        "name": "仕入先ごとの購買申請が示されている",
+        "criterion": "東都セミコンダクター（S-001）と上海微電子部品（S-002）の2件の購買申請ドラフトが、申請番号・数量・仕入単価・金額・下書き状態とともに示されている。"
+      },
+      {
+        "id": "shortage-rationale",
+        "name": "不足数の根拠が説明されている",
+        "criterion": "不足数が『今回注文数量 − 引当可能在庫 − 発注残』で算出されたことが説明されている。"
+      },
+      {
+        "id": "next-actions",
+        "name": "次のアクションが示されている",
+        "criterion": "作成物は下書きであり担当者が確定する必要があることと、次に取るべきアクションが1〜2行で示されている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "primary-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_RESULT"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_RESULT"
+      ],
+      "contractHash": "a0c610054b3c0f99"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generatedAt": "2026-12-30T02:00:00.000Z",
+    "generationPrompt": "在庫不足が発生し、2社の仕入先に購買申請が分かれる一次経路シナリオ。",
+    "nodes": {}
+  },
+  "pathBinding": {
+    "derivedFrom": "live_execution",
+    "pathSource": "observed",
+    "inputHash": "b255dd2695dc87e7",
+    "workflowDefinitionHash": "c64596e25678b9aa",
+    "observedAt": "2026-12-30T03:20:51.532Z",
+    "observedTerminalNodeCode": "REPORT_RESULT",
+    "workflowStatus": "DRAFT",
+    "workflowVersion": 94533519
+  }
+}

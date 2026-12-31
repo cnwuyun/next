@@ -1,0 +1,1 @@
+{"agentKey": "panelSalesOrdersAgent", "agentCode": "FORECAST_PANEL_SALES_ORDERS", "config": {"name": "販売注文 アドバイザー", "includeInSummary": true, "includeInActions": true, "includeInCommunications": true, "useDraftWorkflowWhileDeveloping": true, "displayWidgetList": ["ORA_LAYOUT_MULTIRECORD"]}}

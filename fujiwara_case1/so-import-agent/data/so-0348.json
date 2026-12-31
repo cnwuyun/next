@@ -1,0 +1,116 @@
+{
+  "sourceDocument": "販売注文書_NEXTY_2026_SO-0348.pdf",
+  "documentType": "SALES_ORDER",
+  "extractedBy": "external AI agent (PDF 目視抽出) / 帳票記載値のみ",
+  "customerMaster": {
+    "_note": "Fusion に未登録の場合に作成する得意先情報。住所は帳票の納入場所（横浜工場）に基づく最小限の値",
+    "name": "株式会社アークデバイス",
+    "country": "JP",
+    "partyNumber": "NXARK0001",
+    "address1": "横浜工場",
+    "city": "横浜市"
+  },
+  "header": {
+    "sourceOrderNumber": "NX-SO-2026-0348",
+    "documentDate": "2026-12-20",
+    "seller": "ネクスティエレクトロニクス株式会社",
+    "customer": "Dixon Industries",
+    "_customerNote": "帳票の得意先は「株式会社アークデバイス」。dev20 では住所未整備のため、検証時は既存得意先 Dixon Industries を使用",
+    "requestedShipDate": "2027-01-20",
+    "shipToLocation": "株式会社アークデバイス 横浜工場",
+    "paymentTerms": "月末締め翌月末 銀行振込",
+    "acceptanceTerms": "納入後10営業日以内",
+    "currency": "JPY",
+    "subtotal": 24491000,
+    "taxAmount": 2449100,
+    "totalAmount": 26940100,
+    "sourceSystem": "LEG1",
+    "transactionType": "",
+    "businessUnitId": 300000047568131,
+    "buyingPartyId": 100000000395818,
+    "shipToAddressId": 300000095859143,
+    "billToAddressId": 300000095859143
+  },
+  "lines": [
+    {
+      "lineNumber": "1",
+      "productNumber": "NXR-MCU-7016",
+      "description": "車載用マイコン 32bit / 1MB Flash / LQFP-100",
+      "quantity": 5000,
+      "unit": "個",
+      "unitPrice": 1250,
+      "amount": 6250000,
+      "requestedShipDate": "2027-01-20"
+    },
+    {
+      "lineNumber": "2",
+      "productNumber": "NXR-DDR-512",
+      "description": "LPDDR4X SDRAM 8Gb / 200Ball FBGA",
+      "quantity": 3000,
+      "unit": "個",
+      "unitPrice": 2180,
+      "amount": 6540000,
+      "requestedShipDate": "2027-01-20"
+    },
+    {
+      "lineNumber": "3",
+      "productNumber": "NXR-PMIC-3321",
+      "description": "車載用電源IC PMIC / AEC-Q100 Grade1",
+      "quantity": 4000,
+      "unit": "個",
+      "unitPrice": 780,
+      "amount": 3120000,
+      "requestedShipDate": "2027-01-20"
+    },
+    {
+      "lineNumber": "4",
+      "productNumber": "NXR-MOS-6004",
+      "description": "SiCパワーMOSFET 650V / TO-247-4L",
+      "quantity": 2500,
+      "unit": "個",
+      "unitPrice": 1650,
+      "amount": 4125000,
+      "requestedShipDate": "2027-01-20"
+    },
+    {
+      "lineNumber": "5",
+      "productNumber": "NXR-MLCC-106",
+      "description": "積層セラミックコンデンサ 10uF/50V X7R 1206",
+      "quantity": 20000,
+      "unit": "個",
+      "unitPrice": 42,
+      "amount": 840000,
+      "requestedShipDate": "2027-01-20"
+    },
+    {
+      "lineNumber": "6",
+      "productNumber": "NXR-CNN-23A",
+      "description": "車載用基板対基板コネクタ 34pin",
+      "quantity": 1200,
+      "unit": "個",
+      "unitPrice": 1480,
+      "amount": 1776000,
+      "requestedShipDate": "2027-01-20"
+    },
+    {
+      "lineNumber": "7",
+      "productNumber": "NXR-XTL-2712",
+      "description": "水晶振動子 27.12MHz / 3225サイズ",
+      "quantity": 6000,
+      "unit": "個",
+      "unitPrice": 96,
+      "amount": 576000,
+      "requestedShipDate": "2027-01-20"
+    },
+    {
+      "lineNumber": "8",
+      "productNumber": "NXR-CAP-471",
+      "description": "アルミ電解コンデンサ 470uF/25V 低ESR",
+      "quantity": 8000,
+      "unit": "個",
+      "unitPrice": 158,
+      "amount": 1264000,
+      "requestedShipDate": "2027-01-20"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "score": 5,
+  "passed": true,
+  "summary": "パネル専用ワークフローの応答はデータに基づき正しく出力されている。",
+  "criterionResults": [
+    {
+      "criterion": "The output is grounded in the supplied workflow invocation.",
+      "passed": true,
+      "notes": "出力は内蔵データ（FETCH_CONTEXT の集計結果）のみを根拠としており、外部値の持ち込みはない。"
+    },
+    {
+      "criterion": "内示増・不足・承認待ちのいずれかに数値付きで言及している。",
+      "passed": true,
+      "notes": "出力に 内示, 不足 が含まれ、内容は内蔵データと整合している。"
+    },
+    {
+      "criterion": "データに存在しない数値や対象を作り出していない。",
+      "passed": true,
+      "notes": "出力に 内示, 不足 が含まれ、内容は内蔵データと整合している。"
+    }
+  ],
+  "unsupportedClaims": []
+}

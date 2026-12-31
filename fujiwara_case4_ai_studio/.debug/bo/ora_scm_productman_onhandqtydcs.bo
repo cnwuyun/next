@@ -1,0 +1,95 @@
+{
+  "supportedObjectId": "300000318325079",
+  "$context": {
+    "etag": "1"
+  },
+  "name": "Get Item On Hand",
+  "description": "On Hand Qty Details for a given Item",
+  "objectCode": "ORA_SCM_PRODUCTMAN_ONHANDQTYDCS",
+  "family": "SCM",
+  "product": "PRODUCT_MANAGEMENT",
+  "objectSource": "ADF_BC",
+  "restResourcePath": "/fscmRestApi/resources/11.13.18.05/onhandQuantityDetails",
+  "restResourceIdentifier": "-1",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "getall_onhandQuantityDetails",
+        "description": "Get all details",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/onhandQuantityDetails?q=InventoryItemId='{ItemId}' ",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "ItemId",
+            "dataType": "string",
+            "description": "Item Id",
+            "id": 2,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "dataType": "string",
+            "description": "Name of the inventory item.",
+            "id": 3,
+            "isToken": false,
+            "name": "ItemNumber"
+          },
+          {
+            "dataType": "number",
+            "description": "On-hand quantity for the item.",
+            "id": 7,
+            "isToken": false,
+            "name": "OnhandQuantity"
+          },
+          {
+            "dataType": "string",
+            "description": "Abbreviation that identifies the primary unit of measure.",
+            "id": 20,
+            "isToken": false,
+            "name": "PrimaryUOMCode"
+          },
+          {
+            "dataType": "string",
+            "description": "Abbreviation that identifies the secondary unit of measure.",
+            "id": 21,
+            "isToken": false,
+            "name": "SecondaryUOMCode"
+          },
+          {
+            "dataType": "string",
+            "description": "Lot number of the inventory item.",
+            "id": 6,
+            "isToken": false,
+            "name": "LotNumber"
+          },
+          {
+            "dataType": "string",
+            "description": "Name of the subinventory.",
+            "id": 4,
+            "isToken": false,
+            "name": "SubinventoryCode"
+          },
+          {
+            "dataType": "string",
+            "description": "Name of the organization.",
+            "id": 1,
+            "isToken": false,
+            "name": "OrganizationCode"
+          }
+        ]
+      }
+    ]
+  }
+}

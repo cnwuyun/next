@@ -1,0 +1,1 @@
+{"actionId": "act_reflect_forecast", "displayName": "内示を反映して販売計画を更新", "description": "選択した内示増を販売計画へ反映する内容を確認のうえ確定します。", "onInvokeSteps": [{"id": "step_reflect_forecast", "type": "agentCommand", "params": {"sendPayloadAsContext": true}}]}

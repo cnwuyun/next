@@ -1,0 +1,19 @@
+{
+  "name": "so-import-agent",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fusion 外で動作する販売注文取込エージェント。Basic 認証で Fusion Order Hub REST API を直接呼び出す。",
+  "bin": {
+    "so-import": "./src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node src/cli.mjs validate",
+    "preview": "node src/cli.mjs preview",
+    "register": "node src/cli.mjs register",
+    "readback": "node src/cli.mjs readback"
+  }
+}

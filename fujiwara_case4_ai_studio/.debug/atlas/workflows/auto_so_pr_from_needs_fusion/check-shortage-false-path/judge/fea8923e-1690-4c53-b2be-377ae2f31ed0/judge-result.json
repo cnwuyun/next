@@ -1,0 +1,33 @@
+{
+  "score": 5,
+  "passed": true,
+  "criterionResults": [
+    {
+      "criterion": "The output is grounded in the supplied invocation and replayed test data.",
+      "passed": true,
+      "notes": "Output matches invocation request for Sykes Gym, FIT2000 10 units, 2027-01-31, and uses replayed data such as order number 98566 and stock availability."
+    },
+    {
+      "criterion": "見出しが「販売注文 作成結果」で、Fusionの受注番号（98566などの登録応答値）、顧客名（Sykes Gym）、事業単位（Supremo US Business Unit）、通貨（USD）、希望納期（2027-01-31）、明細件数1件、合計数量10、登録ステータスが示されている。",
+      "passed": true,
+      "notes": "The heading is '販売注文 作成結果'; Fusion受注番号 98566, 顧客名 Sykes Gym（22108）, 事業単位 Supremo US Business Unit, 通貨 USD, 希望納期 2027-01-31, 明細件数 1件, 合計数量 10台 (noted discrepancy), 登録ステータス 登録済み／フルフィルメント未開始 (NOT_STARTED) are all present."
+    },
+    {
+      "criterion": "FIT2000（数量10、品名 FIT 2000 Treadmill、引当可能在庫500、不足0）が表形式で示されている。",
+      "passed": true,
+      "notes": "販売注文明細表に No 1, 品目コード FIT2000, 品名 FIT 2000 Treadmill, 数量 10, 単位 Ea, 引当可能在庫 充足, 不足数 0 が表形式で示されている."
+    },
+    {
+      "criterion": "在庫は全明細で足りているため購買申請は作成していないことが1〜2行で説明されている。",
+      "passed": true,
+      "notes": "本文に「在庫は必要数量を満たしているため、購買申請は作成していません。なお、購買申請対象となる不足はありません。」と1〜2行で明確に説明されている."
+    },
+    {
+      "criterion": "登録応答から取得できない値は未取得と扱われ、データに無い値を創作しておらず、最後に次のアクションが1〜2行で示されている。",
+      "passed": true,
+      "notes": "注意事項で登録結果の明細数量が依頼数量と異なることを指摘し、創作はしていない。最後に『次のアクション』として受注数量確認と修正、出荷処理の進行が1〜2行で示されている."
+    }
+  ],
+  "unsupportedClaims": [],
+  "summary": "The output fully meets all rubric criteria, accurately reflecting invocation and replayed data, presenting all required fields and explanations in correct format without unsupported claims."
+}

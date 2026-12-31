@@ -1,0 +1,80 @@
+Args schema (--args JSON):
+  {
+    "type": "object",
+    "properties": {
+      "agentKey": {
+        "type": "string",
+        "description": "New agent key (object key under appConfig.agents)."
+      },
+      "agentCode": {
+        "type": "string",
+        "description": "Agent team/workflow code to assign to this agent (stored as agents[agentKey].agent)."
+      },
+      "config": {
+        "type": "object",
+        "description": "Optional additional agent configuration fields.",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "activeExpression": {
+            "type": "string"
+          },
+          "displayPrompt": {
+            "type": "string"
+          },
+          "summaryPrompt": {
+            "type": "string"
+          },
+          "actionsPrompt": {
+            "type": "string"
+          },
+          "includeInSummary": {
+            "type": "boolean"
+          },
+          "includeInActions": {
+            "type": "boolean"
+          },
+          "includeInCommunications": {
+            "type": "boolean"
+          },
+          "useDraftWorkflowWhileDeveloping": {
+            "type": "boolean"
+          },
+          "panels": {
+            "type": "array",
+            "description": "Optional list of additional panels for this agent.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "heading": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "displayWidgetList": {
+            "type": "array",
+            "description": "Optional list of allowed display widget ids for this agent.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "agentKey",
+      "agentCode"
+    ],
+    "additionalProperties": false
+  }
+
+Examples:
+  aistudio do-add-agent --file src/apps/example_app.app --args '{"agentKey":"agent_1","agentCode":"MY_AGENT"}' --dry-run

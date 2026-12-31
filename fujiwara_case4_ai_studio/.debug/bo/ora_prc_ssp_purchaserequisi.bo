@@ -1,0 +1,1150 @@
+{
+  "supportedObjectId": "100002754356023",
+  "$context": {
+    "etag": "1"
+  },
+  "name": "Purchase Requisitions",
+  "description": "This business object returns details on requisitions.",
+  "objectCode": "ORA_PRC_SSP_PURCHASEREQUISI",
+  "family": "PRC",
+  "product": "SSP",
+  "objectSource": "ADF_BC",
+  "restResourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions",
+  "restResourceIdentifier": "-1",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "get_requisition_summary",
+        "description": "Retrieves a requisition-level summary, including active line count, related purchase orders, buyer information, and other aggregated attributes.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{requisitionHeaderId}/child/summaryAttributes?finder={finder}&onlyData=true&fields={fields}",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "requisitionHeaderId",
+            "dataType": "string",
+            "description": "Unique identifier of the purchase requisition",
+            "id": 2,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "finder",
+            "dataType": "string",
+            "description": "Finder name, for example OrdersAndBuyersSummaryFinder for retrieve orders and buyers of requisition.",
+            "id": 3,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "fields",
+            "dataType": "string",
+            "description": "This parameter filters the resource fields. Only the specified fields are returned, which means that if no fields are specified, no fields are returned (useful to get only the links).",
+            "id": 4,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "This example response shows aggregated order and buyer summary information for a specific purchase requisition.",
+            "query": {
+              "items": [
+                {
+                  "RequisitionHeaderId": 300100652740832,
+                  "ActiveLineCount": 2,
+                  "PurchaseOrderCount": 1,
+                  "BuyerCount": 1,
+                  "PurchaseOrder": "1005761",
+                  "Buyer": "Patric",
+                  "BuyerId": 300100010203040,
+                  "POHeaderId": 300100652740900
+                }
+              ],
+              "count": 1,
+              "hasMore": false,
+              "limit": 25,
+              "offset": 0,
+              "links": []
+            }
+          }
+        ]
+      },
+      {
+        "name": "get_purchase_requisitions",
+        "description": "Searches purchase requisitions using flexible query criteria, optional fields or child expansion, sorting, and result limits.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions?q={q}&expand={expand}&fields={fields}&onlyData=true&orderBy={orderBy}&limit={limit}",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "q",
+            "dataType": "string",
+            "description": "This query parameter defines the where clause. The resource collection will be queried using the provided expressions.",
+            "id": 7,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "expand",
+            "dataType": "string",
+            "description": "Use this optional query parameter to include specified child resources directly in the purchase requisition response instead of just links. Provide one or more child names separated by commas, or use \"all\" to expand all children. Nested children can be specified using dot notation.",
+            "id": 8,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "fields",
+            "dataType": "string",
+            "description": "Specifies which fields to include in the response for purchase requisitions. Use this parameter to filter and return only the desired attributes, including nested child fields, when retrieving requisition details. It cannot be combined with the expand parameter and is optional.",
+            "id": 9,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "orderBy",
+            "dataType": "string",
+            "description": "This parameter orders a resource collection based on the specified fields. The parameter value is a comma-separated string of attribute names, each optionally followed by a colon and \"asc\" or \"desc\".  Specify \"asc\" for ascending and \"desc\" for descending. The default value is \"asc\".  For example, ?orderBy=field1:asc,field2:desc",
+            "id": 10,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "limit",
+            "dataType": "string",
+            "description": "This parameter restricts the number of resources returned inside the resource collection. If the limit exceeds the resource count then the framework will only return the available resources.",
+            "id": 11,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "This example demonstrates how to retrieve a filtered and sorted list of purchase requisitions using flexible query criteria, with options to limit results and include specific fields or child resources. It illustrates how to customize the response to efficiently access requisition details based on business needs.",
+            "query": {
+              "items": [
+                {
+                  "RequisitionHeaderId": 100000012628794,
+                  "Requisition": "10500337",
+                  "RequisitioningBUId": 204,
+                  "RequisitioningBU": "Vision Operations",
+                  "PreparerId": 100010026864119,
+                  "Preparer": "Rosalinda Fillion",
+                  "PreparerEmail": null,
+                  "Description": "sourcing",
+                  "Justification": null,
+                  "DocumentStatus": "Approved",
+                  "DocumentStatusCode": "APPROVED",
+                  "SubmissionDate": "2009-10-22T00:00:00+00:00",
+                  "ApprovedDate": "2009-10-22T00:00:00+00:00",
+                  "FunctionalCurrencyCode": "USD",
+                  "SoldToLegalEntityId": null,
+                  "SoldToLegalEntity": null,
+                  "FundsStatus": null,
+                  "FundsStatusCode": null,
+                  "InterfaceSourceCode": null,
+                  "InterfaceSourceLineId": null,
+                  "EmergencyPONumber": null,
+                  "ModifyingApproverId": null,
+                  "ModifyingApprover": null,
+                  "ModifyingApproverEmail": null,
+                  "OverridingApproverId": null,
+                  "OverridingApproverPersonNumber": null,
+                  "OverridingApprover": null,
+                  "OverridingApproverEmail": null,
+                  "FundsOverrideApproverId": null,
+                  "FundsOverrideApprover": null,
+                  "FundsOverrideApproverEmail": null,
+                  "ApprovedById": null,
+                  "ApprovedByEmail": null,
+                  "BudgetaryControlEnabledFlag": false,
+                  "EmergencyRequisitionFlag": null,
+                  "ExternallyManagedFlag": null,
+                  "InternalTransferFlag": false,
+                  "FundsChkFailWarnFlag": null,
+                  "CreationDate": "2009-10-13T23:21:58.082+00:00",
+                  "LastUpdateDate": "2015-03-25T23:08:57.121+00:00",
+                  "CreatedBy": "CVRQST01",
+                  "LastUpdatedBy": "ABRAHAM.MASON",
+                  "ActiveRequisitionFlag": false,
+                  "SourceApplicationCode": null,
+                  "HasPendingApprovalLinesFlag": false,
+                  "HasRejectedLinesFlag": false,
+                  "HasReturnedLinesFlag": false,
+                  "HasWithdrawnLinesFlag": false,
+                  "LifecycleStatusCode": null,
+                  "LifecycleStatus": null,
+                  "HasActionRequiredLinesFlag": null,
+                  "IdentificationKey": null,
+                  "LockedByBuyerFlag": false,
+                  "RejectedReason": null,
+                  "RejectedById": null,
+                  "RejectedByDisplayName": null,
+                  "RequisitionLineGroup": "LINES_BEING_PROCESSED",
+                  "InsufficientFundsFlag": false,
+                  "SpecialHandlingTypeCode": null,
+                  "SpecialHandlingType": null,
+                  "TaxationCountryCode": null,
+                  "TaxationCountry": null,
+                  "ConcatDocumentFiscalClassificationCode": null,
+                  "DocumentFiscalClassificationCode": null,
+                  "DocumentFiscalClassification": null,
+                  "TaxAttrsUserOverrideHeaderFlag": null,
+                  "ProcurementCardId": null,
+                  "ProcurementCard": null
+                }
+              ],
+              "count": 1,
+              "hasMore": true,
+              "limit": 1,
+              "offset": 0,
+              "links": [
+                {
+                  "rel": "self",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions",
+                  "name": "purchaseRequisitions",
+                  "kind": "collection"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/initiateApproverCheckout",
+                  "name": "initiateApproverCheckout",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/reassignRequisitions",
+                  "name": "reassignRequisitions",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/returnLines",
+                  "name": "returnLines",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/reassignBuyer",
+                  "name": "reassignBuyer",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/generatePayloadForCreation",
+                  "name": "generatePayloadForCreation",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/replaceRequisitionLine",
+                  "name": "replaceRequisitionLine",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/parseAndValidatePunchoutCart",
+                  "name": "parseAndValidatePunchoutCart",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/suggestCategory",
+                  "name": "suggestCategory",
+                  "kind": "other"
+                }
+              ]
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "get_current_approvers",
+        "description": "Retrieves the current approvers for a purchase requisition.",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{requisitionHeaderId}/action/retrieveCurrentApprovers",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "requisitionHeaderId",
+            "dataType": "string",
+            "description": "Identifies the unique requisition",
+            "id": 14,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/vnd.oracle.adf.action+json"
+        },
+        "sampleQueries": [
+          {
+            "description": "Sample call with a requisitionHeaderId to fetch current approvers",
+            "query": {
+              "requisitionHeaderId": "12345"
+            }
+          }
+        ]
+      },
+      {
+        "name": "get_purchase_requisition_lines",
+        "description": "Fetch the purchase requisition lines data",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{requisitionHeaderId}/child/lines?expand=distributions&fields=LineNumber,RequisitionLineId,ItemDescription,Price,SourceTypeCode,Supplier,SourceOrganization,CurrencyAmount,CurrencyCode,UOM,Quantity,DeliverToAddress,SourceOrganization,CurrencyAmount,CurrencyCode,UOM,Quantity,DeliverToAddress,SourceOrganizationCode,Item,UOMCode,RequestedDeliveryDate,DestinationOrganizationCode,DestinationTypeCode;distributions:RequisitionDistributionId,Quantity&limit=500&onlyData=true&orderBy=LineNumber&totalResults=true",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "requisitionHeaderId",
+            "dataType": "string",
+            "description": "identifies the unique requisition header id",
+            "id": 19,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "This example response shows a collection of purchase requisition lines retrieved by the get_purchase_requisition_lines function, detailing key data such as LineNumber, RequisitionLineId, ItemDescription, SourceTypeCode, SourceOrganization, Quantity, UOM, DeliverToAddress, and associated distributions with RequisitionDistributionId and Quantity. It highlights multiple line items within a requisition, including both internal and external sourcing information.",
+            "query": {
+              "items": [
+                {
+                  "LineNumber": 1,
+                  "RequisitionLineId": 300100663178063,
+                  "ItemDescription": "POR IMT Item1",
+                  "Price": null,
+                  "SourceTypeCode": "INTERNAL",
+                  "Supplier": null,
+                  "SourceOrganization": "Seattle Manufacturing",
+                  "CurrencyAmount": null,
+                  "CurrencyCode": "USD",
+                  "UOM": "Each",
+                  "Quantity": 70,
+                  "DeliverToAddress": "90 fifth Avenue, NEW YORK,NY 10022, NEW YORK, United States",
+                  "distributions": [
+                    {
+                      "RequisitionDistributionId": 300100663178064,
+                      "Quantity": 70
+                    }
+                  ]
+                },
+                {
+                  "LineNumber": 2,
+                  "RequisitionLineId": 300100663178065,
+                  "ItemDescription": "plain item - IMT",
+                  "Price": null,
+                  "SourceTypeCode": "INTERNAL",
+                  "Supplier": null,
+                  "SourceOrganization": "Seattle Manufacturing",
+                  "CurrencyAmount": null,
+                  "CurrencyCode": "USD",
+                  "UOM": "Each",
+                  "Quantity": 70,
+                  "DeliverToAddress": "90 fifth Avenue, NEW YORK,NY 10022, NEW YORK, United States",
+                  "distributions": [
+                    {
+                      "RequisitionDistributionId": 300100663178066,
+                      "Quantity": 70
+                    }
+                  ]
+                },
+                {
+                  "LineNumber": 3,
+                  "RequisitionLineId": 300100663178067,
+                  "ItemDescription": "Item is both internally orderable and purchasable for PORIMTBAT05",
+                  "Price": 52239,
+                  "SourceTypeCode": "EXTERNAL",
+                  "Supplier": null,
+                  "SourceOrganization": null,
+                  "CurrencyAmount": null,
+                  "CurrencyCode": "USD",
+                  "UOM": "Each",
+                  "Quantity": 50,
+                  "DeliverToAddress": "90 fifth Avenue, NEW YORK,NY 10022, NEW YORK, United States",
+                  "distributions": [
+                    {
+                      "RequisitionDistributionId": 300100663178068,
+                      "Quantity": 50
+                    }
+                  ]
+                }
+              ],
+              "totalResults": 3,
+              "count": 3,
+              "hasMore": false,
+              "limit": 500,
+              "offset": 0,
+              "links": [
+                {
+                  "rel": "self",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/300100663178062/child/lines",
+                  "name": "lines",
+                  "kind": "collection"
+                }
+              ]
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "get_max_lineNumber_of_requisition",
+        "description": "Fetch the current maximum linenumber of the requisition",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{requisitionHeaderId}/child/lines?fields=LineNumber&limit=1&onlyData=true&orderBy=LineNumber:desc&totalResults=false",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "requisitionHeaderId",
+            "dataType": "integer",
+            "description": "Unique identifier of the purchase requisition",
+            "id": 22,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "This example response shows the current maximum LineNumber for a specific purchase requisition identified by requisitionHeaderId. It includes a single item with the highest LineNumber value of 3, indicating the latest line entry in the requisition. The response also provides metadata such as count, limit, and navigation links for the requisition lines.",
+            "query": {
+              "items": [
+                {
+                  "LineNumber": 3
+                }
+              ],
+              "count": 1,
+              "hasMore": true,
+              "limit": 1,
+              "offset": 0,
+              "links": [
+                {
+                  "rel": "self",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/300100663178062/child/lines",
+                  "name": "lines",
+                  "kind": "collection"
+                }
+              ]
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "get_requisition_delivery_and_amount_summary",
+        "description": "Search for summary information of a requisition.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{requisitionHeaderId}/child/summaryAttributes?finder=DeliveryAndAmountSummaryFinder&onlyData=true&fields=LineCount,DeliverToLocationCode,DeliverToLocationId,DeliverToOneTimeLocationId,DeliverToOneTimeLocationAddress,RequisitionApprovalAmount,RequisitionTotalAmount,RequisitionNonRecoverableTaxAmount,RequisitionRecoverableTaxAmount,Requester",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "requisitionHeaderId",
+            "dataType": "integer",
+            "description": "Unique identifier of the purchase requisition",
+            "id": 25,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "This example response shows a summary of a single purchase requisition, including key details such as LineCount, DeliverToLocationCode and DeliverToLocationId, RequisitionApprovalAmount, RequisitionTotalAmount, tax amounts, and the Requester. It highlights the delivery location and financial summary for the requisition identified by requisitionHeaderId.",
+            "query": {
+              "items": [
+                {
+                  "LineCount": 3,
+                  "DeliverToLocationCode": "V1- New York City",
+                  "DeliverToLocationId": 204,
+                  "DeliverToOneTimeLocationId": null,
+                  "DeliverToOneTimeLocationAddress": null,
+                  "RequisitionApprovalAmount": 2611950,
+                  "RequisitionTotalAmount": 2611950,
+                  "RequisitionNonRecoverableTaxAmount": 0,
+                  "RequisitionRecoverableTaxAmount": 0,
+                  "Requester": "Erik Kenworthy"
+                }
+              ],
+              "count": 1,
+              "hasMore": false,
+              "limit": 25,
+              "offset": 0,
+              "links": [
+                {
+                  "rel": "self",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/300100663178062/child/summaryAttributes",
+                  "name": "summaryAttributes",
+                  "kind": "collection"
+                }
+              ]
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "patch_purchase_requisition",
+        "description": "Updates attributes for the requisition header",
+        "operationType": "PATCH",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{requisitionHeaderId}",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{\"ActiveRequisitionFlag\":false}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "requisitionHeaderId",
+            "dataType": "integer",
+            "description": "The unique identifier for a purchase requisition",
+            "id": 28,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "This example demonstrates how to update attributes of a purchase requisition header by providing a PATCH request with the requisitionHeaderId. It illustrates modifying specific fields within an existing requisition using the Purchase Requisitions Custom business object.",
+            "query": {
+              "ActiveRequisitionFlag": false
+            },
+            "sampleType": "request"
+          }
+        ]
+      },
+      {
+        "name": "get_active_requisition_in_preferredBU",
+        "description": "Search for Active purchase Requisition in preferred BU",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions?finder=ActiveRequisitionInPreferredBUFinder&onlyData=true&fields=RequisitionHeaderId,Requisition,SourceApplicationCode",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [],
+        "sampleQueries": [
+          {
+            "description": "This example response shows an active purchase requisition in the preferred business unit, including key details such as RequisitionHeaderId, Requisition number, and SourceApplicationCode. It represents a single active requisition record returned by the get_active_requisition_in_preferredBU function.",
+            "query": {
+              "items": [
+                {
+                  "RequisitionHeaderId": 300100663815872,
+                  "Requisition": "JSE-10506440",
+                  "SourceApplicationCode": "AGENT:PR_CREATION_GUIDE"
+                }
+              ],
+              "count": 1,
+              "hasMore": false,
+              "limit": 25,
+              "offset": 0,
+              "links": [
+                {
+                  "rel": "self",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions",
+                  "name": "purchaseRequisitions",
+                  "kind": "collection"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/initiateApproverCheckout",
+                  "name": "initiateApproverCheckout",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/reassignRequisitions",
+                  "name": "reassignRequisitions",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/returnLines",
+                  "name": "returnLines",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/reassignBuyer",
+                  "name": "reassignBuyer",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/generatePayloadForCreation",
+                  "name": "generatePayloadForCreation",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/replaceRequisitionLine",
+                  "name": "replaceRequisitionLine",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/parseAndValidatePunchoutCart",
+                  "name": "parseAndValidatePunchoutCart",
+                  "kind": "other"
+                },
+                {
+                  "rel": "action",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/suggestCategory",
+                  "name": "suggestCategory",
+                  "kind": "other"
+                }
+              ]
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "generate_payload_for_creation_lang",
+        "description": "Generates a payload for purchase requisition creation",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/generatePayloadForCreation",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{payload_body}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "lang",
+            "dataType": "string",
+            "description": "Language",
+            "id": 33,
+            "isToken": true,
+            "location": "header",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "payload_body",
+            "dataType": "string",
+            "description": "Payload to execute custom action to generate requisition",
+            "id": 34,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "Accept-Language": "{lang}",
+          "Content-Type": "application/vnd.oracle.adf.action+json"
+        },
+        "sampleQueries": [
+          {
+            "description": "This example illustrates how to construct a payload for creating a purchase requisition using the generate_payload_for_creation_lang function. It demonstrates the required lang header parameter for language specification and the payload_body parameter containing the requisition details to execute the creation action.",
+            "query": {
+              "PreparerId": 100010026864119,
+              "RequisitioningBUId": 204,
+              "SourceApplicationCode": "PWA",
+              "lines": [
+                {
+                  "distributions": [
+                    {
+                      "BudgetDate": "2026-08-06",
+                      "DistributionNumber": "1",
+                      "Quantity": "1"
+                    }
+                  ],
+                  "RequisitionLineSource": "NONCATALOG",
+                  "DestinationOrganizationId": 204,
+                  "RequesterId": 100010026864191,
+                  "DestinationTypeCode": "EXPENSE",
+                  "RequestedDeliveryDate": "2026-08-13",
+                  "LineTypeId": "1",
+                  "SourceTypeCode": "EXTERNAL",
+                  "DeliverToLocationId": 204,
+                  "ItemDescription": "Test Non catalog item",
+                  "CategoryId": "1",
+                  "DeliverToCustomerLocationId": null,
+                  "UOMCode": "Ea",
+                  "Quantity": "1",
+                  "Price": "200",
+                  "CurrencyCode": "USD",
+                  "SupplierItemNumber": null,
+                  "NoteToSupplier": "Account number",
+                  "DFF": [
+                    {}
+                  ]
+                }
+              ]
+            },
+            "sampleType": "request"
+          }
+        ]
+      },
+      {
+        "name": "submit_purchase_requisition",
+        "description": "Calculates the recoverable and non-recoverable tax and derives the charge account for a requisition.",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{requisitionHeaderId}/action/submitRequisition",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "requisitionHeaderId",
+            "dataType": "integer",
+            "description": "The unique identifier for a purchase requisition",
+            "id": 39,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "content-type": "application/vnd.oracle.adf.action+json"
+        },
+        "sampleQueries": [
+          {
+            "description": "Submit requisition 12345",
+            "query": {}
+          }
+        ]
+      },
+      {
+        "name": "generate_payload_for_creation",
+        "description": "Generates a payload for purchase requisition creation",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/action/generatePayloadForCreation",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{payload_body}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "payload_body",
+            "dataType": "string",
+            "description": "Payload to execute custom action to generate requisition",
+            "id": 43,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "Content-Type": "application/vnd.oracle.adf.action+json"
+        },
+        "sampleQueries": [
+          {
+            "description": "This example payload demonstrates the data structure used to create a purchase requisition, including key entities such as PreparerId, RequisitioningBUId, and SourceApplicationCode. It features a collection of requisition lines with details like ItemDescription, Quantity, Price, and delivery information, along with distribution data specifying BudgetDate and DistributionNumber.",
+            "query": {
+              "PreparerId": 100010026864119,
+              "RequisitioningBUId": 204,
+              "SourceApplicationCode": "PWA",
+              "lines": [
+                {
+                  "distributions": [
+                    {
+                      "BudgetDate": "2026-08-06",
+                      "DistributionNumber": "1",
+                      "Quantity": "1"
+                    }
+                  ],
+                  "RequisitionLineSource": "NONCATALOG",
+                  "DestinationOrganizationId": 204,
+                  "RequesterId": 100010026864191,
+                  "DestinationTypeCode": "EXPENSE",
+                  "RequestedDeliveryDate": "2026-08-13",
+                  "LineTypeId": "1",
+                  "SourceTypeCode": "EXTERNAL",
+                  "DeliverToLocationId": 204,
+                  "ItemDescription": "Test Non catalog item",
+                  "CategoryId": "1",
+                  "DeliverToCustomerLocationId": null,
+                  "UOMCode": "Ea",
+                  "Quantity": "1",
+                  "Price": "200",
+                  "CurrencyCode": "USD",
+                  "SupplierItemNumber": null,
+                  "NoteToSupplier": "Account number",
+                  "DFF": [
+                    {}
+                  ]
+                }
+              ]
+            },
+            "sampleType": "request"
+          }
+        ]
+      },
+      {
+        "name": "calculate_tax_and_derive_charge_account",
+        "description": "Calculates the recoverable and non-recoverable tax and derives the charge account for a requisition.",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{requisitionHeaderId}/action/calculateTaxAndAccounting",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "requisitionHeaderId",
+            "dataType": "integer",
+            "description": "The unique identifier for a purchase requisition",
+            "id": 47,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "content-type": "application/vnd.oracle.adf.action+json"
+        },
+        "sampleQueries": [
+          {
+            "description": "Calculate tax and derive charge account for requisition 12345",
+            "query": {}
+          }
+        ]
+      },
+      {
+        "name": "create_purchase_requisition",
+        "description": "Creates a purchase requisition.",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{payload_body}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "payload_body",
+            "dataType": "string",
+            "description": "Payload to create a requisition",
+            "id": 51,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "This example payload demonstrates creating a purchase requisition with key details such as PreparerId, RequisitioningBUId, and SourceApplicationCode, including a single requisition line that specifies item description, quantity, price, delivery information, and budget distribution. It highlights the main entities involved in the requisition process, such as requester, destination organization, and line-level attributes like RequisitionLineSource and CategoryId.",
+            "query": {
+              "PreparerId": 100010026864119,
+              "RequisitioningBUId": 204,
+              "SourceApplicationCode": "PWA",
+              "lines": [
+                {
+                  "distributions": [
+                    {
+                      "BudgetDate": "2026-08-06",
+                      "DistributionNumber": "1",
+                      "Quantity": "1"
+                    }
+                  ],
+                  "RequisitionLineSource": "NONCATALOG",
+                  "DestinationOrganizationId": 204,
+                  "RequesterId": 100010026864191,
+                  "DestinationTypeCode": "EXPENSE",
+                  "RequestedDeliveryDate": "2026-08-13",
+                  "LineTypeId": "1",
+                  "SourceTypeCode": "EXTERNAL",
+                  "DeliverToLocationId": 204,
+                  "ItemDescription": "Test Non catalog item",
+                  "CategoryId": "1",
+                  "DeliverToCustomerLocationId": null,
+                  "UOMCode": "Ea",
+                  "Quantity": "1",
+                  "Price": "200",
+                  "CurrencyCode": "USD",
+                  "SupplierItemNumber": null,
+                  "NoteToSupplier": "Account number",
+                  "DFF": [
+                    {}
+                  ]
+                }
+              ]
+            },
+            "sampleType": "request"
+          }
+        ]
+      },
+      {
+        "name": "get_purchaseRequisitionsByRequisition",
+        "description": "Search for Purchase Requisitions by Requisition Number",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions?q=Requisition='{requisitionNumber}'&expand=all&fields=RequisitionHeaderId,Requisition,Preparer,DocumentStatus,LifecycleStatus,RejectedByDisplayName,RequisitioningBU,Description,Justification,SubmissionDate;lines:LineType,LineStatusDisplayValue,Amount,RequesterDisplayName,AssignedBuyerDisplayName,PurchaseOrder,ProcurementBU,TransferOrder,ActionRequired,LineNumber,CategoryName,ItemDescription,CurrencyCode,CurrencyAmount,Supplier,UnitPrice,Quantity;&onlyData=true",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "requisitionNumber",
+            "dataType": "string",
+            "description": "Requisition Number",
+            "id": 54,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "Get purchase requisition details with RequisitionNumber 123",
+            "query": {
+              "requisitionNumber": 123
+            }
+          }
+        ]
+      },
+      {
+        "name": "get_purchaseRequisitionsByPreparer",
+        "description": "Search for Purchase Requisitions by Preparer",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions?q=Preparer={preparerName}&expand=all&fields=RequisitionHeaderId,Requisition,Preparer,DocumentStatus,LifecycleStatus,RejectedByDisplayName,RequisitioningBU,Description,Justification,SubmissionDate;lines:LineType,LineStatusDisplayValue,Amount,RequesterDisplayName,AssignedBuyerDisplayName,PurchaseOrder,ProcurementBU,TransferOrder,ActionRequired,LineNumber,CategoryName,ItemDescription,CurrencyCode,CurrencyAmount,Supplier,UnitPrice,Quantity;&onlyData=true&orderBy=CreationDate:desc&limit=25",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "preparerName",
+            "dataType": "string",
+            "description": "Preparer Name",
+            "id": 57,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "Get purchase requisitions with Preparer Jen Jones",
+            "query": {
+              "Preparer": "Jen Jones"
+            }
+          }
+        ]
+      },
+      {
+        "name": "get_purchaseRequisitionsByHeaderId",
+        "description": "Search for Purchase Requisitions by Requisition Header Id",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{purchaseRequisitions_Id}?expand=all&fields=RequisitionHeaderId,Requisition,Preparer,DocumentStatus,LifecycleStatus,RejectedByDisplayName,RequisitioningBU,Description,Justification,SubmissionDate;lines:LineType,LineStatusDisplayValue,Amount,RequesterDisplayName,AssignedBuyerDisplayName,PurchaseOrder,ProcurementBU,TransferOrder,ActionRequired,LineNumber,CategoryName,ItemDescription,CurrencyCode,CurrencyAmount,Supplier,UnitPrice,Quantity;&onlyData=true",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "purchaseRequisitions_Id",
+            "dataType": "string",
+            "description": "Purchase Requisition Id",
+            "id": 60,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "Get all lines for purchaseRequisitions_Id",
+            "query": {
+              "purchaseRequisitions_Id": 123456
+            }
+          }
+        ]
+      },
+      {
+        "name": "get_summaryAttributes",
+        "description": "Retrieves summary attributes for purchase requisitions, providing an overview of key requisition details from the Purchase Requisitions Custom business object.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/purchaseRequisitions/{RequisitionHeaderId}/child/summaryAttributes?fields={fields}&finder={finder}&onlyData=true",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "RequisitionHeaderId",
+            "dataType": "string",
+            "description": "Specifies the unique identifier of the purchase requisition header to retrieve summary details. This required parameter is used as an input token in the request path to identify the specific requisition.",
+            "id": 63,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "fields",
+            "dataType": "string",
+            "description": "Specifies the summary attributes to retrieve for the selected purchase requisition. This required query parameter controls which fields are included in the response and must be provided to define the data returned by the get_summaryAttributes function.",
+            "id": 64,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": "RequisitionApprovalAmount%2CRequisitionNonRecoverableTaxAmount%2CChargeAccount%2CDeliverToLocationCode%2CDeliverToLocationId%2CRequestedDeliveryDate%2CChargeToSingleAccountFlag%2CDeliverToSingleLocationFlag%2CSameRequestedDeliveryDateFlag%2CLineCount%2CRequisitionTotalAmount%2CDeliverToOneTimeLocationId%2CDeliverToOneTimeLocationAddress%2CProjectCostingDetailsCode%2CProjectId%2CProjectNumber%2CProjectName%2CCategoryId%2CSameCategoryIdFlag%2CRequesterId%2CSameRequesterIdFlag%2CDestinationTypeCode%2CSameDestinationTypeCodeFlag%2CSameWorkOrderIdFlag%2CSameWorkOrderOperationIdFlag%2CWorkOrder%2CWorkOrderOperationSequence%2CWorkOrderId%2CWorkOrderOperationId%2CSameDestinationOrganizationIdFlag%2CAccountUserOverrideFlag%2CSameAccountUserOverrideFlag%2CTaskNumber%2CTaskName%2CProjectsInformationAcrossLines%2CRequester%2CSameDestinationSubinventoryFlag%2CHasAllMasterItemsFlag%2CHasOneTimeLocAcrossLinesFlag%2CContainsNoneditableLinesFlag%2CMaximumSequenceNumber%2CSameVendorIdFlag%2CSuggestedBuyerId%2CSuggestedBuyer%2CSameSuggestedBuyerIdFlag%2CPrcBUId%2CSamePrcBUIdFlag%2CSameVendorSiteIdFlag%2CVendorSiteId%2CRequisitionRecoverableTaxAmount"
+          },
+          {
+            "name": "finder",
+            "dataType": "string",
+            "description": "Specifies the search criteria used to filter and identify the summary attributes for the selected purchase requisition. This required query parameter acts as an input token to define which subset of data is retrieved by the get_summaryAttributes function.",
+            "id": 65,
+            "isToken": true,
+            "location": "query",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "This example response from the get_summaryAttributes function shows a summary record for a specific purchase requisition identified by RequisitionHeaderId. It highlights key attributes such as TotalIMTLinesCount and UnprocessedIMTLinesCount, providing an overview of requisition line status and related details within the Purchase Requisitions Custom business object.",
+            "query": {
+              "items": [
+                {
+                  "@context": {
+                    "key": "300100663991938"
+                  },
+                  "RequisitionHeaderId": "300100663991938",
+                  "ActiveLineCount": null,
+                  "PurchaseOrderCount": null,
+                  "TransferOrderCount": null,
+                  "BuyerCount": null,
+                  "PurchaseOrder": null,
+                  "TransferOrder": null,
+                  "Buyer": null,
+                  "BuyerId": null,
+                  "POHeaderId": null,
+                  "TOHeaderId": null,
+                  "LineCount": null,
+                  "DeliverToSingleLocationFlag": null,
+                  "DeliverToLocationCode": null,
+                  "DeliverToLocationId": null,
+                  "DeliverToOneTimeLocationAddress": null,
+                  "DeliverToOneTimeLocationId": null,
+                  "SameRequestedDeliveryDateFlag": null,
+                  "RequestedDeliveryDate": null,
+                  "SameBudgetDateFlag": null,
+                  "BudgetDate": null,
+                  "ChargeToSingleAccountFlag": null,
+                  "ChargeAccount": null,
+                  "ChargeAccountId": null,
+                  "RequisitionTotalAmount": null,
+                  "RequisitionNonRecoverableTaxAmount": null,
+                  "RequisitionRecoverableTaxAmount": null,
+                  "RequisitionApprovalAmount": null,
+                  "OneTimeLocationCountAcrossRequisition": null,
+                  "OneTimeLocationCountAcrossRequisitionLine": null,
+                  "ProjectCostingDetailsCode": null,
+                  "ProjectId": null,
+                  "ProjectNumber": null,
+                  "ProjectName": null,
+                  "CategoryId": null,
+                  "SameCategoryIdFlag": null,
+                  "VendorId": null,
+                  "SameVendorIdFlag": null,
+                  "RequesterId": null,
+                  "Requester": null,
+                  "SameRequesterIdFlag": null,
+                  "SuggestedBuyerId": null,
+                  "SuggestedBuyer": null,
+                  "SameSuggestedBuyerIdFlag": null,
+                  "PrcBUId": null,
+                  "SamePrcBUIdFlag": null,
+                  "DestinationTypeCode": null,
+                  "SameDestinationTypeCodeFlag": null,
+                  "AccountUserOverrideFlag": null,
+                  "SameAccountUserOverrideFlag": null,
+                  "TaskNumber": null,
+                  "TaskName": null,
+                  "ProjectsInformationAcrossLines": null,
+                  "TotalIMTLinesCount": "2",
+                  "UnprocessedIMTLinesCount": "2",
+                  "ContainsNoneditableLinesFlag": null,
+                  "SameDestinationOrganizationIdFlag": null,
+                  "SameDestinationSubinventoryFlag": null,
+                  "HasOneTimeLocAcrossLinesFlag": null,
+                  "HasAllMasterItemsFlag": null,
+                  "MaximumSequenceNumber": null,
+                  "SameVendorSiteIdFlag": null,
+                  "VendorSiteId": null,
+                  "SameWorkOrderIdFlag": null,
+                  "WorkOrderId": null,
+                  "WorkOrder": null,
+                  "SameWorkOrderOperationIdFlag": null,
+                  "WorkOrderOperationId": null,
+                  "WorkOrderOperationSequence": null,
+                  "ImageURL": null
+                }
+              ],
+              "count": 1,
+              "hasMore": false,
+              "limit": 25,
+              "offset": 0,
+              "links": [
+                {
+                  "rel": "self",
+                  "href": "https://cptcpltqy.fusionapps.ocs.oc-test.com:443/fscmRestApi/rest/rv:2cce3ec7-c7ca-4cd1-869e-9e7095c772ee/en/11.13.18.05:9/purchaseRequisitions/300100663991938/child/summaryAttributes",
+                  "name": "summaryAttributes",
+                  "kind": "collection"
+                }
+              ]
+            },
+            "sampleType": "response"
+          }
+        ]
+      }
+    ]
+  }
+}

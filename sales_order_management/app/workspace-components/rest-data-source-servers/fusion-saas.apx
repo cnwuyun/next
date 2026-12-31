@@ -1,0 +1,9 @@
+restDataSourceServer fusion-saas (
+    name: Fusion SaaS
+    advanced {
+        httpsHostName: "fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com"
+    }
+    endpointUrl {
+        url: "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com/"
+    }
+)

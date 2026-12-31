@@ -1,0 +1,1 @@
+{"agentKey": "panelShortageAgent", "agentCode": "FORECAST_PANEL_SHORTAGE_ALERTS", "config": {"name": "在庫不足アラート アドバイザー", "includeInSummary": true, "includeInActions": true, "includeInCommunications": true, "useDraftWorkflowWhileDeveloping": true, "displayWidgetList": ["ORA_LAYOUT_MULTIRECORD"]}}

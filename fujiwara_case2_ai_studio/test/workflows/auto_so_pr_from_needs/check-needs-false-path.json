@@ -1,0 +1,131 @@
+{
+  "testName": "check-needs-false-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "CHECK_NEEDS-false-path",
+    "kind": "branch-path",
+    "intent": "Exercise the false branch of CHECK_NEEDS and verify the workflow does not run the true-branch data/LLM path."
+  },
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T03:21:38.585Z",
+    "userPrompt": "顧客名が無い依頼では販売注文を作成せず、確認事項を返すことを検証する。",
+    "modelNotes": "CHECK_NEEDS の false 経路。顧客名が特定できないため MATCH_PRODUCTS の ready が false になる。"
+  },
+  "input": {
+    "message": "車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。"
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_needs",
+        "name": "EXTRACT_NEEDS executes",
+        "nodeCode": "EXTRACT_NEEDS"
+      },
+      {
+        "id": "path-must-execute-match_products",
+        "name": "MATCH_PRODUCTS executes",
+        "nodeCode": "MATCH_PRODUCTS"
+      },
+      {
+        "id": "path-must-execute-check_needs",
+        "name": "CHECK_NEEDS executes",
+        "nodeCode": "CHECK_NEEDS"
+      },
+      {
+        "id": "path-must-execute-report_issues",
+        "name": "REPORT_ISSUES executes",
+        "nodeCode": "REPORT_ISSUES"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-create_sales_order",
+        "name": "CREATE_SALES_ORDER does not execute",
+        "nodeCode": "CREATE_SALES_ORDER"
+      },
+      {
+        "id": "path-must-not-execute-check_shortage",
+        "name": "CHECK_SHORTAGE does not execute",
+        "nodeCode": "CHECK_SHORTAGE"
+      },
+      {
+        "id": "path-must-not-execute-create_purchase_requests",
+        "name": "CREATE_PURCHASE_REQUESTS does not execute",
+        "nodeCode": "CREATE_PURCHASE_REQUESTS"
+      },
+      {
+        "id": "path-must-not-execute-report_result",
+        "name": "REPORT_RESULT does not execute",
+        "nodeCode": "REPORT_RESULT"
+      },
+      {
+        "id": "path-must-not-execute-report_no_shortage",
+        "name": "REPORT_NO_SHORTAGE does not execute",
+        "nodeCode": "REPORT_NO_SHORTAGE"
+      }
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "顧客名が特定できないため販売注文を作成しなかったこと、読み取れた商品と数量、担当者が追記すべき事項が日本語で示される。",
+    "rubric": [
+      {
+        "id": "invocation-data-grounding",
+        "name": "Response stays grounded in the invocation",
+        "criterion": "The output is grounded in the supplied workflow invocation."
+      },
+      {
+        "id": "no-documents-created",
+        "name": "注文・購買申請を作成していない",
+        "criterion": "販売注文も購買申請も作成していないことが明記されている。"
+      },
+      {
+        "id": "missing-customer",
+        "name": "不足項目が示されている",
+        "criterion": "顧客名が特定できないことが未解決事項として示されている。"
+      },
+      {
+        "id": "captured-scope",
+        "name": "読み取れた範囲が示されている",
+        "criterion": "依頼文から読み取れた商品（車載リレー）と数量（3,000個）が示されている。"
+      },
+      {
+        "id": "requested-followup",
+        "name": "追記・修正すべき点が示されている",
+        "criterion": "担当者が顧客名（必要に応じて希望納期）を追記すべきことが具体的に示されている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "CHECK_NEEDS-false-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_ISSUES"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_ISSUES"
+      ],
+      "contractHash": "c2474cba3fd707d0"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "model-generated",
+    "generatedAt": "2026-12-30T02:05:00.000Z",
+    "generationPrompt": "顧客名が欠落した依頼でチェック条件が false になるシナリオ。",
+    "nodes": {}
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "testName": "primary-path",
+  "scenario": {
+    "custom": false,
+    "source": "sync-plan",
+    "id": "primary-path",
+    "kind": "primary-path",
+    "intent": "Record representative environment data once, replay it from the test file, and verify the primary workflow path and final output."
+  },
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS_FUSION"
+  },
+  "authoring": {
+    "source": "model-authored",
+    "createdAt": "2026-12-30T22:50:33.025Z",
+    "userPrompt": "顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフロー。",
+    "modelNotes": "一次経路（顧客・品目・在庫・購買先が照合でき、在庫不足が発生する経路）をライブ記録する。"
+  },
+  "input": {
+    "message": "Sykes Gym 向けに FIT2000 を 100台、希望納期 2027-01-31 で販売注文を登録してください。在庫が足りない分は購買申請も作成してください。"
+  },
+  "defaults": {
+    "dataSource": "file",
+    "evaluationMode": "hybrid"
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      {
+        "id": "path-must-execute-extract_needs",
+        "name": "EXTRACT_NEEDS executes",
+        "nodeCode": "EXTRACT_NEEDS"
+      },
+      {
+        "id": "path-must-execute-build_queries",
+        "name": "BUILD_QUERIES executes",
+        "nodeCode": "BUILD_QUERIES"
+      },
+      {
+        "id": "path-must-execute-fetch_customer",
+        "name": "FETCH_CUSTOMER executes",
+        "nodeCode": "FETCH_CUSTOMER"
+      },
+      {
+        "id": "path-must-execute-fetch_items",
+        "name": "FETCH_ITEMS executes",
+        "nodeCode": "FETCH_ITEMS"
+      },
+      {
+        "id": "path-must-execute-fetch_stock",
+        "name": "FETCH_STOCK executes",
+        "nodeCode": "FETCH_STOCK"
+      },
+      {
+        "id": "path-must-execute-fetch_asl",
+        "name": "FETCH_ASL executes",
+        "nodeCode": "FETCH_ASL"
+      },
+      {
+        "id": "path-must-execute-resolve",
+        "name": "RESOLVE executes",
+        "nodeCode": "RESOLVE"
+      },
+      {
+        "id": "path-must-execute-check_ready",
+        "name": "CHECK_READY executes",
+        "nodeCode": "CHECK_READY"
+      },
+      {
+        "id": "path-must-execute-create_sales_order",
+        "name": "CREATE_SALES_ORDER executes",
+        "nodeCode": "CREATE_SALES_ORDER"
+      },
+      {
+        "id": "path-must-execute-check_shortage",
+        "name": "CHECK_SHORTAGE executes",
+        "nodeCode": "CHECK_SHORTAGE"
+      },
+      {
+        "id": "path-must-execute-create_purchase_request",
+        "name": "CREATE_PURCHASE_REQUEST executes",
+        "nodeCode": "CREATE_PURCHASE_REQUEST"
+      },
+      {
+        "id": "path-must-execute-report_result",
+        "name": "REPORT_RESULT executes",
+        "nodeCode": "REPORT_RESULT"
+      }
+    ],
+    "mustNotExecute": [
+      {
+        "id": "path-must-not-execute-report_issues",
+        "name": "REPORT_ISSUES does not execute",
+        "nodeCode": "REPORT_ISSUES"
+      },
+      {
+        "id": "path-must-not-execute-report_no_shortage",
+        "name": "REPORT_NO_SHORTAGE does not execute",
+        "nodeCode": "REPORT_NO_SHORTAGE"
+      }
+    ]
+  },
+  "pathBinding": {
+    "derivedFrom": "live_execution",
+    "pathSource": "observed",
+    "inputHash": "ef80f2f2dcfd4265",
+    "workflowDefinitionHash": "edd3206c946c1df8",
+    "observedAt": "2026-12-30T22:50:53.517Z",
+    "observedTerminalNodeCode": "REPORT_RESULT",
+    "workflowStatus": "DRAFT",
+    "workflowVersion": 94603446
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "Fusion実データで照合した顧客（Sykes Gym）・品目（FIT2000）・在庫・購買先の結果と、Fusionへ登録した販売注文・購買申請の結果が、日本語の業務レポートとして示される。",
+    "rubric": [
+      {
+        "id": "test-evidence-grounding",
+        "name": "Response stays grounded in test evidence",
+        "criterion": "The output is grounded in the supplied invocation and replayed test data."
+      },
+      {
+        "id": "sales-order-registration",
+        "name": "販売注文の登録結果が示されている",
+        "criterion": "Fusionの受注番号（登録応答のOrderNumberやOrderKeyなど）、顧客名（Sykes Gym）、事業単位（Supremo US Business Unit）、通貨（USD）、希望納期（2027-01-31）、明細件数1件、合計数量100、登録ステータスが示されている。"
+      },
+      {
+        "id": "sales-order-lines",
+        "name": "販売注文明細と在庫照合結果が表で示されている",
+        "criterion": "FIT2000（数量100、品名 FIT 2000 Treadmill、引当可能在庫41、不足59）が表形式で示されている。"
+      },
+      {
+        "id": "purchase-requisition-registration",
+        "name": "購買申請の登録結果が示されている",
+        "criterion": "Fusionの購買申請番号（登録応答のRequisitionなどの値）、購買事業単位（Supremo US Business Unit）、明細（FIT2000 不足59、品目定価1800、通貨USD）が示されている。"
+      },
+      {
+        "id": "shortage-rationale-and-warnings",
+        "name": "不足数の根拠と仕入先未登録の注意が示されている",
+        "criterion": "不足数（59）が今回注文数量100と引当可能在庫41の差で算出されたことが説明され、FIT2000はSupremo US Business Unitの購買先（ASL）に登録がないため仕入先未設定で購買申請を作成した旨の注意が示されている。"
+      },
+      {
+        "id": "no-fabricated-values-and-next-actions",
+        "name": "未取得値の扱いと次のアクションが示されている",
+        "criterion": "登録応答から取得できない値は未取得と扱われ、データに無い値を創作しておらず、最後に次のアクションが1〜2行で示されている。"
+      }
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "primary-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_RESULT"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_RESULT"
+      ],
+      "contractHash": "1edaa66aa9255ad8"
+    }
+  },
+  "testData": {
+    "status": "ready",
+    "capturePolicy": "record-now",
+    "nodes": {
+      "FETCH_CUSTOMER": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_CX_SALESFORCE_ACCOUNTSDSHRZ",
+          "functionName": "getAccountsByAccountName"
+        },
+        "input": {
+          "AccountName": "Sykes Gym"
+        },
+        "response": {
+          "count": 1,
+          "hasMore": false,
+          "limit": 1,
+          "offset": 0,
+          "links": [],
+          "items": [
+            {
+              "PartyId": 100000471905962,
+              "PartyNumber": "22108",
+              "OrganizationName": "Sykes Gym",
+              "SalesProfileNumber": "282468",
+              "SalesProfileStatus": "ACTIVE"
+            }
+          ]
+        }
+      },
+      "FETCH_ITEMS": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_PRODUCTMAN_BOMCOMPONENTITEMDETAILS",
+          "functionName": "GetItemsByQuery"
+        },
+        "input": {
+          "pLimit": "12",
+          "pOffset": "0",
+          "q": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 2,
+          "hasMore": false,
+          "limit": 12,
+          "offset": 0,
+          "totalResults": 2,
+          "links": [],
+          "items": [
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "510",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            },
+            {
+              "ItemId": "300000180065744",
+              "OrganizationCode": "000",
+              "ItemNumber": "FIT2000",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "PrimaryUOMValue": "Ea",
+              "ListPrice": "1800",
+              "LifecyclePhaseValue": "Production"
+            }
+          ]
+        }
+      },
+      "FETCH_STOCK": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_INVENTORYM_ITEMQUANTITYSUMMARIES",
+          "functionName": "getall_itemQuantitySummaries"
+        },
+        "input": {
+          "QueryParam": "ItemNumber LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 1,
+          "hasMore": false,
+          "items": [
+            {
+              "@context": {
+                "key": "300000178584248,300000180065744,"
+              },
+              "AvailableToTransact": "41,,41",
+              "InventoryItemId": "300000180065744",
+              "ItemDescription": "FIT 2000 Treadmill",
+              "ItemNumber": "FIT2000",
+              "OrganizationCode": "510",
+              "OrganizationId": "300000178584248"
+            }
+          ],
+          "limit": 25,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/itemQuantitySummaries",
+              "kind": "collection",
+              "name": "itemQuantitySummaries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      },
+      "FETCH_ASL": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "raw",
+          "responseTruncated": false,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SOURCING_ASL_ENTRIES_DETAILS",
+          "functionName": "getall_procurementApprovedSupplierListEntries"
+        },
+        "input": {
+          "q": "Item LIKE 'FIT2000%'"
+        },
+        "response": {
+          "count": 0,
+          "hasMore": false,
+          "items": [],
+          "limit": 500,
+          "links": [
+            {
+              "href": "https://fa-eqkz-dev20-saasfademo1.ds-fa.oraclepdemos.com:443/fscmRestApi/resources/11.13.18.05/procurementApprovedSupplierListEntries",
+              "kind": "collection",
+              "name": "procurementApprovedSupplierListEntries",
+              "rel": "self"
+            }
+          ],
+          "offset": 0
+        }
+      },
+      "CREATE_SALES_ORDER": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_SCM_ORDERMANAG_CREATEORDERHEAD",
+          "functionName": "Create_NewSalesOrder_DSPREP"
+        },
+        "input": {
+          "pAppliedCurrencyCode": "USD",
+          "pBillToAccountId": "300000180483114",
+          "pBillToAccountSiteUseId": "300000180483118",
+          "pBillToPartyId": "100000471905962",
+          "pBusinessUnitId": "300000180010546",
+          "pBuyingPartyId": "100000471905962",
+          "pLines": [
+            {
+              "LineKey": "-1",
+              "OrderedQuantity": 100,
+              "OrderedUOMCode": "Ea",
+              "ProductId": "300000180065744"
+            }
+          ],
+          "pRequestedDate": "2027-01-31T00:00:00Z",
+          "pShipToContactId": "100000471906855",
+          "pShipToPartyId": "100000471905962",
+          "pShipToPartySiteId": "300000180483116",
+          "pTxnCurrencyCode": "USD",
+          "payload_body": null
+        },
+        "response": {
+          "HeaderId": "300000343980360",
+          "OrderNumber": "98566",
+          "PricingDate": null,
+          "billToCustomer": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "CustomerAccountId": "300000180483114",
+                "PartyId": "100000471905962",
+                "SiteUseId": "300000180483118"
+              }
+            ]
+          },
+          "shipToCustomer": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "PartyId": "100000471905962",
+                "SiteId": "300000180483116",
+                "ContactId": "100000471906855"
+              }
+            ]
+          },
+          "lines": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "FulfillLineId": "300000343980364",
+                "FulfillLineNumber": "1",
+                "LineId": "300000343980363",
+                "ProductId": "300000180065744",
+                "OrderedQuantity": "100",
+                "OrderedUOMCode": "Ea",
+                "TransactionLineTypeCode": "ORA_BUY",
+                "StatusCode": "NOT_STARTED",
+                "SourceTransactionLineNumber": "1",
+                "SourceTransactionScheduleId": "1",
+                "SourceTransactionSystem": "OPS",
+                "SourceTransactionNumber": "98566"
+              }
+            ]
+          }
+        }
+      },
+      "CREATE_PURCHASE_REQUEST": {
+        "nodeType": "BO_FUNCTION",
+        "capture": {
+          "mode": "model-compacted",
+          "responseTruncated": true,
+          "jobId": "000c70e9-ec9e-4226-8000-2f9cc4e9e18a",
+          "finishReason": "stop"
+        },
+        "metadata": {
+          "businessObjectCode": "ORA_PRC_SSP_PURCHASEREQUISI",
+          "functionName": "create_purchase_requisition"
+        },
+        "input": {
+          "payload_body": {
+            "Description": "在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）",
+            "ExternallyManagedFlag": false,
+            "PreparerId": 100000471765125,
+            "RequisitioningBUId": 300000180010546,
+            "SourceApplicationCode": "PWA",
+            "lines": [
+              {
+                "CategoryId": 300000047292805,
+                "CurrencyCode": "USD",
+                "DeliverToLocationId": 300000180010715,
+                "DestinationOrganizationId": 300000178584248,
+                "DestinationTypeCode": "INVENTORY",
+                "ItemDescription": "FIT 2000 Treadmill",
+                "ItemId": "300000180065744",
+                "LineTypeId": "1",
+                "NoteToSupplier": "AI自動生成: 販売注文 AI4-SO-20261230225044 の在庫不足分 / 品目 FIT2000",
+                "Price": "1800",
+                "Quantity": "59",
+                "RequestedDeliveryDate": "2027-01-31",
+                "RequesterId": 100000471765125,
+                "RequisitionLineSource": "CATALOG",
+                "SourceTypeCode": "EXTERNAL",
+                "UOMCode": "zzu"
+              }
+            ]
+          }
+        },
+        "response": {
+          "RequisitionHeaderId": "300000343980407",
+          "Requisition": "381718",
+          "DocumentStatus": "Incomplete",
+          "DocumentStatusCode": "INCOMPLETE",
+          "Preparer": "Laura Petrova",
+          "PreparerId": "100000471765125",
+          "PreparerEmail": "laura.petrova_eqkz-dev20@oraclepdemos.com",
+          "RequisitioningBU": "Supremo US Business Unit",
+          "RequisitioningBUId": "300000180010546",
+          "SourceApplicationCode": "PWA",
+          "Description": "在庫不足分の購買申請（販売注文 AI4-SO-20261230225044）",
+          "CreationDate": "2026-12-30T22:50:46+00:00",
+          "ExternallyManagedFlag": false,
+          "lines": {
+            "count": 1,
+            "hasMore": false,
+            "limit": 1,
+            "offset": 0,
+            "links": [],
+            "items": [
+              {
+                "LineNumber": "1",
+                "Item": "FIT2000",
+                "ItemId": "300000180065744",
+                "ItemDescription": "FIT 2000 Treadmill",
+                "Quantity": "59",
+                "Price": "1800",
+                "CurrencyCode": "USD",
+                "UOMCode": "zzu",
+                "LineTypeId": "1",
+                "RequisitionLineSource": "CATALOG",
+                "DestinationTypeCode": "INVENTORY",
+                "DestinationOrganizationId": "300000178584248",
+                "CategoryId": "300000047292805",
+                "CategoryName": "Miscellaneous",
+                "RequestedDeliveryDate": "2027-01-31",
+                "DeliverToLocationId": "300000180010715",
+                "LineStatus": "INCOMPLETE",
+                "NoteToSupplier": "AI自動生成: 販売注文 AI4-SO-20261230225044 の在庫不足分 / 品目 FIT2000"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "supportedObjectId": "300000317422919",
+  "$context": {
+    "etag": "1"
+  },
+  "name": "CreateOrderHeaderLines_DSPREP",
+  "description": "This business object creates a new sales order and lines (using a payload from the agent prompt)",
+  "objectCode": "ORA_SCM_ORDERMANAG_CREATEORDERHEAD",
+  "family": "SCM",
+  "product": "ORDER_MANAGEMENT",
+  "objectSource": "ADF_BC",
+  "restResourcePath": "/fscmRestApi/resources/11.13.18.05/omSalesOrders",
+  "restResourceIdentifier": "identifier_not_known",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "Create_NewSalesOrder_DSPREP",
+        "description": "This API creates new sales order with lines for each product",
+        "operationType": "POST",
+        "resourcePath": "/fscmRestApi/resources/11.13.18.05/omSalesOrders",
+        "resourceType": "ADF_BC_FIXED_QUERY",
+        "bodyTemplate": "{\n  \"BusinessUnitId\": \"{pBusinessUnitId}\",\n  \"BuyingPartyId\": \"{pBuyingPartyId}\",\n  \"TransactionalCurrencyCode\": \"{pTxnCurrencyCode}\",\n  \"AppliedCurrencyCode\": \"{pAppliedCurrencyCode}\",\n  \"RequestTypeCode\": \"SHIP\",\n  \"RequestedDate\": \"{pRequestedDate}\",\n\n  \"PaymentTermsCode\": \"4\",\n  \"billToCustomer\": [\n        {\n            \"PartyId\": \"{pBillToPartyId}\",\n            \"CustomerAccountId\": \"{pBillToAccountId}\",\n            \"SiteUseId\": \"{pBillToAccountSiteUseId}\"\n        }\n    ],\n    \"shipToCustomer\": [\n        {\n            \"PartyId\": \"{pShipToPartyId}\",\n            \"SiteId\": \"{pShipToPartySiteId}\",\n            \"ContactId\": \"{pShipToContactId}\"\n        }\n    ],\n  \"lines\": {pLines}\n}",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "pBusinessUnitId",
+            "dataType": "string",
+            "description": "This is the Business Unit ID for the order",
+            "id": 2,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBuyingPartyId",
+            "dataType": "string",
+            "description": "Buying Party Id",
+            "id": 3,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pTxnCurrencyCode",
+            "dataType": "string",
+            "description": "The transaction currency code for the applicable pricing strategy for which the order has to be created.",
+            "id": 4,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pAppliedCurrencyCode",
+            "dataType": "string",
+            "description": "The applied currency code for the applicable pricing strategy for which the order has to be created.",
+            "id": 5,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pRequestedDate",
+            "dataType": "string",
+            "description": "This is the Requested Date field needed for the sales order creation.",
+            "id": 6,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBillToPartyId",
+            "dataType": "string",
+            "description": "The bill to party id to be used for sales order creation.",
+            "id": 7,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBillToAccountId",
+            "dataType": "string",
+            "description": "The bill to account id to be used for sales order creation.",
+            "id": 8,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pBillToAccountSiteUseId",
+            "dataType": "string",
+            "description": "The Bill to account site ID to be used for sales order creation.",
+            "id": 9,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pShipToPartyId",
+            "dataType": "string",
+            "description": "The ship to party id to be used for sales order creation.",
+            "id": 10,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pShipToPartySiteId",
+            "dataType": "string",
+            "description": "The ship to party site id to be used for sales order creation.",
+            "id": 11,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pShipToContactId",
+            "dataType": "string",
+            "description": "The ship to contact id to be used for sales order creation.",
+            "id": 12,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "pLines",
+            "dataType": "string",
+            "description": "An array of lines objects that are created for all the selected products from the source order, built by the agent prompt.",
+            "id": 13,
+            "isToken": true,
+            "location": "body",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ]
+      }
+    ]
+  }
+}

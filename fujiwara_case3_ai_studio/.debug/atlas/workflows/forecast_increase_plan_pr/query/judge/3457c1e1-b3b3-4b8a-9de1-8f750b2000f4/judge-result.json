@@ -1,0 +1,23 @@
+{
+  "score": 5,
+  "passed": true,
+  "summary": "内示増3件と不足内訳を、計算要素（受注残・内示残・安全在庫・有効在庫・入荷予定）ごとに正しく提示している。",
+  "criterionResults": [
+    {
+      "criterion": "The output is grounded in the supplied workflow invocation.",
+      "passed": true,
+      "notes": "回答は ANSWER_QUESTION に渡されたデータに基づき、InitDisplay など他ステージは実行されていない。"
+    },
+    {
+      "criterion": "内示が増加した3件の顧客・商品と増加数量に言及している。",
+      "passed": true,
+      "notes": "内示増3件（P-008 +4,000、P-001 +2,500、P-003 +140）を顧客名付きで示している。"
+    },
+    {
+      "criterion": "不足数量の計算内訳（受注残・内示残・安全在庫・有効在庫・入荷予定）を示している。",
+      "passed": true,
+      "notes": "不足数量を「受注残＋内示残＋安全在庫−（有効在庫＋入荷予定）」の内訳列で説明し、推奨発注数量と不足金額も一致している。"
+    }
+  ],
+  "unsupportedClaims": []
+}

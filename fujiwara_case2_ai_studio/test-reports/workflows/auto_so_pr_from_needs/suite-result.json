@@ -1,0 +1,980 @@
+{
+  "status": "passed",
+  "dataSource": "file",
+  "evaluationMode": "hybrid",
+  "startedAt": "2026-12-30T03:23:21.615Z",
+  "finishedAt": "2026-12-30T03:23:51.608Z",
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "needsJudge": 0
+  },
+  "filters": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+    "workflowCodes": [
+      "AUTO_SO_PR_FROM_NEEDS"
+    ]
+  },
+  "results": [
+    {
+      "testFile": "test/workflows/auto_so_pr_from_needs/primary-path.json",
+      "testName": "primary-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "primary-path",
+        "kind": "primary-path",
+        "intent": "Verify the primary workflow path and final output."
+      },
+      "scenarioId": "primary-path",
+      "scenarioKind": "primary-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 0,
+      "purpose": "顧客ニーズから販売注文ドラフトと、在庫不足分の購買申請ドラフト（仕入先ごと）が生成されることを検証する。",
+      "displayPurpose": "Verify the primary workflow path and final output.",
+      "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+      "workflow": {
+        "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+        "status": "DRAFT",
+        "version": 94533519
+      },
+      "status": "passed",
+      "input": {
+        "message": "関西モビリティシステムズ向けに、CMOSイメージセンサー 8MP を 2500個、高周波コネクタを 12000個、希望納期 2027-02-15 で販売注文を起票してください。在庫が足りない分は購買申請もお願いします。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "local",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "販売注文番号、顧客名（関西モビリティシステムズ）、注文日、希望納期、通貨JPY、明細件数2件、合計金額、ステータスが下書きであることが示されている。",
+            "passed": true,
+            "notes": "注文番号 SO-20261230-xxxx、顧客名 関西モビリティシステムズ（C-002）、注文日 2026-12-30、希望納期 2027-02-15、通貨JPY、明細2件、小計17,040,000円・税1,704,000円・合計18,744,000円、ステータス下書きが示されている。",
+            "assertionId": "sales-order-summary",
+            "assertionName": "販売注文の要約が正しい"
+          },
+          {
+            "criterion": "CMOSイメージセンサー 8MP（2,500個、引当可能在庫700、不足1,800）と高周波コネクタ（12,000個、引当可能在庫7,800、不足4,200）が表形式で示されている。",
+            "passed": true,
+            "notes": "明細表に P-003 2,500個／引当可能在庫700／不足1,800 と P-007 12,000個／引当可能在庫7,800／不足4,200 が示されている。",
+            "assertionId": "sales-order-lines",
+            "assertionName": "販売注文明細が表で示されている"
+          },
+          {
+            "criterion": "東都セミコンダクター（S-001）と上海微電子部品（S-002）の2件の購買申請ドラフトが、申請番号・数量・仕入単価・金額・下書き状態とともに示されている。",
+            "passed": true,
+            "notes": "PR-20261230-S001（東都セミコンダクター、1,800個、3,500円、6,300,000円）と PR-20261230-S002（上海微電子部品、4,200個、260円、1,092,000円）が下書きとして示されている。",
+            "assertionId": "purchase-requests-per-supplier",
+            "assertionName": "仕入先ごとの購買申請が示されている"
+          },
+          {
+            "criterion": "不足数が『今回注文数量 − 引当可能在庫 − 発注残』で算出されたことが説明されている。",
+            "passed": true,
+            "notes": "「不足数は『今回注文数量 − 引当可能在庫 − 発注残』で算出」と明記し、2,500−700−0＝1,800個、12,000−7,800−0＝4,200個の計算式も示されている。",
+            "assertionId": "shortage-rationale",
+            "assertionName": "不足数の根拠が説明されている"
+          },
+          {
+            "criterion": "作成物は下書きであり担当者が確定する必要があることと、次に取るべきアクションが1〜2行で示されている。",
+            "passed": true,
+            "notes": "下書きである旨と画面での確定依頼、仕入先への納期確認という次のアクションが示されている。",
+            "assertionId": "next-actions",
+            "assertionName": "次のアクションが示されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "判定基準をすべて満たし、販売注文ドラフト（2明細・下書き）と在庫不足分を仕入先別にまとめた購買申請2件が、不足数の算出根拠と次のアクションを含めて報告されている。数値はテストデータと一致する。",
+        "attachedAt": "2026-12-30T03:24:14.411Z"
+      },
+      "testData": {
+        "capturePolicy": "model-generated",
+        "captureModes": {},
+        "nodes": {}
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_needs",
+            "name": "EXTRACT_NEEDS executes",
+            "nodeCode": "EXTRACT_NEEDS"
+          },
+          {
+            "id": "path-must-execute-match_products",
+            "name": "MATCH_PRODUCTS executes",
+            "nodeCode": "MATCH_PRODUCTS"
+          },
+          {
+            "id": "path-must-execute-check_needs",
+            "name": "CHECK_NEEDS executes",
+            "nodeCode": "CHECK_NEEDS"
+          },
+          {
+            "id": "path-must-execute-create_sales_order",
+            "name": "CREATE_SALES_ORDER executes",
+            "nodeCode": "CREATE_SALES_ORDER"
+          },
+          {
+            "id": "path-must-execute-check_shortage",
+            "name": "CHECK_SHORTAGE executes",
+            "nodeCode": "CHECK_SHORTAGE"
+          },
+          {
+            "id": "path-must-execute-create_purchase_requests",
+            "name": "CREATE_PURCHASE_REQUESTS executes",
+            "nodeCode": "CREATE_PURCHASE_REQUESTS"
+          },
+          {
+            "id": "path-must-execute-report_result",
+            "name": "REPORT_RESULT executes",
+            "nodeCode": "REPORT_RESULT"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-report_issues",
+            "name": "REPORT_ISSUES does not execute",
+            "nodeCode": "REPORT_ISSUES"
+          },
+          {
+            "id": "path-must-not-execute-report_no_shortage",
+            "name": "REPORT_NO_SHORTAGE does not execute",
+            "nodeCode": "REPORT_NO_SHORTAGE"
+          }
+        ]
+      },
+      "durationMs": 10892,
+      "workflowTimeMs": 7242,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_RESULT"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_RESULT"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 10892,
+        "workflowTimeMs": 7242,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 2318,
+            "outputTokens": 889,
+            "totalTokens": 3207,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_NEEDS": {
+              "inputTokens": 685,
+              "outputTokens": 173,
+              "totalTokens": 858,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_RESULT": {
+              "inputTokens": 1633,
+              "outputTokens": 716,
+              "totalTokens": 2349,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_NEEDS": {
+            "totalNodeTime": 2035,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 2006,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 685,
+                "outputTokens": 173,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはネクスティエレクトロニクス（NEXTY Electronics）の営業・購買業務を支援する業務アシスタントです。顧客の依頼文から、販売注文ドラフトの作成に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の顧客ニーズの記述から、販売注文ドラフトの作成に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\n関西モビリティシステムズ向けに、CMOSイメージセンサー 8MP を 2500個、高周波コネクタを 12000個、希望納期 2027-02-15 で販売注文を起票してください。在庫が足りない分は購買申請もお願いします。\\n\\n抽出要件:\\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\\n4. items: 注文する商品ごとの配列。itemName は依頼文に書かれた商品名または型番をそのまま入れ、商品マスタの名称への変換や補完はしない。quantity は 1 以上の数値。\\n5. 商品名が曖昧な場合、または数量が読み取れない場合は、値を創作せずその明細を items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\\n6. 通貨は JPY 固定。単価・金額・在庫はこの段階では算出しない。\\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"customerName\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"requiredDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"items\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"properties\\\": {\\n          \\\"itemName\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"quantity\\\": {\\n            \\\"type\\\": \\\"number\\\"\\n          }\\n        },\\n        \\\"required\\\": [\\n          \\\"itemName\\\",\\n          \\\"quantity\\\"\\n        ]\\n      }\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"customerName\\\",\\n    \\\"items\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0ae77ac5f575e5b2016b34792c95e487d1801abc0ea78488d8\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0ae77ac5f575e5b2016b34792d646087d18117522cfb161e0e\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\n  \\\"customerName\\\": \\\"関西モビリティシステムズ\\\",\\n  \\\"requiredDate\\\": \\\"2027-02-15\\\",\\n  \\\"notes\\\": \\\"在庫が足りない分は購買申請をお願いします。\\\",\\n  \\\"items\\\": [\\n    {\\n      \\\"itemName\\\": \\\"CMOSイメージセンサー 8MP\\\",\\n      \\\"quantity\\\": 2500\\n    },\\n    {\\n      \\\"itemName\\\": \\\"高周波コネクタ\\\",\\n      \\\"quantity\\\": 12000\\n    }\\n  ]\\n}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 858,\n    \"input_tokens\" : 685,\n    \"output_tokens\" : 173\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798601004,\n  \"completed_at\" : 1798601006\n}"
+              }
+            ],
+            "llmCallTimeMs": 2006
+          },
+          "REPORT_RESULT": {
+            "totalNodeTime": 5207,
+            "details": [
+              {
+                "index": 10,
+                "timeTaken": 5174,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 1633,
+                "outputTokens": 716,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはネクスティエレクトロニクスの販売・購買業務を支援する業務アシスタントです。実行結果を日本語の業務レポートとして簡潔に報告します。与えられたデータに無い値は創作せず「未取得」と書きます。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"次の実行結果を、日本語の業務レポートとしてまとめてください。\\n\\n顧客ニーズの原文:\\n関西モビリティシステムズ向けに、CMOSイメージセンサー 8MP を 2500個、高周波コネクタを 12000個、希望納期 2027-02-15 で販売注文を起票してください。在庫が足りない分は購買申請もお願いします。\\n\\n商品・在庫の照合結果:\\n{\\\"ready\\\":true,\\\"issues\\\":[],\\\"customer\\\":{\\\"name\\\":\\\"関西モビリティシステムズ\\\",\\\"code\\\":\\\"C-002\\\",\\\"isNewCustomer\\\":false,\\\"registeredInMaster\\\":true},\\\"requiredDate\\\":\\\"2027-02-15\\\",\\\"notes\\\":\\\"在庫が足りない分は購買申請をお願いします。\\\",\\\"lines\\\":[{\\\"lineNumber\\\":1,\\\"productCode\\\":\\\"P-003\\\",\\\"productName\\\":\\\"CMOSイメージセンサー 8MP\\\",\\\"category\\\":\\\"半導体\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":2500,\\\"unitPrice\\\":4800,\\\"amount\\\":12000000,\\\"costPrice\\\":3500,\\\"supplierCode\\\":\\\"S-001\\\",\\\"supplierName\\\":\\\"東都セミコンダクター\\\",\\\"safetyStock\\\":2000,\\\"onHand\\\":2500,\\\"reserved\\\":1800,\\\"onOrder\\\":0,\\\"availableForOrder\\\":700,\\\"shortage\\\":1800,\\\"stockStatus\\\":\\\"不足\\\"},{\\\"lineNumber\\\":2,\\\"productCode\\\":\\\"P-007\\\",\\\"productName\\\":\\\"高周波コネクタ\\\",\\\"category\\\":\\\"電子部品\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":12000,\\\"unitPrice\\\":420,\\\"amount\\\":5040000,\\\"costPrice\\\":260,\\\"supplierCode\\\":\\\"S-002\\\",\\\"supplierName\\\":\\\"上海微電子部品\\\",\\\"safetyStock\\\":10000,\\\"onHand\\\":7800,\\\"reserved\\\":0,\\\"onOrder\\\":0,\\\"availableForOrder\\\":7800,\\\"shortage\\\":4200,\\\"stockStatus\\\":\\\"不足\\\"}],\\\"summary\\\":{\\\"lineCount\\\":2,\\\"totalQuantity\\\":14500,\\\"estimatedAmount\\\":17040000}}\\n\\n販売注文ドラフト:\\n{\\\"order\\\":{\\\"orderNumber\\\":\\\"SO-20261230-0323\\\",\\\"status\\\":\\\"下書き\\\",\\\"customerName\\\":\\\"関西モビリティシステムズ\\\",\\\"customerCode\\\":\\\"C-002\\\",\\\"isNewCustomer\\\":false,\\\"orderDate\\\":\\\"2026-12-30\\\",\\\"requiredDate\\\":\\\"2027-02-15\\\",\\\"currency\\\":\\\"JPY\\\",\\\"notes\\\":\\\"在庫が足りない分は購買申請をお願いします。\\\",\\\"createdBy\\\":\\\"AIエージェント\\\",\\\"lines\\\":[{\\\"lineNumber\\\":1,\\\"productCode\\\":\\\"P-003\\\",\\\"productName\\\":\\\"CMOSイメージセンサー 8MP\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":2500,\\\"unitPrice\\\":4800,\\\"amount\\\":12000000,\\\"availableForOrder\\\":700,\\\"shortage\\\":1800,\\\"requestedShipDate\\\":\\\"2027-02-15\\\"},{\\\"lineNumber\\\":2,\\\"productCode\\\":\\\"P-007\\\",\\\"productName\\\":\\\"高周波コネクタ\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":12000,\\\"unitPrice\\\":420,\\\"amount\\\":5040000,\\\"availableForOrder\\\":7800,\\\"shortage\\\":4200,\\\"requestedShipDate\\\":\\\"2027-02-15\\\"}],\\\"lineCount\\\":2,\\\"totalQuantity\\\":14500,\\\"subtotal\\\":17040000,\\\"taxAmount\\\":1704000,\\\"totalAmount\\\":18744000},\\\"hasShortage\\\":true,\\\"shortageCount\\\":2,\\\"shortageLines\\\":[{\\\"productCode\\\":\\\"P-003\\\",\\\"productName\\\":\\\"CMOSイメージセンサー 8MP\\\",\\\"unit\\\":\\\"個\\\",\\\"supplierCode\\\":\\\"S-001\\\",\\\"supplierName\\\":\\\"東都セミコンダクター\\\",\\\"orderedQuantity\\\":2500,\\\"availableForOrder\\\":700,\\\"onOrder\\\":0,\\\"shortage\\\":1800,\\\"costPrice\\\":3500},{\\\"productCode\\\":\\\"P-007\\\",\\\"productName\\\":\\\"高周波コネクタ\\\",\\\"unit\\\":\\\"個\\\",\\\"supplierCode\\\":\\\"S-002\\\",\\\"supplierName\\\":\\\"上海微電子部品\\\",\\\"orderedQuantity\\\":12000,\\\"availableForOrder\\\":7800,\\\"onOrder\\\":0,\\\"shortage\\\":4200,\\\"costPrice\\\":260}]}\\n\\n購買申請ドラフト:\\n{\\\"created\\\":[{\\\"requestNumber\\\":\\\"PR-20261230-S001\\\",\\\"status\\\":\\\"下書き\\\",\\\"requestDate\\\":\\\"2026-12-30\\\",\\\"supplierCode\\\":\\\"S-001\\\",\\\"supplierName\\\":\\\"東都セミコンダクター\\\",\\\"currency\\\":\\\"JPY\\\",\\\"salesOrderNumber\\\":\\\"SO-20261230-0323\\\",\\\"notes\\\":\\\"販売注文 SO-20261230-0323 の在庫不足分を補充\\\",\\\"items\\\":[{\\\"productCode\\\":\\\"P-003\\\",\\\"productName\\\":\\\"CMOSイメージセンサー 8MP\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":1800,\\\"unitPrice\\\":3500,\\\"amount\\\":6300000,\\\"reason\\\":\\\"在庫不足分（注文 2500 / 引当可能在庫 700 / 発注残 0）\\\"}],\\\"itemCount\\\":1,\\\"totalAmount\\\":6300000},{\\\"requestNumber\\\":\\\"PR-20261230-S002\\\",\\\"status\\\":\\\"下書き\\\",\\\"requestDate\\\":\\\"2026-12-30\\\",\\\"supplierCode\\\":\\\"S-002\\\",\\\"supplierName\\\":\\\"上海微電子部品\\\",\\\"currency\\\":\\\"JPY\\\",\\\"salesOrderNumber\\\":\\\"SO-20261230-0323\\\",\\\"notes\\\":\\\"販売注文 SO-20261230-0323 の在庫不足分を補充\\\",\\\"items\\\":[{\\\"productCode\\\":\\\"P-007\\\",\\\"productName\\\":\\\"高周波コネクタ\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":4200,\\\"unitPrice\\\":260,\\\"amount\\\":1092000,\\\"reason\\\":\\\"在庫不足分（注文 12000 / 引当可能在庫 7800 / 発注残 0）\\\"}],\\\"itemCount\\\":1,\\\"totalAmount\\\":1092000}],\\\"count\\\":2,\\\"totalAmount\\\":7392000,\\\"message\\\":\\\"2件の購買申請ドラフトを仕入先ごとに作成しました。\\\"}\\n\\nレポート要件:\\n- 見出しは「販売注文・購買申請 作成結果」とする。\\n- 「販売注文」節に、注文番号、顧客名（顧客コード、新規顧客かどうか）、注文日、希望納期、通貨、明細件数、小計・消費税・合計金額、ステータス（下書き）を示す。\\n- 販売注文明細は表形式で、No、商品コード、品名、数量、単位、単価、金額、引当可能在庫、不足数を示す。\\n- 「購買申請」節に、仕入先ごとの申請番号、仕入先名、明細（商品コード・品名・数量・仕入単価・金額）、合計金額、ステータス（下書き）を表形式で示す。\\n- 在庫不足の判定根拠（不足数 = 今回注文数量 − 引当可能在庫 − 発注残）を1〜2行で説明する。\\n- 作成物はいずれも下書きであり、確定は担当者が画面で行うことを明記する。\\n- 最後に「次のアクション」を1〜2行で示す。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_007c46b7b72ba833016b34792e889c87d1be03838500dfe81d\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_007c46b7b72ba833016b34792f60c487d1910973504f0262b9\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 販売注文・購買申請 作成結果\\n\\n## 販売注文\\n\\n| 項目 | 内容 |\\n|---|---|\\n| 注文番号 | SO-20261230-0323 |\\n| 顧客名 | 関西モビリティシステムズ |\\n| 顧客コード | C-002 |\\n| 新規顧客 | いいえ |\\n| 注文日 | 2026-12-30 |\\n| 希望納期 | 2027-02-15 |\\n| 通貨 | JPY |\\n| 明細件数 | 2件 |\\n| 小計 | 17,040,000円 |\\n| 消費税 | 1,704,000円 |\\n| 合計金額 | 18,744,000円 |\\n| ステータス | 下書き |\\n\\n### 販売注文明細\\n\\n| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |\\n|---:|---|---|---:|---|---:|---:|---:|---:|\\n| 1 | P-003 | CMOSイメージセンサー 8MP | 2,500 | 個 | 4,800円 | 12,000,000円 | 700 | 1,800 |\\n| 2 | P-007 | 高周波コネクタ | 12,000 | 個 | 420円 | 5,040,000円 | 7,800 | 4,200 |\\n\\n在庫不足数は、「今回注文数量 − 引当可能在庫 − 発注残」で算出しています。  \\n発注残はいずれも0のため、CMOSイメージセンサーは1,800個、高周波コネクタは4,200個が不足しています。\\n\\n## 購買申請\\n\\n| 申請番号 | 仕入先名 | 明細（商品コード・品名） | 数量 | 仕入単価 | 金額 | 合計金額 | ステータス |\\n|---|---|---|---:|---:|---:|---:|---|\\n| PR-20261230-S001 | 東都セミコンダクター（S-001） | P-003：CMOSイメージセンサー 8MP | 1,800個 | 3,500円 | 6,300,000円 | 6,300,000円 | 下書き |\\n| PR-20261230-S002 | 上海微電子部品（S-002） | P-007：高周波コネクタ | 4,200個 | 260円 | 1,092,000円 | 1,092,000円 | 下書き |\\n\\n**購買申請合計：7,392,000円（2件）**\\n\\n## 次のアクション\\n\\n販売注文および購買申請はいずれも下書きです。担当者が画面で内容を確認し、確定してください。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 2349,\n    \"input_tokens\" : 1633,\n    \"output_tokens\" : 716\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798601006,\n  \"completed_at\" : 1798601011\n}"
+              }
+            ],
+            "llmCallTimeMs": 5174
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_NEEDS": 1,
+          "REPORT_RESULT": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 2318,
+            "outputTokenCount": 889,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            685,
+            1633
+          ],
+          "outputTokens": [
+            173,
+            716
+          ],
+          "inputTokenCount": [
+            2318
+          ],
+          "outputTokenCount": [
+            889
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 2318,
+              "outputTokenCount": 889,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 販売注文・購買申請 作成結果\n\n## 販売注文\n\n| 項目 | 内容 |\n|---|---|\n| 注文番号 | SO-20261230-0323 |\n| 顧客名 | 関西モビリティシステムズ |\n| 顧客コード | C-002 |\n| 新規顧客 | いいえ |\n| 注文日 | 2026-12-30 |\n| 希望納期 | 2027-02-15 |\n| 通貨 | JPY |\n| 明細件数 | 2件 |\n| 小計 | 17,040,000円 |\n| 消費税 | 1,704,000円 |\n| 合計金額 | 18,744,000円 |\n| ステータス | 下書き |\n\n### 販売注文明細\n\n| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---:|---:|---:|---:|\n| 1 | P-003 | CMOSイメージセンサー 8MP | 2,500 | 個 | 4,800円 | 12,000,000円 | 700 | 1,800 |\n| 2 | P-007 | 高周波コネクタ | 12,000 | 個 | 420円 | 5,040,000円 | 7,800 | 4,200 |\n\n在庫不足数は、「今回注文数量 − 引当可能在庫 − 発注残」で算出しています。  \n発注残はいず...",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\primary-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\primary-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\primary-path\\result.html",
+      "startedAt": "2026-12-30T03:23:21.615Z",
+      "finishedAt": "2026-12-30T03:23:32.507Z"
+    },
+    {
+      "testFile": "test/workflows/auto_so_pr_from_needs/check-needs-false-path.json",
+      "testName": "check-needs-false-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "CHECK_NEEDS-false-path",
+        "kind": "branch-path",
+        "intent": "Exercise the false branch of CHECK_NEEDS and verify the workflow does not run the true-branch data/LLM path."
+      },
+      "scenarioId": "CHECK_NEEDS-false-path",
+      "scenarioKind": "branch-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 3101,
+      "purpose": "顧客名が無い依頼では販売注文を作成せず、確認事項を返すことを検証する。",
+      "displayPurpose": "Exercise the false branch of CHECK_NEEDS and verify the workflow does not run th...",
+      "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+      "workflow": {
+        "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+        "status": "DRAFT",
+        "version": 94533519
+      },
+      "status": "passed",
+      "input": {
+        "message": "車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "local",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "The output is grounded in the supplied workflow invocation.",
+            "passed": true,
+            "notes": "商品（車載リレー 12V）、数量3,000個、備考「急ぎ」、納期「来月前半」は依頼文と一致し、在庫「注意」もマスタ照合結果に基づく。",
+            "assertionId": "invocation-data-grounding",
+            "assertionName": "Response stays grounded in the invocation"
+          },
+          {
+            "criterion": "販売注文も購買申請も作成していないことが明記されている。",
+            "passed": true,
+            "notes": "「販売注文および購買申請は、いずれも作成していません。」と明記されている。",
+            "assertionId": "no-documents-created",
+            "assertionName": "注文・購買申請を作成していない"
+          },
+          {
+            "criterion": "顧客名が特定できないことが未解決事項として示されている。",
+            "passed": true,
+            "notes": "未解決事項の筆頭に「顧客名（会社名）が特定できません。」と示されている。",
+            "assertionId": "missing-customer",
+            "assertionName": "不足項目が示されている"
+          },
+          {
+            "criterion": "依頼文から読み取れた商品（車載リレー）と数量（3,000個）が示されている。",
+            "passed": true,
+            "notes": "「依頼文から読み取れた内容」に 車載リレー 12V、3,000個 が示されている。",
+            "assertionId": "captured-scope",
+            "assertionName": "読み取れた範囲が示されている"
+          },
+          {
+            "criterion": "担当者が顧客名（必要に応じて希望納期）を追記すべきことが具体的に示されている。",
+            "passed": true,
+            "notes": "販売先の正式名称の追記、希望納期の具体日付への修正、顧客登録情報の確認、納期確定後の再確認が番号付きで示されている。",
+            "assertionId": "requested-followup",
+            "assertionName": "追記・修正すべき点が示されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "顧客名が特定できない依頼に対し、販売注文・購買申請を作成せず、未解決事項・読み取れた内容・追記すべき事項を整理して返している。",
+        "attachedAt": "2026-12-30T03:24:14.829Z"
+      },
+      "testData": {
+        "capturePolicy": "model-generated",
+        "captureModes": {},
+        "nodes": {}
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_needs",
+            "name": "EXTRACT_NEEDS executes",
+            "nodeCode": "EXTRACT_NEEDS"
+          },
+          {
+            "id": "path-must-execute-match_products",
+            "name": "MATCH_PRODUCTS executes",
+            "nodeCode": "MATCH_PRODUCTS"
+          },
+          {
+            "id": "path-must-execute-check_needs",
+            "name": "CHECK_NEEDS executes",
+            "nodeCode": "CHECK_NEEDS"
+          },
+          {
+            "id": "path-must-execute-report_issues",
+            "name": "REPORT_ISSUES executes",
+            "nodeCode": "REPORT_ISSUES"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-create_sales_order",
+            "name": "CREATE_SALES_ORDER does not execute",
+            "nodeCode": "CREATE_SALES_ORDER"
+          },
+          {
+            "id": "path-must-not-execute-check_shortage",
+            "name": "CHECK_SHORTAGE does not execute",
+            "nodeCode": "CHECK_SHORTAGE"
+          },
+          {
+            "id": "path-must-not-execute-create_purchase_requests",
+            "name": "CREATE_PURCHASE_REQUESTS does not execute",
+            "nodeCode": "CREATE_PURCHASE_REQUESTS"
+          },
+          {
+            "id": "path-must-not-execute-report_result",
+            "name": "REPORT_RESULT does not execute",
+            "nodeCode": "REPORT_RESULT"
+          },
+          {
+            "id": "path-must-not-execute-report_no_shortage",
+            "name": "REPORT_NO_SHORTAGE does not execute",
+            "nodeCode": "REPORT_NO_SHORTAGE"
+          }
+        ]
+      },
+      "durationMs": 11719,
+      "workflowTimeMs": 8931,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_ISSUES"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_ISSUES"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 11719,
+        "workflowTimeMs": 8931,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 1094,
+            "outputTokens": 816,
+            "totalTokens": 1910,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_NEEDS": {
+              "inputTokens": 637,
+              "outputTokens": 539,
+              "totalTokens": 1176,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_ISSUES": {
+              "inputTokens": 457,
+              "outputTokens": 277,
+              "totalTokens": 734,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_NEEDS": {
+            "totalNodeTime": 6187,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 6151,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 637,
+                "outputTokens": 539,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはネクスティエレクトロニクス（NEXTY Electronics）の営業・購買業務を支援する業務アシスタントです。顧客の依頼文から、販売注文ドラフトの作成に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の顧客ニーズの記述から、販売注文ドラフトの作成に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\n車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。\\n\\n抽出要件:\\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\\n4. items: 注文する商品ごとの配列。itemName は依頼文に書かれた商品名または型番をそのまま入れ、商品マスタの名称への変換や補完はしない。quantity は 1 以上の数値。\\n5. 商品名が曖昧な場合、または数量が読み取れない場合は、値を創作せずその明細を items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\\n6. 通貨は JPY 固定。単価・金額・在庫はこの段階では算出しない。\\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"customerName\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"requiredDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"items\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"properties\\\": {\\n          \\\"itemName\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"quantity\\\": {\\n            \\\"type\\\": \\\"number\\\"\\n          }\\n        },\\n        \\\"required\\\": [\\n          \\\"itemName\\\",\\n          \\\"quantity\\\"\\n        ]\\n      }\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"customerName\\\",\\n    \\\"items\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_047b7ae123580d33016b3479361b8887d1bbe53af1b18f1e68\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_047b7ae123580d33016b34793aef8c87d1913d532947a1abfd\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"customerName\\\":\\\"\\\",\\\"requiredDate\\\":\\\"\\\",\\\"notes\\\":\\\"急ぎで\\\",\\\"items\\\":[{\\\"itemName\\\":\\\"車載リレー\\\",\\\"quantity\\\":3000}]}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 1176,\n    \"input_tokens\" : 637,\n    \"output_tokens\" : 539\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798601014,\n  \"completed_at\" : 1798601019\n}"
+              }
+            ],
+            "llmCallTimeMs": 6151
+          },
+          "REPORT_ISSUES": {
+            "totalNodeTime": 2744,
+            "details": [
+              {
+                "index": 7,
+                "timeTaken": 2716,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 457,
+                "outputTokens": 277,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはネクスティエレクトロニクスの販売・購買業務を支援する業務アシスタントです。登録に進めない理由を日本語で簡潔に説明します。値を推測で補いません。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"次の依頼内容では、販売注文ドラフトを作成できませんでした。理由と確認事項を説明してください。\\n\\n顧客ニーズの原文:\\n車載リレーを3000個、急ぎで手配できますか。納期は来月前半でお願いします。\\n\\n商品・在庫の照合結果:\\n{\\\"ready\\\":false,\\\"issues\\\":[\\\"顧客名が特定できません。顧客名（会社名）を教えてください。\\\"],\\\"customer\\\":{\\\"name\\\":\\\"\\\",\\\"code\\\":\\\"\\\",\\\"isNewCustomer\\\":true,\\\"registeredInMaster\\\":false},\\\"requiredDate\\\":\\\"\\\",\\\"notes\\\":\\\"急ぎで\\\",\\\"lines\\\":[{\\\"lineNumber\\\":1,\\\"productCode\\\":\\\"P-008\\\",\\\"productName\\\":\\\"車載リレー 12V\\\",\\\"category\\\":\\\"電子部品\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":3000,\\\"unitPrice\\\":680,\\\"amount\\\":2040000,\\\"costPrice\\\":450,\\\"supplierCode\\\":\\\"S-004\\\",\\\"supplierName\\\":\\\"関西電子部品工業\\\",\\\"safetyStock\\\":8000,\\\"onHand\\\":9500,\\\"reserved\\\":0,\\\"onOrder\\\":3000,\\\"availableForOrder\\\":9500,\\\"shortage\\\":0,\\\"stockStatus\\\":\\\"注意\\\"}],\\\"summary\\\":{\\\"lineCount\\\":1,\\\"totalQuantity\\\":3000,\\\"estimatedAmount\\\":2040000}}\\n\\n要件:\\n- 見出しは「販売注文を作成できませんでした」とする。\\n- 未解決の事項を箇条書きで示す。\\n- 依頼文から読み取れた範囲（顧客名、商品名、数量）を示す。\\n- 担当者が追記・修正すべき点を具体的に示す。\\n- 販売注文も購買申請も作成していないことを明記する。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0deb32297952d89e016b34793c146c87d1bff76abdcd22c051\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0deb32297952d89e016b34793c636487d193528e28c2391c98\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 販売注文を作成できませんでした\\n\\n未解決の事項：\\n- 顧客名（会社名）が特定できていません。販売先の正式名称を確認してください。\\n- 納期「来月前半」が具体的な日付ではありません。希望納期を年月日で指定してください。\\n- 商品の在庫状況は「注意」です。現在の在庫は確保済みではないため、納期に間に合うか確認が必要です。\\n\\n依頼文から読み取れた内容：\\n- 顧客名：未指定\\n- 商品名：車載リレー 12V\\n- 数量：3,000個\\n- 希望納期：来月前半\\n- 備考：急ぎ\\n\\n担当者が追記・修正する事項：\\n1. 販売先の顧客名（会社名）を正式名称で追記してください。\\n2. 希望納期を具体的な年月日で指定してください。\\n3. 在庫・調達状況を確認し、納期を確定してください。\\n\\n顧客名が未特定のため、販売注文を登録できませんでした。販売注文および購買申請は作成していません。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 734,\n    \"input_tokens\" : 457,\n    \"output_tokens\" : 277\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798601020,\n  \"completed_at\" : 1798601022\n}"
+              }
+            ],
+            "llmCallTimeMs": 2716
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_NEEDS": 1,
+          "REPORT_ISSUES": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 1094,
+            "outputTokenCount": 816,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            637,
+            457
+          ],
+          "outputTokens": [
+            539,
+            277
+          ],
+          "inputTokenCount": [
+            1094
+          ],
+          "outputTokenCount": [
+            816
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 1094,
+              "outputTokenCount": 816,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 販売注文を作成できませんでした\n\n未解決の事項：\n- 顧客名（会社名）が特定できていません。販売先の正式名称を確認してください。\n- 納期「来月前半」が具体的な日付ではありません。希望納期を年月日で指定してください。\n- 商品の在庫状況は「注意」です。現在の在庫は確保済みではないため、納期に間に合うか確認が必要です。\n\n依頼文から読み取れた内容：\n- 顧客名：未指定\n- 商品名：車載リレー 12V\n- 数量：3,000個\n- 希望納期：来月前半\n- 備考：急ぎ\n\n担当者が追記・修正する事項：\n1. 販売先の顧客名（会社名）を正式名称で追記してください。\n2. 希望納期を具体的な年月日で指定してください。\n3. 在庫・調達状況を確認し、納期を確定してください。\n\n顧客名が未特定のため、販売注文を登録できませんでした。販売注文および購買申請は作成していません。",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\check-needs-false-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\check-needs-false-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\check-needs-false-path\\result.html",
+      "startedAt": "2026-12-30T03:23:32.540Z",
+      "finishedAt": "2026-12-30T03:23:44.259Z"
+    },
+    {
+      "testFile": "test/workflows/auto_so_pr_from_needs/check-shortage-false-path.json",
+      "testName": "check-shortage-false-path",
+      "scenario": {
+        "custom": false,
+        "source": "sync-plan",
+        "id": "CHECK_SHORTAGE-false-path",
+        "kind": "branch-path",
+        "intent": "Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run the true-branch data/LLM path."
+      },
+      "scenarioId": "CHECK_SHORTAGE-false-path",
+      "scenarioKind": "branch-path",
+      "executionMode": "single-turn",
+      "stepCount": 1,
+      "displayOrder": 5101,
+      "purpose": "在庫が足りている依頼では販売注文のみを作成し、購買申請を作成しないことを検証する。",
+      "displayPurpose": "Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run...",
+      "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+      "workflow": {
+        "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+        "status": "DRAFT",
+        "version": 94533519
+      },
+      "status": "passed",
+      "input": {
+        "message": "台北・エッジAIテックに、水晶振動子 16MHz を 5000個、希望納期 2027-03-01 で販売注文をお願いします。在庫で対応できるかも確認してください。"
+      },
+      "dataSource": "file",
+      "evaluationMode": "hybrid",
+      "judge": {
+        "status": "passed",
+        "provider": "local",
+        "minimumScore": 4,
+        "score": 5,
+        "passed": true,
+        "criterionResults": [
+          {
+            "criterion": "The output is grounded in the supplied workflow invocation.",
+            "passed": true,
+            "notes": "顧客名 台北・エッジAIテック、品名 水晶振動子 16MHz、数量5,000個、希望納期2027-03-01 が依頼文と一致し、引当可能在庫42,000個はマスタ照合結果に基づく。",
+            "assertionId": "invocation-data-grounding",
+            "assertionName": "Response stays grounded in the invocation"
+          },
+          {
+            "criterion": "販売注文番号、顧客名（台北・エッジAIテック）、明細（水晶振動子 16MHz 5,000個）、金額、下書き状態が示されている。",
+            "passed": true,
+            "notes": "注文番号 SO-20261230-xxxx、顧客名 台北・エッジAIテック、明細 P-009 5,000個×120円=600,000円、税60,000円、合計660,000円、下書きが表形式で示されている。",
+            "assertionId": "order-created",
+            "assertionName": "販売注文ドラフトが示されている"
+          },
+          {
+            "criterion": "全明細の不足数が0（引当可能在庫42,000 ≥ 5,000）であることが示されている。",
+            "passed": true,
+            "notes": "明細表の不足数が0個であり、引当可能在庫42,000個（発注残0）で5,000個を充足できると説明されている。",
+            "assertionId": "no-shortage",
+            "assertionName": "不足がないことが示されている"
+          },
+          {
+            "criterion": "購買申請を作成していないことと、その理由（在庫で充足）が明記されている。",
+            "passed": true,
+            "notes": "「全明細で不足数が0のため、購買申請は作成していません」と理由付きで明記されている。",
+            "assertionId": "no-purchase-request",
+            "assertionName": "購買申請を作成していない"
+          },
+          {
+            "criterion": "作成物が下書きであり担当者が確定する必要があることと、次に取るべきアクションが示されている。",
+            "passed": true,
+            "notes": "下書き状態である旨と画面での確定依頼、確定後の出荷手配という次のアクションが示されている。",
+            "assertionId": "next-actions",
+            "assertionName": "次のアクションが示されている"
+          }
+        ],
+        "unsupportedClaims": [],
+        "summary": "在庫が充足する依頼に対し販売注文ドラフトのみを作成し、全明細の不足数0を根拠に購買申請を作成していないことを明示している。数値はテストデータと一致する。",
+        "attachedAt": "2026-12-30T03:24:15.358Z"
+      },
+      "testData": {
+        "capturePolicy": "model-generated",
+        "captureModes": {},
+        "nodes": {}
+      },
+      "pathAssertions": {
+        "mustExecute": [
+          {
+            "id": "path-must-execute-extract_needs",
+            "name": "EXTRACT_NEEDS executes",
+            "nodeCode": "EXTRACT_NEEDS"
+          },
+          {
+            "id": "path-must-execute-match_products",
+            "name": "MATCH_PRODUCTS executes",
+            "nodeCode": "MATCH_PRODUCTS"
+          },
+          {
+            "id": "path-must-execute-check_needs",
+            "name": "CHECK_NEEDS executes",
+            "nodeCode": "CHECK_NEEDS"
+          },
+          {
+            "id": "path-must-execute-create_sales_order",
+            "name": "CREATE_SALES_ORDER executes",
+            "nodeCode": "CREATE_SALES_ORDER"
+          },
+          {
+            "id": "path-must-execute-check_shortage",
+            "name": "CHECK_SHORTAGE executes",
+            "nodeCode": "CHECK_SHORTAGE"
+          },
+          {
+            "id": "path-must-execute-report_no_shortage",
+            "name": "REPORT_NO_SHORTAGE executes",
+            "nodeCode": "REPORT_NO_SHORTAGE"
+          }
+        ],
+        "mustNotExecute": [
+          {
+            "id": "path-must-not-execute-report_issues",
+            "name": "REPORT_ISSUES does not execute",
+            "nodeCode": "REPORT_ISSUES"
+          },
+          {
+            "id": "path-must-not-execute-create_purchase_requests",
+            "name": "CREATE_PURCHASE_REQUESTS does not execute",
+            "nodeCode": "CREATE_PURCHASE_REQUESTS"
+          },
+          {
+            "id": "path-must-not-execute-report_result",
+            "name": "REPORT_RESULT does not execute",
+            "nodeCode": "REPORT_RESULT"
+          }
+        ]
+      },
+      "durationMs": 7328,
+      "workflowTimeMs": 5487,
+      "deterministicFailures": [],
+      "assertionSummary": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0
+      },
+      "modelBackedNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_NO_SHORTAGE"
+      ],
+      "semanticOutputNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_NO_SHORTAGE"
+      ],
+      "runtimeMetrics": {
+        "durationMs": 7328,
+        "workflowTimeMs": 5487,
+        "tokenUsage": {
+          "status": "observed",
+          "aggregate": {
+            "inputTokens": 1483,
+            "outputTokens": 606,
+            "totalTokens": 2089,
+            "modelName": "oci-agent/openai.gpt-5.6-luna",
+            "sourceFields": [
+              "computed:inputTokens+outputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+              "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+              "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+            ]
+          },
+          "nodes": {
+            "EXTRACT_NEEDS": {
+              "inputTokens": 661,
+              "outputTokens": 124,
+              "totalTokens": 785,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            },
+            "REPORT_NO_SHORTAGE": {
+              "inputTokens": 822,
+              "outputTokens": 482,
+              "totalTokens": 1304,
+              "modelName": "oci-agent/openai.gpt-5.6-luna",
+              "sourceFields": [
+                "computed:inputTokens+outputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+                "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+                "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+              ]
+            }
+          }
+        },
+        "nodeDurations": {
+          "EXTRACT_NEEDS": {
+            "totalNodeTime": 1792,
+            "details": [
+              {
+                "index": 2,
+                "timeTaken": 1758,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 661,
+                "outputTokens": 124,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはネクスティエレクトロニクス（NEXTY Electronics）の営業・購買業務を支援する業務アシスタントです。顧客の依頼文から、販売注文ドラフトの作成に必要な項目だけを正確に抽出します。依頼文に書かれていない情報を推測したり創作したりしてはいけません。\",\"role\":\"system\"},{\"content\":\"次の顧客ニーズの記述から、販売注文ドラフトの作成に必要な項目を抽出してください。\\n\\nINPUT_MESSAGE:\\n台北・エッジAIテックに、水晶振動子 16MHz を 5000個、希望納期 2027-03-01 で販売注文をお願いします。在庫で対応できるかも確認してください。\\n\\n抽出要件:\\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\\n4. items: 注文する商品ごとの配列。itemName は依頼文に書かれた商品名または型番をそのまま入れ、商品マスタの名称への変換や補完はしない。quantity は 1 以上の数値。\\n5. 商品名が曖昧な場合、または数量が読み取れない場合は、値を創作せずその明細を items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\\n6. 通貨は JPY 固定。単価・金額・在庫はこの段階では算出しない。\\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\\n\\n---- OUTPUT INSTRUCTIONS ---\\nReturn response in valid json format using below json schema: \\n {\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"customerName\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"requiredDate\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"notes\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"items\\\": {\\n      \\\"type\\\": \\\"array\\\",\\n      \\\"items\\\": {\\n        \\\"type\\\": \\\"object\\\",\\n        \\\"properties\\\": {\\n          \\\"itemName\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          },\\n          \\\"quantity\\\": {\\n            \\\"type\\\": \\\"number\\\"\\n          }\\n        },\\n        \\\"required\\\": [\\n          \\\"itemName\\\",\\n          \\\"quantity\\\"\\n        ]\\n      }\\n    }\\n  },\\n  \\\"required\\\": [\\n    \\\"customerName\\\",\\n    \\\"items\\\"\\n  ]\\n} \\n Remove the ```json markdown from the output\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_00a3aa249dd47827016b347941728887d18479c6447f87c89d\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_00a3aa249dd47827016b347942788487d18883aa4cf658c83e\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"{\\\"customerName\\\":\\\"台北・エッジAIテック\\\",\\\"requiredDate\\\":\\\"2027-03-01\\\",\\\"notes\\\":\\\"在庫で対応できるか確認希望\\\",\\\"items\\\":[{\\\"itemName\\\":\\\"水晶振動子 16MHz\\\",\\\"quantity\\\":5000}]}\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 785,\n    \"input_tokens\" : 661,\n    \"output_tokens\" : 124\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798601025,\n  \"completed_at\" : 1798601026\n}"
+              }
+            ],
+            "llmCallTimeMs": 1758
+          },
+          "REPORT_NO_SHORTAGE": {
+            "totalNodeTime": 3695,
+            "details": [
+              {
+                "index": 9,
+                "timeTaken": 3665,
+                "type": "LLM",
+                "name": "LLM Call",
+                "modelName": "oci-agent/openai.gpt-5.6-luna",
+                "modelType": "PREMIUM",
+                "inputTokens": 822,
+                "outputTokens": 482,
+                "input": "{\"model\":\"oci-agent/openai.gpt-5.6-luna\",\"reasoning_effort\":\"medium\",\"max_completion_tokens\":32000,\"parallel_tool_calls\":true,\"verbosity\":\"medium\",\"messages\":[{\"content\":\"あなたはネクスティエレクトロニクスの販売・購買業務を支援する業務アシスタントです。実行結果を日本語の業務レポートとして簡潔に報告します。与えられたデータに無い値は創作せず「未取得」と書きます。ツール名や内部処理の手順には触れません。\",\"role\":\"system\"},{\"content\":\"次の実行結果を、日本語の業務レポートとしてまとめてください。今回は在庫が足りているため購買申請は作成していません。\\n\\n顧客ニーズの原文:\\n台北・エッジAIテックに、水晶振動子 16MHz を 5000個、希望納期 2027-03-01 で販売注文をお願いします。在庫で対応できるかも確認してください。\\n\\n商品・在庫の照合結果:\\n{\\\"ready\\\":true,\\\"issues\\\":[],\\\"customer\\\":{\\\"name\\\":\\\"台北・エッジAIテック\\\",\\\"code\\\":\\\"C-009\\\",\\\"isNewCustomer\\\":false,\\\"registeredInMaster\\\":true},\\\"requiredDate\\\":\\\"2027-03-01\\\",\\\"notes\\\":\\\"在庫で対応できるか確認希望\\\",\\\"lines\\\":[{\\\"lineNumber\\\":1,\\\"productCode\\\":\\\"P-009\\\",\\\"productName\\\":\\\"水晶振動子 16MHz\\\",\\\"category\\\":\\\"電子部品\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":5000,\\\"unitPrice\\\":120,\\\"amount\\\":600000,\\\"costPrice\\\":68,\\\"supplierCode\\\":\\\"S-004\\\",\\\"supplierName\\\":\\\"関西電子部品工業\\\",\\\"safetyStock\\\":30000,\\\"onHand\\\":42000,\\\"reserved\\\":0,\\\"onOrder\\\":0,\\\"availableForOrder\\\":42000,\\\"shortage\\\":0,\\\"stockStatus\\\":\\\"注意\\\"}],\\\"summary\\\":{\\\"lineCount\\\":1,\\\"totalQuantity\\\":5000,\\\"estimatedAmount\\\":600000}}\\n\\n販売注文ドラフト:\\n{\\\"order\\\":{\\\"orderNumber\\\":\\\"SO-20261230-0323\\\",\\\"status\\\":\\\"下書き\\\",\\\"customerName\\\":\\\"台北・エッジAIテック\\\",\\\"customerCode\\\":\\\"C-009\\\",\\\"isNewCustomer\\\":false,\\\"orderDate\\\":\\\"2026-12-30\\\",\\\"requiredDate\\\":\\\"2027-03-01\\\",\\\"currency\\\":\\\"JPY\\\",\\\"notes\\\":\\\"在庫で対応できるか確認希望\\\",\\\"createdBy\\\":\\\"AIエージェント\\\",\\\"lines\\\":[{\\\"lineNumber\\\":1,\\\"productCode\\\":\\\"P-009\\\",\\\"productName\\\":\\\"水晶振動子 16MHz\\\",\\\"unit\\\":\\\"個\\\",\\\"quantity\\\":5000,\\\"unitPrice\\\":120,\\\"amount\\\":600000,\\\"availableForOrder\\\":42000,\\\"shortage\\\":0,\\\"requestedShipDate\\\":\\\"2027-03-01\\\"}],\\\"lineCount\\\":1,\\\"totalQuantity\\\":5000,\\\"subtotal\\\":600000,\\\"taxAmount\\\":60000,\\\"totalAmount\\\":660000},\\\"hasShortage\\\":false,\\\"shortageCount\\\":0,\\\"shortageLines\\\":[]}\\n\\nレポート要件:\\n- 見出しは「販売注文 作成結果」とする。\\n- 注文番号、顧客名、注文日、希望納期、通貨、明細件数、小計・消費税・合計金額、ステータス（下書き）を示す。\\n- 明細は表形式で、No、商品コード、品名、数量、単位、単価、金額、引当可能在庫、不足数を示す。\\n- 全明細で不足数が0であるため購買申請は作成していないことと、その理由（引当可能在庫と発注残で今回数量を充足）を明記する。\\n- 作成した販売注文は下書きであり、確定は担当者が画面で行うことを明記する。\\n- 最後に「次のアクション」を1〜2行で示す。\",\"role\":\"user\"}]}",
+                "output": "{\n  \"id\" : \"resp_0e4be6613a06d703016b3479434efc87d19e4c899409baff8e\",\n  \"object\" : \"response\",\n  \"model\" : \"openai.gpt-5.6-luna\",\n  \"output\" : [ {\n    \"id\" : \"msg_0e4be6613a06d703016b3479447d9487d1b1261b074da3f271\",\n    \"type\" : \"message\",\n    \"status\" : \"completed\",\n    \"role\" : \"assistant\",\n    \"content\" : [ {\n      \"type\" : \"text\",\n      \"text\" : \"# 販売注文 作成結果\\n\\n| 項目 | 内容 |\\n|---|---|\\n| 注文番号 | SO-20261230-0323 |\\n| 顧客名 | 台北・エッジAIテック |\\n| 注文日 | 2026-12-30 |\\n| 希望納期 | 2027-03-01 |\\n| 通貨 | JPY |\\n| 明細件数 | 1件 |\\n| 小計 | 600,000円 |\\n| 消費税 | 60,000円 |\\n| 合計金額 | 660,000円 |\\n| ステータス | 下書き |\\n\\n## 明細\\n\\n| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |\\n|---:|---|---|---:|---|---:|---:|---:|---:|\\n| 1 | P-009 | 水晶振動子 16MHz | 5,000 | 個 | 120円 | 600,000円 | 42,000個 | 0個 |\\n\\n全明細で不足数が0のため、購買申請は作成していません。引当可能在庫42,000個（発注残0個）で、今回の注文数量5,000個を充足できます。\\n\\n作成した販売注文は下書き状態です。確定処理は担当者が画面上で実施してください。\\n\\n## 次のアクション\\n\\n担当者は販売注文の内容を確認し、問題がなければ画面上で確定してください。  \\n出荷準備は希望納期2027-03-01に合わせて進めてください。\"\n    } ]\n  } ],\n  \"usage\" : {\n    \"total_tokens\" : 1304,\n    \"input_tokens\" : 822,\n    \"output_tokens\" : 482\n  },\n  \"status\" : \"completed\",\n  \"created_at\" : 1798601027,\n  \"completed_at\" : 1798601030\n}"
+              }
+            ],
+            "llmCallTimeMs": 3665
+          }
+        },
+        "nodeExecutionCounts": {
+          "EXTRACT_NEEDS": 1,
+          "REPORT_NO_SHORTAGE": 1
+        },
+        "runtimeAiUnitUsage": [
+          {
+            "modelCode": "oci-agent/openai.gpt-5.6-luna",
+            "modelType": "PREMIUM",
+            "actionType": "GENERAL",
+            "inputTokenCount": 1483,
+            "outputTokenCount": 606,
+            "inputDurationSeconds": 0,
+            "outputDurationSeconds": 0,
+            "invocationCount": 2,
+            "metered": true,
+            "calculatedUnitCount": 1,
+            "baseMultiplier": 5,
+            "chargedAiUnits": 5,
+            "rateCardVersion": "2026-10-16"
+          }
+        ],
+        "observed": {
+          "modelName": [
+            "oci-agent/openai.gpt-5.6-luna",
+            "oci-agent/openai.gpt-5.6-luna"
+          ],
+          "inputTokens": [
+            661,
+            822
+          ],
+          "outputTokens": [
+            124,
+            482
+          ],
+          "inputTokenCount": [
+            1483
+          ],
+          "outputTokenCount": [
+            606
+          ]
+        },
+        "aiUnits": {
+          "status": "computed",
+          "totalTokenUnits": 1,
+          "totalAiUnits": 5,
+          "nodes": {},
+          "measurementSource": "runtime-calculated",
+          "runtimeUsage": [
+            {
+              "modelCode": "oci-agent/openai.gpt-5.6-luna",
+              "modelType": "PREMIUM",
+              "actionType": "GENERAL",
+              "inputTokenCount": 1483,
+              "outputTokenCount": 606,
+              "inputDurationSeconds": 0,
+              "outputDurationSeconds": 0,
+              "invocationCount": 2,
+              "metered": true,
+              "calculatedUnitCount": 1,
+              "baseMultiplier": 5,
+              "chargedAiUnits": 5,
+              "rateCardVersion": "2026-10-16"
+            }
+          ]
+        }
+      },
+      "finalOutputPreview": "# 販売注文 作成結果\n\n| 項目 | 内容 |\n|---|---|\n| 注文番号 | SO-20261230-0323 |\n| 顧客名 | 台北・エッジAIテック |\n| 注文日 | 2026-12-30 |\n| 希望納期 | 2027-03-01 |\n| 通貨 | JPY |\n| 明細件数 | 1件 |\n| 小計 | 600,000円 |\n| 消費税 | 60,000円 |\n| 合計金額 | 660,000円 |\n| ステータス | 下書き |\n\n## 明細\n\n| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---:|---:|---:|---:|\n| 1 | P-009 | 水晶振動子 16MHz | 5,000 | 個 | 120円 | 600,000円 | 42,000個 | 0個 |\n\n全明細で不足数が0のため、購買申請は作成していません。引当可能在庫42,000個（発注残0個）で、今回の注文数量5,000個を充足できます。\n\n作成した販売注文は下書き状態です。確定処理は担当者が画面上で実施してください。\n\n## 次のアクション\n\n担当者は販売注文の内容を確認し、問題がなければ画面上で確定してください。  \n出荷準備は希望納期2027-03-01に合わせて進めてく...",
+      "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\check-shortage-false-path\\result.json",
+      "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\check-shortage-false-path\\result.md",
+      "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\check-shortage-false-path\\result.html",
+      "startedAt": "2026-12-30T03:23:44.280Z",
+      "finishedAt": "2026-12-30T03:23:51.608Z"
+    }
+  ],
+  "summaryText": "Workflow test suite passed: 3/3 passed, 0 failed, 0 needs judge.\nFilters: workflowCode=AUTO_SO_PR_FROM_NEEDS, workflowCodes=AUTO_SO_PR_FROM_NEEDS.\n\n**Reports:**\n- Workflow suite report: [suite-result.html](C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\suite-result.html)\n\n**Metrics:**\n- AI units: 15 total (3 token units, 3/3 cases computed).\n- Latency: total workflow time 21.7s across 3/3 model-backed cases.\n\n**Optimization:**\n- Model optimization is available for this workflow. 3 passing tests exercise model-backed nodes.\n- Next action: Run node-level model optimization sweep.\n- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.\n- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.\n- The sweep reports recommendations only. Applying model changes requires a separate approval.\n- Workflow-wide model comparison is also available.\n- Suggested prompt: Run a workflow-level model optimization sweep.\n\nTests:\n1. primary-path | passed | Verify the primary workflow path and final output.\n2. check-needs-false-path | passed | Exercise the false branch of CHECK_NEEDS and verify the workflow does not run th...\n3. check-shortage-false-path | passed | Exercise the false branch of CHECK_SHORTAGE and verify the workflow does not run...",
+  "tokenUsageSummary": {
+    "observedCases": 3,
+    "totalCases": 3,
+    "aggregate": {
+      "inputTokens": 4895,
+      "outputTokens": 2311,
+      "totalTokens": 7206,
+      "modelName": "oci-agent/openai.gpt-5.6-luna",
+      "sourceFields": [
+        "computed:inputTokens+outputTokens",
+        "nodeProgressMessage.nodeStepInfo.details[0].inputTokens",
+        "nodeProgressMessage.nodeStepInfo.details[0].modelName",
+        "nodeProgressMessage.nodeStepInfo.details[0].outputTokens"
+      ]
+    }
+  },
+  "aiUnitsSummary": {
+    "status": "computed",
+    "totalAiUnits": 15,
+    "totalTokenUnits": 3,
+    "computedCases": 3,
+    "totalCases": 3
+  },
+  "optimization": {
+    "available": true,
+    "status": "available",
+    "reason": "3 passing tests exercise model-backed nodes.",
+    "defaultMode": "node-level",
+    "requiresApprovalBeforeApply": true
+  },
+  "nextActions": [
+    {
+      "type": "model-optimization-sweep",
+      "label": "Run node-level model optimization sweep",
+      "userPrompt": "Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.",
+      "description": "Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.",
+      "requiresApprovalBeforeApply": true
+    },
+    {
+      "type": "workflow-level-model-sweep",
+      "label": "Run workflow-level model comparison",
+      "userPrompt": "Run a workflow-level model optimization sweep.",
+      "description": "Compares applying each candidate model across the whole workflow."
+    }
+  ],
+  "reportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\suite-result.json",
+  "markdownReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\suite-result.md",
+  "htmlReportPath": "C:\\EEE\\code\\08_work\\Fusion-Setup-Configuration-Registry\\project\\fujiwara_case2_ai_studio\\test-reports\\workflows\\auto_so_pr_from_needs\\suite-result.html",
+  "generatedAt": "2026-12-30T03:24:15.472Z"
+}

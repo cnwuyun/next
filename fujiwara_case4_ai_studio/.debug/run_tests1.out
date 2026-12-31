@@ -1,0 +1,31 @@
+﻿[aistudio-auth] Loading credentials from configured passphrase.
+[aistudio-auth] Resolving credentials (interactive=true, forceReauthorize=false)...
+[aistudio-auth] Loaded cached credentials from disk.
+[aistudio-auth] Encrypted credentials written to C:\Users\robin wu\.config\aistudio-cli\credentials.json.
+[aistudio-auth] Credential resolution finished successfully.
+--- Workflow test command result (not the final user-facing Validation and Insights section) ---
+Workflow test suite passed: 3/3 passed, 0 failed, 0 needs judge.
+Filters: workflowCode=AUTO_SO_PR_FROM_NEEDS_FUSION.
+
+**Reports:**
+- Workflow suite report: [suite-result.html](C:\EEE\code\08_work\Fusion-Setup-Configuration-Registry\project\fujiwara_case4_ai_studio\test-reports\workflows\auto_so_pr_from_needs_fusion\suite-result.html)
+
+**Metrics:**
+- AI units: 15 total (3 token units, 3/3 cases computed).
+- Latency: total workflow time 23.3s across 3/3 model-backed cases.
+
+**Optimization:**
+- Model optimization is available for this workflow. 3 passing tests exercise model-backed nodes.
+- Next action: Run node-level model optimization sweep.
+- Suggested prompt: Run the model optimization sweep for this workflow and summarize the best model placement per LLM node.
+- Creates a fresh node-level sweep, runs every candidate profile, judges results, and generates the sweep report.
+- The sweep reports recommendations only. Applying model changes requires a separate approval.
+- Workflow-wide model comparison is also available.
+- Suggested prompt: Run a workflow-level model optimization sweep.
+
+Tests:
+1. primary-path | passed | 顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフ...
+2. check-ready-false-path | passed | 顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフ...
+3. check-shortage-false-path | passed | 顧客ニーズからFusionの得意先・品目・在庫・購買先情報を照合し、販売注文をFusionへ登録したうえで、在庫不足分の購買申請をFusionへ登録するワークフ...
+For the final user-facing Validation and Insights section, run the concrete get-workflow-test-final-summary command returned by the latest focused sync plan. You may compact summaryText, but preserve material content and render every requiredReportLinks entry exactly once.
+--- End workflow test command result ---

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1020" viewBox="0 0 1500 1020" role="img" aria-labelledby="title desc">
+  <title id="title">販売注文 NX-SO-2027-0003 関連データ図</title>
+  <desc id="desc">Fusion Order Hub に登録した販売注文のヘッダー、明細、得意先・請求先・出荷先、価格戦略・価格表、品目マスタ、在庫組織の関係を示す図</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5a6a"/>
+    </marker>
+    <style>
+      .bg { fill: #fbfcfd; }
+      .title { font: 700 26px 'Yu Gothic','Meiryo','MS Gothic',sans-serif; fill: #16324f; }
+      .subtitle { font: 400 13px 'Yu Gothic','Meiryo','MS Gothic',sans-serif; fill: #5a6b7b; }
+      .box-title { font: 700 13px 'Yu Gothic','Meiryo','MS Gothic',sans-serif; fill: #ffffff; }
+      .label { font: 400 10.5px 'Yu Gothic','Meiryo','MS Gothic',sans-serif; fill: #5d6b78; }
+      .value { font: 600 11.5px 'Yu Gothic','Meiryo','MS Gothic',sans-serif; fill: #1d2b38; }
+      .mono { font: 400 10.5px 'Consolas','Courier New',monospace; fill: #1d2b38; }
+      .small { font: 400 9.5px 'Yu Gothic','Meiryo','MS Gothic',sans-serif; fill: #6b7885; }
+      .arrow-label { font: 400 9.5px 'Yu Gothic','Meiryo','MS Gothic',sans-serif; fill: #4a5a6a; }
+      .th { font: 700 10px 'Yu Gothic','Meiryo','MS Gothic',sans-serif; fill: #33475b; }
+      .td { font: 400 11px 'Yu Gothic','Meiryo','MS Gothic',sans-serif; fill: #1d2b38; }
+      .td-num { font: 400 11px 'Consolas','Courier New',monospace; fill: #1d2b38; text-anchor: end; }
+      .line { stroke: #4a5a6a; stroke-width: 1.6; fill: none; }
+      .line-dash { stroke: #8a97a4; stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+      .box-header { fill: #1f4e79; }
+      .box-lines { fill: #245c73; }
+      .box-site { fill: #2f6f47; }
+      .box-price { fill: #5b3f8c; }
+      .box-item { fill: #8a6d3b; }
+      .box-bu { fill: #37474f; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1500" height="1020"/>
+
+  <!-- タイトル -->
+  <text class="title" x="40" y="46">販売注文 関連データ図</text>
+  <text class="subtitle" x="40" y="70">Sales Order NX-SO-2027-0003 ／ OrderKey LEG1:NX-SO-2027-0003 ／ Status OPEN ／ 事業単位 Supremo US Business Unit</text>
+  <line x1="40" y1="84" x2="1460" y2="84" stroke="#16324f" stroke-width="1.4"/>
+
+  <!-- 事業単位 -->
+  <g>
+    <rect x="40" y="130" width="350" height="110" rx="6" fill="#eceff1" stroke="#37474f" stroke-width="1.2"/>
+    <path d="M40 136 a6 6 0 0 1 6 -6 h338 a6 6 0 0 1 6 6 v24 h-350 z" class="box-bu"/>
+    <text class="box-title" x="54" y="151">事業単位 / Business Unit</text>
+    <text class="label" x="54" y="184">BusinessUnitId</text><text class="mono" x="170" y="184">300000180010546</text>
+    <text class="label" x="54" y="206">Name</text><text class="value" x="170" y="206">Supremo US Business Unit</text>
+    <text class="label" x="54" y="228">通貨 / Currency</text><text class="value" x="170" y="228">USD</text>
+  </g>
+
+  <!-- 得意先（CX アカウント） -->
+  <g>
+    <rect x="40" y="300" width="350" height="140" rx="6" fill="#eef7f1" stroke="#2f6f47" stroke-width="1.2"/>
+    <path d="M40 306 a6 6 0 0 1 6 -6 h338 a6 6 0 0 1 6 6 v24 h-350 z" class="box-site"/>
+    <text class="box-title" x="54" y="321">得意先 / Sold-to Party (CX Account)</text>
+    <text class="label" x="54" y="354">PartyId</text><text class="mono" x="170" y="354">100000471905962</text>
+    <text class="label" x="54" y="376">PartyNumber</text><text class="value" x="170" y="376">22108（Sykes Gym）</text>
+    <text class="label" x="54" y="398">SalesProfile</text><text class="mono" x="170" y="398">282468 / ACTIVE</text>
+    <text class="label" x="54" y="420">国 / Country</text><text class="value" x="170" y="420">US（ROCKFORD, IL 61105）</text>
+  </g>
+
+  <!-- 請求先 -->
+  <g>
+    <rect x="40" y="480" width="350" height="120" rx="6" fill="#eef7f1" stroke="#2f6f47" stroke-width="1.2"/>
+    <path d="M40 486 a6 6 0 0 1 6 -6 h338 a6 6 0 0 1 6 6 v24 h-350 z" class="box-site"/>
+    <text class="box-title" x="54" y="501">請求先 / Bill-to Customer</text>
+    <text class="label" x="54" y="534">CustomerAccountId</text><text class="mono" x="180" y="534">300000180483114</text>
+    <text class="label" x="54" y="556">SiteUseId</text><text class="mono" x="180" y="556">300000180483118</text>
+    <text class="label" x="54" y="578">AddressId（採番）</text><text class="mono" x="180" y="578">300000343901206</text>
+  </g>
+
+  <!-- 出荷先 -->
+  <g>
+    <rect x="40" y="620" width="350" height="120" rx="6" fill="#eef7f1" stroke="#2f6f47" stroke-width="1.2"/>
+    <path d="M40 626 a6 6 0 0 1 6 -6 h338 a6 6 0 0 1 6 6 v24 h-350 z" class="box-site"/>
+    <text class="box-title" x="54" y="641">出荷先 / Ship-to Customer</text>
+    <text class="label" x="54" y="674">PartyId</text><text class="mono" x="180" y="674">100000471905962</text>
+    <text class="label" x="54" y="696">SiteId</text><text class="mono" x="180" y="696">300000180483116</text>
+    <text class="label" x="54" y="718">AddressId（採番）</text><text class="mono" x="180" y="718">300000343901205</text>
+  </g>
+
+  <!-- 受注ヘッダー -->
+  <g>
+    <rect x="430" y="95" width="640" height="310" rx="6" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.6"/>
+    <path d="M430 101 a6 6 0 0 1 6 -6 h628 a6 6 0 0 1 6 6 v24 h-640 z" class="box-header"/>
+    <text class="box-title" x="446" y="116">販売注文ヘッダー / Sales Order Header（salesOrdersForOrderHub）</text>
+
+    <text class="label" x="446" y="158">受注キー / OrderKey</text><text class="mono" x="650" y="158">LEG1:NX-SO-2027-0003</text>
+    <text class="label" x="446" y="184">HeaderId / Status</text><text class="mono" x="650" y="184">300000343901204 / OPEN</text>
+    <text class="label" x="446" y="210">外部番号 / Source</text><text class="mono" x="650" y="210">LEG1 : NX-SO-2027-0003（SourceTransactionId）</text>
+    <text class="label" x="446" y="236">事業単位 / BU</text><text class="value" x="650" y="236">Supremo US Business Unit（300000180010546）</text>
+    <text class="label" x="446" y="262">得意先 / Sold-to</text><text class="value" x="650" y="262">Sykes Gym（22108 / PartyId 100000471905962）</text>
+    <text class="label" x="446" y="288">通貨 / 出荷予定日</text><text class="value" x="650" y="288">USD ／ 2027-01-20</text>
+    <text class="label" x="446" y="314">価格戦略 / Segment</text><text class="value" x="650" y="314">Fitness Center（300000180482864）／ SPFC1</text>
+    <text class="label" x="446" y="340">FreezePriceFlag</text><text class="value" x="650" y="340">false（外部システム既定の true から明示変更）</text>
+    <text class="label" x="446" y="366">TransactionOn</text><text class="mono" x="650" y="366">2026-12-27 14:40:38 UTC</text>
+    <text class="small" x="446" y="390">合計: 明細 ExtendedAmount の合計 5,600 USD ／ OrderedTotal は未計算</text>
+  </g>
+
+  <!-- 受注明細 -->
+  <g>
+    <rect x="430" y="440" width="640" height="230" rx="6" fill="#f2f7fa" stroke="#245c73" stroke-width="1.4"/>
+    <path d="M430 446 a6 6 0 0 1 6 -6 h628 a6 6 0 0 1 6 6 v24 h-640 z" class="box-lines"/>
+    <text class="box-title" x="446" y="461">受注明細 / Order Lines（child/lines・2 行）</text>
+
+    <text class="th" x="446" y="500">No.</text>
+    <text class="th" x="476" y="500">品目コード</text>
+    <text class="th" x="566" y="500">品目名 / Description</text>
+    <text class="th" x="838" y="500">単位</text>
+    <text class="th" x="898" y="500" text-anchor="end">数量</text>
+    <text class="th" x="962" y="500" text-anchor="end">単価</text>
+    <text class="th" x="1044" y="500" text-anchor="end">金額</text>
+    <line x1="446" y1="508" x2="1054" y2="508" stroke="#b9c7d3" stroke-width="1"/>
+
+    <text class="td" x="446" y="530">1</text>
+    <text class="mono" x="476" y="530">FIT3205</text>
+    <text class="td" x="566" y="530">FIT 3205 Cardio-Fitness Machine</text>
+    <text class="td" x="838" y="530">ECH</text>
+    <text class="td-num" x="906" y="530">2</text>
+    <text class="td-num" x="970" y="530">1,400</text>
+    <text class="td-num" x="1044" y="530">2,800</text>
+    <text class="small" x="476" y="546">LineId 300000343901208 ／ ProductId 300000269157176 ／ Status RES_MANUAL</text>
+
+    <text class="td" x="446" y="580">2</text>
+    <text class="mono" x="476" y="580">FIT2000</text>
+    <text class="td" x="566" y="580">FIT 2000 Treadmill</text>
+    <text class="td" x="838" y="580">ECH</text>
+    <text class="td-num" x="906" y="580">4</text>
+    <text class="td-num" x="970" y="580">700</text>
+    <text class="td-num" x="1044" y="580">2,800</text>
+    <text class="small" x="476" y="596">LineId 300000343901210 ／ ProductId 300000180065744 ／ Status AWAIT_SHIP</text>
+
+    <text class="small" x="446" y="626">価格表 AppliedPriceListName = Commercial Fitness（AppliedPriceListId 300000180482806）／ PricedOn 設定済み</text>
+    <text class="small" x="446" y="646">在庫組織 InventoryOrganizationId = 300000047274441（000 / Operations）</text>
+  </g>
+
+  <!-- 価格戦略 -->
+  <g>
+    <rect x="1110" y="95" width="350" height="140" rx="6" fill="#f3f0fa" stroke="#5b3f8c" stroke-width="1.2"/>
+    <path d="M1110 101 a6 6 0 0 1 6 -6 h338 a6 6 0 0 1 6 6 v24 h-350 z" class="box-price"/>
+    <text class="box-title" x="1124" y="116">価格戦略 / Pricing Strategy</text>
+    <text class="label" x="1124" y="150">PricingStrategyId</text><text class="mono" x="1250" y="150">300000180482864</text>
+    <text class="label" x="1124" y="172">StrategyName</text><text class="value" x="1250" y="172">Fitness Center</text>
+    <text class="label" x="1124" y="194">PricingSegmentCode</text><text class="mono" x="1250" y="194">SPFC1</text>
+    <text class="label" x="1124" y="216">PricingSegment</text><text class="value" x="1250" y="216">Supremo Fitness Center Segment</text>
+  </g>
+
+  <!-- 価格表 -->
+  <g>
+    <rect x="1110" y="265" width="350" height="140" rx="6" fill="#f3f0fa" stroke="#5b3f8c" stroke-width="1.2"/>
+    <path d="M1110 271 a6 6 0 0 1 6 -6 h338 a6 6 0 0 1 6 6 v24 h-350 z" class="box-price"/>
+    <text class="box-title" x="1124" y="286">価格表 / Price List</text>
+    <text class="label" x="1124" y="320">PriceListId</text><text class="mono" x="1250" y="320">300000180482806</text>
+    <text class="label" x="1124" y="342">PriceListName</text><text class="value" x="1250" y="342">Commercial Fitness</text>
+    <text class="label" x="1124" y="364">Type / 通貨</text><text class="value" x="1250" y="364">Segment price list ／ USD</text>
+    <text class="label" x="1124" y="386">Status</text><text class="value" x="1250" y="386">APPROVED</text>
+  </g>
+
+  <!-- 品目マスタ -->
+  <g>
+    <rect x="1110" y="435" width="350" height="200" rx="6" fill="#f8f5ee" stroke="#8a6d3b" stroke-width="1.2"/>
+    <path d="M1110 441 a6 6 0 0 1 6 -6 h338 a6 6 0 0 1 6 6 v24 h-350 z" class="box-item"/>
+    <text class="box-title" x="1124" y="456">品目マスタ / Item Master（itemsV2）</text>
+    <text class="mono" x="1124" y="486">FIT3205</text><text class="value" x="1190" y="486">FIT 3205 Cardio-Fitness Machine</text>
+    <text class="small" x="1124" y="504">ItemId 300000269157176 ／ 主単位 Ea ／ クラス Cardio Fitness</text>
+    <text class="mono" x="1124" y="536">FIT2000</text><text class="value" x="1190" y="536">FIT 2000 Treadmill</text>
+    <text class="small" x="1124" y="554">ItemId 300000180065744 ／ 主単位 Ea ／ 組織 000・500・510 に存在</text>
+    <text class="small" x="1124" y="586">受注単位は ECH（Each）。主単位 Ea は UOM コードとして不可。</text>
+    <text class="small" x="1124" y="604">参照受注と同じ ECH を使用した。</text>
+    <text class="small" x="1124" y="624">Freight/Asset: AssetTracked（FIT3205）</text>
+  </g>
+
+  <!-- 在庫組織 -->
+  <g>
+    <rect x="1110" y="665" width="350" height="90" rx="6" fill="#f8f5ee" stroke="#8a6d3b" stroke-width="1.2"/>
+    <path d="M1110 671 a6 6 0 0 1 6 -6 h338 a6 6 0 0 1 6 6 v24 h-350 z" class="box-item"/>
+    <text class="box-title" x="1124" y="686">在庫組織 / Inventory Organization</text>
+    <text class="label" x="1124" y="718">OrganizationId</text><text class="mono" x="1230" y="718">300000047274441</text>
+    <text class="label" x="1124" y="740">Code / Name</text><text class="value" x="1230" y="740">000 / Operations</text>
+  </g>
+
+  <!-- 価格付け説明 -->
+  <g>
+    <rect x="430" y="700" width="640" height="130" rx="6" fill="#f7f9fb" stroke="#8a97a4" stroke-width="1"/>
+    <text class="value" x="446" y="726">明細の価格付けフロー</text>
+    <text class="small" x="446" y="750">① ヘッダーの PricingStrategyId と PricingSegmentCode で価格戦略・セグメントを決定</text>
+    <text class="small" x="446" y="770">② セグメントに紐づく価格表 Commercial Fitness の charge を検索（品目 × ECH × USD）</text>
+    <text class="small" x="446" y="790">③ 明細の UnitListPrice / UnitSellingPrice を設定し、ExtendedAmount を算出（2,800 + 2,800 = 5,600 USD）</text>
+    <text class="small" x="446" y="812">※ 外部システム（LEG1）は FreezePriceFlag が既定 true。false 指定が無いと FOM-4515095 で失敗</text>
+  </g>
+
+  <!-- 凡例 -->
+  <g>
+    <rect x="40" y="790" width="350" height="120" rx="6" fill="#ffffff" stroke="#c8d2dc" stroke-width="1"/>
+    <text class="value" x="54" y="814">凡例 / Legend</text>
+    <rect x="54" y="826" width="14" height="10" fill="#1f4e79"/><text class="small" x="76" y="835">受注ヘッダー</text>
+    <rect x="176" y="826" width="14" height="10" fill="#245c73"/><text class="small" x="198" y="835">受注明細</text>
+    <rect x="54" y="850" width="14" height="10" fill="#2f6f47"/><text class="small" x="76" y="859">得意先・請求先・出荷先</text>
+    <rect x="54" y="874" width="14" height="10" fill="#5b3f8c"/><text class="small" x="76" y="883">価格戦略・価格表</text>
+    <rect x="176" y="874" width="14" height="10" fill="#8a6d3b"/><text class="small" x="198" y="883">品目・在庫組織</text>
+    <line x1="54" y1="894" x2="74" y2="894" class="line"/><text class="small" x="82" y="898">参照関係（矢印）</text>
+  </g>
+
+  <!-- 矢印: 事業単位 → ヘッダー -->
+  <line x1="390" y1="185" x2="428" y2="185" class="line" marker-end="url(#arrow)"/>
+
+  <!-- 矢印: ヘッダー → 得意先・サイト（トランク） -->
+  <path d="M430 300 H410 V680" class="line"/>
+  <line x1="410" y1="370" x2="392" y2="370" class="line" marker-end="url(#arrow)"/>
+  <line x1="410" y1="540" x2="392" y2="540" class="line" marker-end="url(#arrow)"/>
+  <line x1="410" y1="680" x2="392" y2="680" class="line" marker-end="url(#arrow)"/>
+  <circle cx="410" cy="300" r="3" fill="#4a5a6a"/>
+  <circle cx="410" cy="370" r="3" fill="#4a5a6a"/>
+  <circle cx="410" cy="540" r="3" fill="#4a5a6a"/>
+  <text class="arrow-label" x="424" y="292" text-anchor="end">BuyingPartyId ／ bill-to SiteUseId ／ ship-to SiteId</text>
+
+  <!-- 矢印: ヘッダー → 明細 -->
+  <line x1="750" y1="405" x2="750" y2="438" class="line" marker-end="url(#arrow)"/>
+  <text class="arrow-label" x="758" y="428">1:N（HeaderId 300000343901204）</text>
+
+  <!-- 矢印: ヘッダー → 価格戦略 -->
+  <line x1="1070" y1="165" x2="1108" y2="165" class="line" marker-end="url(#arrow)"/>
+
+  <!-- 矢印: 価格戦略 → 価格表 -->
+  <line x1="1285" y1="235" x2="1285" y2="263" class="line" marker-end="url(#arrow)"/>
+  <text class="arrow-label" x="1294" y="255">segment</text>
+
+  <!-- 矢印: 明細 → 品目・価格表・在庫組織 -->
+  <line x1="1070" y1="500" x2="1108" y2="500" class="line" marker-end="url(#arrow)"/>
+
+  <path d="M1070 560 H1090 V345 H1108" class="line" marker-end="url(#arrow)"/>
+
+  <line x1="1070" y1="610" x2="1108" y2="690" class="line" marker-end="url(#arrow)"/>
+
+  <!-- フッター -->
+  <line x1="40" y1="944" x2="1460" y2="944" stroke="#c8d2dc" stroke-width="1"/>
+  <text class="small" x="40" y="966">出典: Fusion Order Hub REST（salesOrdersForOrderHub / child/lines / child/billToCustomer / child/shipToCustomer）・itemsV2・priceLists・pricingStrategies（取得 2026-12-27）</text>
+  <text class="small" x="40" y="986">生成: FSCR 販売注文 REST 取込スキル（scm.order-management.orders.import-sales-orders-rest）／ 値は取得時点のもの</text>
+</svg>

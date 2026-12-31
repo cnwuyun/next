@@ -1,0 +1,250 @@
+{
+  "requiredContinuation": {
+    "appliesWhen": "active-sync-request",
+    "blocking": true,
+    "finalResponseAllowed": false,
+    "currentStep": "complete-local-workflow-judge",
+    "nextAction": "Write the judge result to the exact requested path, run the applicable attach command, and resume the owning sync plan until its latest focused plan permits the final response.",
+    "completionAuthority": "latest-owning-sync-plan"
+  },
+  "testName": "primary-path",
+  "workflow": {
+    "workflowCode": "AUTO_SO_PR_FROM_NEEDS",
+    "status": "DRAFT",
+    "version": 94533519
+  },
+  "testFile": "test/workflows/auto_so_pr_from_needs/primary-path.json",
+  "reportPath": "test-reports/workflows/auto_so_pr_from_needs/primary-path/result.json",
+  "dataSource": "live",
+  "evaluationMode": "hybrid",
+  "finalOutput": "# 販売注文・購買申請 作成結果\n\n## 販売注文\n\n- **注文番号**：SO-20261230-0319\n- **顧客名**：関西モビリティシステムズ（顧客コード：C-002、新規顧客：いいえ）\n- **注文日**：2026-12-30\n- **希望納期**：2027-02-15\n- **通貨**：JPY\n- **明細件数**：2件\n- **小計**：17,040,000円\n- **消費税**：1,704,000円\n- **合計金額**：18,744,000円\n- **ステータス**：下書き\n\n### 販売注文明細\n\n| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---:|---:|---:|---:|\n| 1 | P-003 | CMOSイメージセンサー 8MP | 2,500 | 個 | 4,800円 | 12,000,000円 | 700 | 1,800 |\n| 2 | P-007 | 高周波コネクタ | 12,000 | 個 | 420円 | 5,040,000円 | 7,800 | 4,200 |\n\n## 購買申請\n\n| 申請番号 | 仕入先名 | 明細（商品コード・品名） | 数量 | 仕入単価 | 金額 | 合計金額 | ステータス |\n|---|---|---|---:|---:|---:|---:|---|\n| PR-20261230-S001 | 東都セミコンダクター（S-001） | P-003：CMOSイメージセンサー 8MP | 1,800個 | 3,500円 | 6,300,000円 | 6,300,000円 | 下書き |\n| PR-20261230-S002 | 上海微電子部品（S-002） | P-007：高周波コネクタ | 4,200個 | 260円 | 1,092,000円 | 1,092,000円 | 下書き |\n\n- **購買申請合計**：2件、7,392,000円\n\n### 在庫不足の判定根拠\n\n不足数は「今回注文数量 − 引当可能在庫 − 発注残」で算出しています。  \nCMOSイメージセンサー 8MPは2,500−700−0＝1,800個、高周波コネクタは12,000−7,800−0＝4,200個が不足しています。\n\n販売注文および購買申請はいずれも**下書き**です。確定処理は担当者が画面で実施してください。\n\n## 次のアクション\n\n担当者は販売注文 SO-20261230-0319 と購買申請2件の内容を確認し、画面上で確定してください。  \nあわせて、希望納期（2027-02-15）に間に合うよう、仕入先への納期確認を実施してください。",
+  "deterministic": {
+    "passed": true,
+    "failures": [],
+    "checks": [
+      {
+        "category": "workflow",
+        "assertion": "finishReason",
+        "expected": "Workflow execution must not finish with error.",
+        "passed": true
+      },
+      {
+        "category": "output",
+        "assertion": "nonEmptyOutput",
+        "expected": "Workflow execution must produce a final answer.",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-extract_needs",
+        "assertionName": "EXTRACT_NEEDS executes",
+        "expected": "EXTRACT_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-match_products",
+        "assertionName": "MATCH_PRODUCTS executes",
+        "expected": "MATCH_PRODUCTS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-check_needs",
+        "assertionName": "CHECK_NEEDS executes",
+        "expected": "CHECK_NEEDS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-create_sales_order",
+        "assertionName": "CREATE_SALES_ORDER executes",
+        "expected": "CREATE_SALES_ORDER",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-check_shortage",
+        "assertionName": "CHECK_SHORTAGE executes",
+        "expected": "CHECK_SHORTAGE",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-create_purchase_requests",
+        "assertionName": "CREATE_PURCHASE_REQUESTS executes",
+        "expected": "CREATE_PURCHASE_REQUESTS",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustExecute",
+        "assertionId": "path-must-execute-report_result",
+        "assertionName": "REPORT_RESULT executes",
+        "expected": "REPORT_RESULT",
+        "observed": "Executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_issues",
+        "assertionName": "REPORT_ISSUES does not execute",
+        "expected": "REPORT_ISSUES",
+        "observed": "Not executed",
+        "passed": true
+      },
+      {
+        "category": "path",
+        "assertion": "mustNotExecute",
+        "assertionId": "path-must-not-execute-report_no_shortage",
+        "assertionName": "REPORT_NO_SHORTAGE does not execute",
+        "expected": "REPORT_NO_SHORTAGE",
+        "observed": "Not executed",
+        "passed": true
+      }
+    ]
+  },
+  "assertions": {
+    "contains": [],
+    "notContains": []
+  },
+  "pathAssertions": {
+    "mustExecute": [
+      "EXTRACT_NEEDS",
+      "MATCH_PRODUCTS",
+      "CHECK_NEEDS",
+      "CREATE_SALES_ORDER",
+      "CHECK_SHORTAGE",
+      "CREATE_PURCHASE_REQUESTS",
+      "REPORT_RESULT"
+    ],
+    "mustNotExecute": [
+      "REPORT_ISSUES",
+      "REPORT_NO_SHORTAGE"
+    ]
+  },
+  "judge": {
+    "minimumScore": 4,
+    "expectedOutcome": "販売注文ドラフト（注文番号・顧客名・明細・金額・下書き状態）と、在庫不足分を仕入先ごとにまとめた購買申請ドラフト2件が、日本語の業務レポートとして示される。",
+    "rubric": [
+      "販売注文番号、顧客名（関西モビリティシステムズ）、注文日、希望納期、通貨JPY、明細件数2件、合計金額、ステータスが下書きであることが示されている。",
+      "CMOSイメージセンサー 8MP（2,500個、引当可能在庫700、不足1,800）と高周波コネクタ（12,000個、引当可能在庫7,800、不足4,200）が表形式で示されている。",
+      "東都セミコンダクター（S-001）と上海微電子部品（S-002）の2件の購買申請ドラフトが、申請番号・数量・仕入単価・金額・下書き状態とともに示されている。",
+      "不足数が『今回注文数量 − 引当可能在庫 − 発注残』で算出されたことが説明されている。",
+      "作成物は下書きであり担当者が確定する必要があることと、次に取るべきアクションが1〜2行で示されている。"
+    ],
+    "authoring": {
+      "source": "model-authored",
+      "scenarioId": "primary-path",
+      "semanticNodeCodes": [
+        "EXTRACT_NEEDS",
+        "REPORT_RESULT"
+      ],
+      "terminalOwnerCodes": [
+        "REPORT_RESULT"
+      ],
+      "contractHash": "a0c610054b3c0f99"
+    }
+  },
+  "invocationEvidence": {
+    "source": "executed-runtime-input",
+    "invocations": [
+      {
+        "inputPreview": {
+          "message": "関西モビリティシステムズ向けに、CMOSイメージセンサー 8MP を 2500個、高周波コネクタを 12000個、希望納期 2027-02-15 で販売注文を起票してください。在庫が足りない分は購買申請もお願いします。"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "semanticRuntimeEvidence": {
+    "source": "captured-runtime-node-values",
+    "nodes": [
+      {
+        "nodeCode": "REPORT_RESULT",
+        "role": "terminal-output-owner",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "次の実行結果を、日本語の業務レポートとしてまとめてください。\n\n顧客ニーズの原文:\n関西モビリティシステムズ向けに、CMOSイメージセンサー 8MP を 2500個、高周波コネクタを 12000個、希望納期 2027-02-15 で販売注文を起票してください。在庫が足りない分は購買申請もお願いします。\n\n商品・在庫の照合結果:\n{\"ready\":true,\"issues\":[],\"customer\":{\"name\":\"関西モビリティシステムズ\",\"code\":\"C-002\",\"isNewCustomer\":false,\"registeredInMaster\":true},\"requiredDate\":\"2027-02-15\",\"notes\":\"在庫が足りない分は購買申請もお願いします。\",\"lines\":[{\"lineNumber\":1,\"productCode\":\"P-003\",\"productName\":\"CMOSイメージセンサー 8MP\",\"category\":\"半導体\",\"unit\":\"個\",\"quantity\":2500,\"unitPrice\":4800,\"amount\":12000000,\"costPrice\":3500,\"supplierCode\":\"S-001\",\"supplierName\":\"東都セミコンダクター\",\"safetyStock\":2000,\"onHand\":2500,\"reserved\":1800,\"onOrder\":0,\"availableForOrder\":700,\"shortage\":1800,\"stockStatus\":\"不足\"},{\"lineNumber\":2,\"productCode\":\"P-007\",\"productName\":\"高周波コネクタ\",\"category\":\"電子部品\",\"unit\":\"個\",\"quantity\":12000,\"unitPrice\":420,\"amount\":5040000,\"costPrice\":260,\"supplierCode\":\"S-002\",\"supplierName\":\"上海微電子部品\",\"safetyStock\":10000,\"onHand\":7800,\"reserved\":0,\"onOrder\":0,\"availableForOrder\":7800,\"shortage\":4200,\"stockStatus\":\"不足\"}],\"summary\":{\"lineCount\":2,\"totalQuantity\":14500,\"estimatedAmount\":17040000}}\n\n販売注文ドラフト:\n{\"order\":{\"orderNumber\":\"SO-20261230-0319\",\"status\":\"下書き\",\"customerName\":\"関西モビリティシステムズ\",\"customerCode\":\"C-002\",\"isNewCustomer\":false,\"orderDate\":\"2026-12-30\",\"requiredDate\":\"2027-02-15\",\"currency\":\"JPY\",\"notes\":\"在庫が足りない分は購買申請もお願いします。\",\"createdBy\":\"AIエージェント\",\"lines\":[{\"lineNumber\":1,\"productCode\":\"P-003\",\"productName\":\"CMOSイメージセンサー 8MP\",\"unit\":\"個\",\"quantity\":2500,\"unitPrice\":4800,\"amount\":12000000,\"availableForOrder\":700,\"shortage\":1800,\"requestedShipDate\":\"2027-02-15\"},{\"lineNumber\":2,\"productCode\":\"P-007\",\"productName\":\"高周波コネクタ\",\"unit\":\"個\",\"quantity\":12000,\"unitPrice\":420,\"amount\":5040000,\"availableForOrder\":7800,\"shortage\":4200,\"requestedShipDate\":\"2027-02-15\"}],\"lineCount\":2,\"totalQuantity\":14500,\"subtotal\":17040000,\"taxAmount\":1704000,\"totalAmount\":18744000},\"hasShortage\":true,\"shortageCount\":2,\"shortageLines\":[{\"productCode\":\"P-003\",\"productName\":\"CMOSイメージセンサー 8MP\",\"unit\":\"個\",\"supplierCode\":\"S-001\",\"supplierName\":\"東都セミコンダクター\",\"orderedQuantity\":2500,\"availableForOrder\":700,\"onOrder\":0,\"shortage\":1800,\"costPrice\":3500},{\"productCode\":\"P-007\",\"productName\":\"高周波コネクタ\",\"unit\":\"個\",\"supplierCode\":\"S-002\",\"supplierName\":\"上海微電子部品\",\"orderedQuantity\":12000,\"availableForOrder\":7800,\"onOrder\":0,\"shortage\":4200,\"costPrice\":260}]}\n\n購買申請ドラフト:\n{\"created\":[{\"requestNumber\":\"PR-20261230-S001\",\"status\":\"下書き\",\"requestDate\":\"2026-12-30\",\"supplierCode\":\"S-001\",\"supplierName\":\"東都セミコンダクター\",\"currency\":\"JPY\",\"salesOrderNumber\":\"SO-20261230-0319\",\"notes\":\"販売注文 SO-20261230-0319 の在庫不足分を補充\",\"items\":[{\"productCode\":\"P-003\",\"productName\":\"CMOSイメージセンサー 8MP\",\"unit\":\"個\",\"quantity\":1800,\"unitPrice\":3500,\"amount\":6300000,\"reason\":\"在庫不足分（注文 2500 / 引当可能在庫 700 / 発注残 0）\"}],\"itemCount\":1,\"totalAmount\":6300000},{\"requestNumber\":\"PR-20261230-S002\",\"status\":\"下書き\",\"requestDate\":\"2026-12-30\",\"supplierCode\":\"S-002\",\"supplierName\":\"上海微電子部品\",\"currency\":\"JPY\",\"salesOrderNumber\":\"SO-20261230-0319\",\"notes\":\"販売注文 SO-20261230-0319 の在庫不足分を補充\",\"items\":[{\"productCode\":\"P-007\",\"productName\":\"高周波コネクタ\",\"unit\":\"個\",\"quantity\":4200,\"unitPrice\":260,\"amount\":1092000,\"reason\":\"在庫不足分（注文 12000 / 引当可能在庫 7800 / 発注残 0）\"}],\"itemCount\":1,\"totalAmount\":1092000}],\"count\":2,\"totalAmount\":7392000,\"message\":\"2件の購買申請ドラフトを仕入先ごとに作成しました。\"}\n\nレポート要件:\n- 見出しは「販売注文・購買申請 作成結果」とする。\n- 「販売注文」節に、注文番号、顧客名（顧客コード、新規顧客かどうか）、注文日、希望納期、通貨、明細件数、小計・消費税・合計金額、ステータス（下書き）を示す。\n- 販売注文明細は表形式で、No、商品コード、品名、数量、単位、単価、金額、引当可能在庫、不足数を示す。\n- 「購買申請」節に、仕入先ごとの申請番号、仕入先名、明細（商品コード・品名・数量・仕入単価・金額）、合計金額、ステータス（下書き）を表形式で示す。\n- 在庫不足の判定根拠（不足数 = 今回注文数量 − 引当可能在庫 − 発注残）を1〜2行で説明する。\n- 作成物はいずれも下書きであり、確定は担当者が画面で行うことを明記する。\n- 最後に「次のアクション」を1〜2行で示す。",
+        "outputPreview": "# 販売注文・購買申請 作成結果\n\n## 販売注文\n\n- **注文番号**：SO-20261230-0319\n- **顧客名**：関西モビリティシステムズ（顧客コード：C-002、新規顧客：いいえ）\n- **注文日**：2026-12-30\n- **希望納期**：2027-02-15\n- **通貨**：JPY\n- **明細件数**：2件\n- **小計**：17,040,000円\n- **消費税**：1,704,000円\n- **合計金額**：18,744,000円\n- **ステータス**：下書き\n\n### 販売注文明細\n\n| No | 商品コード | 品名 | 数量 | 単位 | 単価 | 金額 | 引当可能在庫 | 不足数 |\n|---:|---|---|---:|---|---:|---:|---:|---:|\n| 1 | P-003 | CMOSイメージセンサー 8MP | 2,500 | 個 | 4,800円 | 12,000,000円 | 700 | 1,800 |\n| 2 | P-007 | 高周波コネクタ | 12,000 | 個 | 420円 | 5,040,000円 | 7,800 | 4,200 |\n\n## 購買申請\n\n| 申請番号 | 仕入先名 | 明細（商品コード・品名） | 数量 | 仕入単価 | 金額 | 合計金額 | ステータス |\n|---|---|---|---:|---:|---:|---:|---|\n| PR-20261230-S001 | 東都セミコンダクター（S-001） | P-003：CMOSイメージセンサー 8MP | 1,800個 | 3,500円 | 6,300,000円 | 6,300,000円 | 下書き |\n| PR-20261230-S002 | 上海微電子部品（S-002） | P-007：高周波コネクタ | 4,200個 | 260円 | 1,092,000円 | 1,092,000円 | 下書き |\n\n- **購買申請合計**：2件、7,392,000円\n\n### 在庫不足の判定根拠\n\n不足数は「今回注文数量 − 引当可能在庫 − 発注残」で算出しています。  \nCMOSイメージセンサー 8MPは2,500−700−0＝1,800個、高周波コネクタは12,000−7,800−0＝4,200個が不足しています。\n\n販売注文および購買申請はいずれも**下書き**です。確定処理は担当者が画面で実施してください。\n\n## 次のアクション\n\n担当者は販売注文 SO-20261230-0319 と購買申請2件の内容を確認し、画面上で確定してください。  \nあわせて、希望納期（2027-02-15）に間に合うよう、仕入先への納期確認を実施してください。"
+      },
+      {
+        "nodeCode": "EXTRACT_NEEDS",
+        "role": "supporting-semantic",
+        "inputSource": "resolved-runtime-llm-request",
+        "inputPreview": "次の顧客ニーズの記述から、販売注文ドラフトの作成に必要な項目を抽出してください。\n\nINPUT_MESSAGE:\n関西モビリティシステムズ向けに、CMOSイメージセンサー 8MP を 2500個、高周波コネクタを 12000個、希望納期 2027-02-15 で販売注文を起票してください。在庫が足りない分は購買申請もお願いします。\n\n抽出要件:\n1. customerName: 顧客名（会社名）。敬称（様・御中）は除く。記載が無ければ空文字にする。\n2. requiredDate: 希望納期。YYYY-MM-DD 形式。年が書かれていない場合は今年として補完する。記載が無ければ空文字にする。\n3. notes: 数量・納期以外の特記事項。無ければ空文字。\n4. items: 注文する商品ごとの配列。itemName は依頼文に書かれた商品名または型番をそのまま入れ、商品マスタの名称への変換や補完はしない。quantity は 1 以上の数値。\n5. 商品名が曖昧な場合、または数量が読み取れない場合は、値を創作せずその明細を items に含めない。顧客名・商品・数量が不足していてもユーザーへ質問はせず、抽出できた範囲だけを返す。\n6. 通貨は JPY 固定。単価・金額・在庫はこの段階では算出しない。\n7. 出力は指定スキーマに一致する JSON のみとし、説明文やマークダウンを含めない。\n\n---- OUTPUT INSTRUCTIONS ---\nReturn response in valid json format using below json schema: \n {\n  \"type\": \"object\",\n  \"properties\": {\n    \"customerName\": {\n      \"type\": \"string\"\n    },\n    \"requiredDate\": {\n      \"type\": \"string\"\n    },\n    \"notes\": {\n      \"type\": \"string\"\n    },\n    \"items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"itemName\": {\n            \"type\": \"string\"\n          },\n          \"quantity\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"itemName\",\n          \"quantity\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"customerName\",\n    \"items\"\n  ]\n} \n Remove the ```json markdown from the output",
+        "outputPreview": "{\"customerName\":\"関西モビリティシステムズ\",\"requiredDate\":\"2027-02-15\",\"notes\":\"在庫が足りない分は購買申請もお願いします。\",\"items\":[{\"itemName\":\"CMOSイメージセンサー 8MP\",\"quantity\":2500},{\"itemName\":\"高周波コネクタ\",\"quantity\":12000}]}"
+      }
+    ],
+    "truncated": false
+  },
+  "requiredResultShape": {
+    "score": "integer 1-5",
+    "passed": "boolean",
+    "criterionResults": "array of { criterion: string, passed: boolean, notes: non-empty string }",
+    "unsupportedClaims": "array",
+    "summary": "string"
+  },
+  "judgeResultTemplate": {
+    "score": 5,
+    "passed": true,
+    "summary": "",
+    "criterionResults": [
+      {
+        "criterion": "販売注文番号、顧客名（関西モビリティシステムズ）、注文日、希望納期、通貨JPY、明細件数2件、合計金額、ステータスが下書きであることが示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "CMOSイメージセンサー 8MP（2,500個、引当可能在庫700、不足1,800）と高周波コネクタ（12,000個、引当可能在庫7,800、不足4,200）が表形式で示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "東都セミコンダクター（S-001）と上海微電子部品（S-002）の2件の購買申請ドラフトが、申請番号・数量・仕入単価・金額・下書き状態とともに示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "不足数が『今回注文数量 − 引当可能在庫 − 発注残』で算出されたことが説明されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      },
+      {
+        "criterion": "作成物は下書きであり担当者が確定する必要があることと、次に取るべきアクションが1〜2行で示されている。",
+        "passed": true,
+        "notes": "<concise evidence supporting this decision>"
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "instructions": [
+    "Evaluate the final workflow output locally using judge.expectedOutcome and judge.rubric.",
+    "Set passed to true exactly when score is greater than or equal to judge.minimumScore; otherwise set passed to false. The CLI applies this same threshold.",
+    "When semanticRuntimeEvidence inputSource is resolved-runtime-llm-request, inputPreview is the authoritative resolved user content presented to that semantic node.",
+    "When inputSource is node-input-event, inputPreview is fallback structural context and may still contain configured expressions; do not treat an unresolved expression as a runtime value.",
+    "semanticRuntimeEvidence outputPreview is the captured semantic-node output.",
+    "Use testData as upstream replay evidence. Do not reject a derived value solely because it is absent from raw testData when it is present in semanticRuntimeEvidence.",
+    "Report a genuine contradiction between semanticRuntimeEvidence and testData instead of silently choosing either source.",
+    "Use invocationEvidence as the authoritative trigger input supplied to this execution. It is distinct from replayed node outputs in testData.",
+    "Use testData as grounding evidence when dataSource is file.",
+    "Do not call the workflow debug API, live environment, backend Builder agent, or any remote judge API for judging.",
+    "Return a JSON object with score, passed, criterionResults, unsupportedClaims, and summary.",
+    "Write the result to .debug/atlas/workflows/auto_so_pr_from_needs/primary-path/judge/6ff18fe5-1ef0-4814-ac28-16039c9fe94f/judge-result.json.",
+    "When this request belongs to an active sync request, it is nonterminal: Write the judge result to the exact requested path, run the applicable attach command, and resume the owning sync plan until its latest focused plan permits the final response. Do not return a final response before the latest owning sync plan permits it.",
+    "Attach generated-suite judge results with: aistudio attach-workflow-test-judge-results --workflow-code AUTO_SO_PR_FROM_NEEDS --test-name primary-path --cleanup-scratch true",
+    "Use the single-report attach command only for targeted manual repair: aistudio attach-workflow-test-judge-result --report test-reports/workflows/auto_so_pr_from_needs/primary-path/result.json --judge-result @.debug/atlas/workflows/auto_so_pr_from_needs/primary-path/judge/6ff18fe5-1ef0-4814-ac28-16039c9fe94f/judge-result.json --cleanup-scratch true"
+  ]
+}
